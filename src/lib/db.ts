@@ -48,7 +48,9 @@ async function migrateQuestionRecordsCompositePk(db: Client): Promise<void> {
   ]);
 }
 
-async function runSchemaInit(db: Client): Promise<void> {
+export async function runSchemaInit(db: Client): Promise<void> {
+  await db.execute("PRAGMA foreign_keys = ON");
+  await db.execute("PRAGMA busy_timeout = 5000");
   await db.batch([
     `CREATE TABLE IF NOT EXISTS counters (
       key TEXT PRIMARY KEY,
@@ -84,6 +86,7 @@ async function runSchemaInit(db: Client): Promise<void> {
       description TEXT,
       reporter_name TEXT,
       reporter_token_hash TEXT,
+      user_id TEXT,
       status TEXT NOT NULL DEFAULT 'new',
       admin_note TEXT,
       created_at TEXT NOT NULL,
@@ -118,12 +121,103 @@ async function runSchemaInit(db: Client): Promise<void> {
       data BLOB NOT NULL,
       created_at TEXT NOT NULL
     )`,
+    `CREATE TABLE IF NOT EXISTS student_accounts (
+      id TEXT PRIMARY KEY,
+      email TEXT NOT NULL,
+      email_normalized TEXT NOT NULL UNIQUE,
+      email_verified TEXT,
+      google_name TEXT,
+      google_given_name TEXT,
+      google_family_name TEXT,
+      avatar_url TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      last_login_at TEXT
+    )`,
+    `CREATE TABLE IF NOT EXISTS student_oauth_accounts (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES student_accounts(id) ON DELETE CASCADE,
+      provider TEXT NOT NULL,
+      provider_account_id TEXT NOT NULL,
+      type TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE (provider, provider_account_id),
+      UNIQUE (user_id, provider)
+    )`,
+    `CREATE TABLE IF NOT EXISTS student_sessions (
+      session_token TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES student_accounts(id) ON DELETE CASCADE,
+      expires TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS student_profiles (
+      user_id TEXT PRIMARY KEY REFERENCES student_accounts(id) ON DELETE CASCADE,
+      first_name TEXT NOT NULL,
+      last_name TEXT NOT NULL,
+      gender TEXT NOT NULL CHECK (gender IN ('female', 'male')),
+      grade INTEGER CHECK (grade IS NULL OR grade IN (10, 11, 12)),
+      birth_year INTEGER CHECK (birth_year IS NULL OR (birth_year >= 1330 AND birth_year <= 1399)),
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      CHECK (grade IS NOT NULL OR birth_year IS NOT NULL)
+    )`,
+    `CREATE TABLE IF NOT EXISTS student_completed_attempts (
+      user_id TEXT NOT NULL REFERENCES student_accounts(id) ON DELETE CASCADE,
+      attempt_id TEXT NOT NULL,
+      package_id TEXT NOT NULL,
+      mode TEXT NOT NULL CHECK (mode IN ('practice', 'exam')),
+      correct_count INTEGER NOT NULL,
+      incorrect_count INTEGER NOT NULL,
+      unanswered_count INTEGER NOT NULL,
+      percentage REAL NOT NULL,
+      weighted_percentage REAL,
+      completed_at TEXT NOT NULL,
+      duration_seconds INTEGER,
+      elapsed_seconds INTEGER,
+      timed_out INTEGER,
+      practice_answers_json TEXT,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, attempt_id),
+      CHECK (mode = 'practice' OR practice_answers_json IS NULL)
+    )`,
+    `CREATE TABLE IF NOT EXISTS student_package_progress (
+      user_id TEXT NOT NULL REFERENCES student_accounts(id) ON DELETE CASCADE,
+      package_id TEXT NOT NULL,
+      latest_attempt_id TEXT NOT NULL,
+      mode TEXT NOT NULL CHECK (mode IN ('practice', 'exam')),
+      correct_count INTEGER NOT NULL,
+      incorrect_count INTEGER NOT NULL,
+      unanswered_count INTEGER NOT NULL,
+      percentage REAL NOT NULL,
+      weighted_percentage REAL,
+      completed_at TEXT NOT NULL,
+      duration_seconds INTEGER,
+      elapsed_seconds INTEGER,
+      timed_out INTEGER,
+      practice_answers_json TEXT,
+      reset_at TEXT,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, package_id),
+      CHECK (mode = 'practice' OR practice_answers_json IS NULL)
+    )`,
+    `CREATE TABLE IF NOT EXISTS student_visitor_links (
+      user_id TEXT NOT NULL REFERENCES student_accounts(id) ON DELETE CASCADE,
+      visitor_token_hash TEXT NOT NULL,
+      migrated_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, visitor_token_hash)
+    )`,
+    `CREATE INDEX IF NOT EXISTS idx_student_oauth_user_id ON student_oauth_accounts(user_id)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_sessions_user_id ON student_sessions(user_id)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_sessions_expires ON student_sessions(expires)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_attempts_user_pkg ON student_completed_attempts(user_id, package_id, completed_at DESC)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_progress_user_updated ON student_package_progress(user_id, updated_at DESC)`,
   ]);
 
   // Safe migrations for existing databases created before these columns/keys existed
   await ensureColumn(db, "visitor_tokens", "last_activity_at", "TEXT");
   await ensureColumn(db, "visitor_names", "token_hash", "TEXT");
   await ensureColumn(db, "visitor_names", "last_activity_at", "TEXT");
+  await ensureColumn(db, "question_reports", "user_id", "TEXT");
   await migrateQuestionRecordsCompositePk(db);
 }
 
