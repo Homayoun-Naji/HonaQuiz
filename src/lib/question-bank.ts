@@ -91,7 +91,7 @@ async function loadBaseByPackage(): Promise<Map<string, Question[]>> {
   return cachedBaseByPackage;
 }
 
-async function loadAllBaseQuestions(): Promise<ManagedQuestion[]> {
+export async function loadAllBaseQuestions(): Promise<ManagedQuestion[]> {
   if (cachedBaseQuestions) return cachedBaseQuestions;
 
   const baseByPackage = await loadBaseByPackage();
@@ -105,6 +105,13 @@ async function loadAllBaseQuestions(): Promise<ManagedQuestion[]> {
 
   cachedBaseQuestions = all;
   return cachedBaseQuestions;
+}
+
+export function mergeBaseQuestionsWithRecords(
+  base: ManagedQuestion[],
+  records: QuestionRecordRow[]
+): ManagedQuestion[] {
+  return applyRecords(base, records);
 }
 
 function applyRecords(

@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, GraduationCap, Home, Menu, X } from "lucide-react";
+import { BookOpen, GraduationCap, Home, Menu, Search, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "صفحه اصلی", icon: Home },
   { href: "/subjects", label: "دروس تخصصی", icon: BookOpen },
   { href: "/konkur", label: "سراسری ۱۰ سال اخیر", icon: GraduationCap },
+  { href: "/explore", label: "جستجوی سوالات", icon: Search },
 ];
 
 export function Header() {
