@@ -1,0 +1,653 @@
+[
+  {
+    "id": "hq-konkur-1401-q113",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 113 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "یک شرکت تولیدی، هر واحد کالای خود را $205$ ریال می‌فروشد و $C(x) = x^2 + 2x + 600$ تابع هزینه $x$ واحد از این نوع کالا برحسب ریال است. اگر تولید این شرکت در یک روز به بیشترین مقدار نقطه سربه‌سر برسد، درآمد شرکت چند هزار ریال است؟",
+    "options": [
+      "$42.2$",
+      "$41$",
+      "$26$",
+      "$11.4$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور ۱۴۰۱: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q114",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 114 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "در داده‌های $2, 12, 8, 4, 5, 2, 10$ با حذف داده‌های کوچک‌تر از چارک اول و داده‌های بزرگ‌تر از چارک سوم، دامنه تغییرات چند درصد کاهش می‌یابد؟",
+    "options": [
+      "$50$",
+      "$40$",
+      "$25$",
+      "$20$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q22",
+    "chapter": "فصل ۲: تابع",
+    "topic": "ضابطهٔ جبری تابع",
+    "text": "اگر برای هر عدد حقیقی $x$ داشته باشیم $f(x - 1) = 3x + 2$، مقدار $f(4)$ کدام است؟",
+    "options": [
+      "$11$",
+      "$14$",
+      "$20$",
+      "$17$"
+    ],
+    "correctIndex": 3,
+    "explanation": "برای یافتن f(4) کافی است x - 1 = 4 قرار دهیم که می‌دهد x = 5. با جایگذاری x = 5 در سمت راست داریم: f(4) = 3(5) + 2 = ۱۷.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q110",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 110 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "اگر زاویه بین دو شعاع مجاور در نمودار راداری $45$ درجه باشد، داده‌ها برای چند متغیر گردآوری شده است؟",
+    "options": [
+      "$8$",
+      "$7$",
+      "$4$",
+      "$3$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور ۱۴۰۱: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۴ · درس ۲: نمودارهای چندمتغیره",
+      "pageNumber": 117
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q117",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 117 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "جمله $400$ام دنباله اعداد با رابطه $a_1 = 1$ و $a_{n+1} = \\begin{cases} 1 & n \\text{ زوج} \\\\ \\frac{1}{1 + a_n} & n \\text{ فرد} \\end{cases}$ کدام است؟",
+    "options": [
+      "$2$",
+      "$1$",
+      "$\\frac{1}{2}$",
+      "صفر"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور ۱۴۰۱: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q119",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 119 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "در یک دنباله هندسی، جمله هشتم، $81$ برابر جمله چهارم است. اگر جمله سوم برابر $-18$ باشد، جمله پنجم چقدر از جمله هفتم بیشتر است؟",
+    "options": [
+      "$891$",
+      "$972$",
+      "$1056$",
+      "$1296$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q111",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 111 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "گزاره $p \\Rightarrow ((\\sim p \\Rightarrow q) \\land (p \\Rightarrow \\sim q))$ در کدام حالت نادرست است؟",
+    "options": [
+      "$p$ و $q$ درست",
+      "$\\sim p$ و $\\sim q$ نادرست",
+      "$p$ و $\\sim q$ درست",
+      "$p$ و $\\sim q$ نادرست"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q116",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 116 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "پنج بازیکن فوتسال تیم مدرسه‌ای، به‌طور تصادفی در یک ردیف کنار یکدیگر می‌ایستند. اگر دروازه‌بان و کاپیتان دو نفر متفاوت باشند، با کدام احتمال بین دروازه‌بان و کاپیتان دقیقاً دو نفر حضور دارند؟",
+    "options": [
+      "$\\frac{1}{5}$",
+      "$\\frac{1}{10}$",
+      "$\\frac{1}{15}$",
+      "$\\frac{1}{20}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور ۱۴۰۱: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۲: احتمال",
+      "pageNumber": 26
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q19",
+    "chapter": "فصل ۲: تابع",
+    "topic": "ضابطهٔ جبری تابع",
+    "text": "در تابع $f(x) = \\frac{3x - 1}{x + 2}$، به ازای کدام مقدار $a$ رابطهٔ $f(a) = 2$ برقرار است؟",
+    "options": [
+      "$5$",
+      "$3$",
+      "$4$",
+      "$6$"
+    ],
+    "correctIndex": 0,
+    "explanation": "داریم (3a - 1)/(a + 2) = 2. با شرط a ≠ -2 طرفین را در (a + 2) ضرب می‌کنیم: 3a - 1 = 2a + 4 که می‌دهد a = ۵.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q108",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 108 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "محیط مستطیلی $30$ متر است. ماکسیمم مساحت این مستطیل، چقدر است؟",
+    "options": [
+      "$225$",
+      "$209$",
+      "$56.25$",
+      "$11.25$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور ۱۴۰۱: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q21",
+    "chapter": "فصل ۲: تابع",
+    "topic": "ضابطهٔ جبری تابع",
+    "text": "دو تابع $f(x) = x - 1$ و $g(x) = \\frac{x^2 - 1}{x + 1}$ از نظر تساوی چه وضعیتی دارند؟",
+    "options": [
+      "با هم برابرند زیرا پس از ساده‌سازی یکسان‌اند",
+      "برابر نیستند زیرا برد آن‌ها هیچ اشتراکی ندارد",
+      "برابر نیستند زیرا دامنهٔ $f$ برابر $\\mathbb{R}$ و دامنهٔ $g$ برابر $\\mathbb{R} - \\{-1\\}$ است",
+      "فقط در $x = 1$ با هم برابرند"
+    ],
+    "correctIndex": 2,
+    "explanation": "دو تابع زمانی برابرند که هم دامنهٔ یکسان و هم ضابطهٔ یکسان در دامنه داشته باشند. دامنهٔ f تمام اعداد حقیقی (R) است، اما g در x = -1 تعریف نشده است (D_g = R - {-1})؛ پس دو تابع برابر نیستند.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q120",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 120 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "حاصل عبارت $\\sqrt[3]{3} \\times \\sqrt[3]{72} + \\sqrt{3}(\\sqrt{96} - \\sqrt{12}) - \\sqrt{162}$، کدام است؟",
+    "options": [
+      "$\\sqrt{3}$",
+      "$\\sqrt{2}$",
+      "$\\sqrt{18}$",
+      "$\\sqrt{6}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور ۱۴۰۱: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q106",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 106 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "نمودار $y = x^2 + 6x + 5$ را حداقل چند واحد به سمت راست حرکت دهیم تا طول دو نقطه مشترک آن با نمودار $y = |x|$، نامنفی باشد؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q001",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 1 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "سه پیشامد $A$، $B$ و $C$ مطابق شکل زیر، در فضای نمونه‌ای $S$ مفروض‌اند. کدام مورد برای قسمت هاشورخورده، نادرست است؟",
+    "options": [
+      "$A \\cap (B \\cup C)$",
+      "$(A \\cap B) \\cup (A \\cap C)$",
+      "$(A - (A - B)) \\cup (A - (A - C))$",
+      "$(A - (A \\cap B)) \\cap (A \\cap C)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 1 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1402/hq-konkur-1402-q001-1.webp",
+        "alt": "نمودار ون شامل سه دایره متقاطع A، B و C در مستطیل فضای نمونه S؛ قسمت هاشورخورده شامل (A ∩ B) ∪ (A ∩ C) منهای اشتراک هر سه مجموعه یعنی A ∩ B ∩ C نیست، بلکه دقیقاً ناحیه A ∩ B و A ∩ C به‌جز A ∩ B ∩ C هاشور خورده است؟ خیر: نواحی هاشورخورده عبارت‌اند از (A ∩ B) − C و (A ∩ C) − B و همچنین A ∩ B ∩ C؛ یعنی کل (A ∩ B) ∪ (A ∩ C) هاشور خورده است، به‌طوری‌که بخش مشترک A ∩ B ∩ C هاشور دوگانه یا پررنگ دارد — دقیقاً بخش A ∩ (B ∪ C) منهای هیچ، خیر: بخش A ∩ B − C و A ∩ C − B هاشور خورده و وسط سفید نیست بلکه خط‌دار است، در کل نواحی هاشورخورده دقیقاً (A ∩ B) ∪ (A ∩ C) است.",
+        "width": 409,
+        "height": 256,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q105",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 105 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "اگر $f(x) = (|a| - |b|)x$ تابع همانی، $g(x) = (b^2 - 1)x + (a^2 + 1)c$ تابعی ثابت و $(f - g)(x) = x + 5$ باشند، چند مقدار برای $ac$ وجود دارد؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور ۱۴۰۱: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q25",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع خطی",
+    "text": "اگر سه نقطهٔ $(1 , 2)$، $(3 , 6)$ و $(5 , k)$ روی یک خط راست قرار داشته باشند، مقدار $k$ کدام است؟",
+    "options": [
+      "$8$",
+      "$9$",
+      "$10$",
+      "$12$"
+    ],
+    "correctIndex": 2,
+    "explanation": "شیب خط بین دو نقطهٔ اول برابر (6 - 2)/(3 - 1) = 4/2 = 2 است. چون نقطهٔ سوم هم روی همین خط است، (k - 6)/(5 - 3) = 2 که می‌دهد k - 6 = 4 و k = ۱۰.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q115",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 115 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "تعداد زیرمجموعه‌های $4$ عضوی مجموعه $\\{5, 1, 2, 4, 6, 8, 9\\}$ که شامل عدد $8$ باشد، ولی شامل عدد $4$ نباشد، کدام است؟",
+    "options": [
+      "$10$",
+      "$20$",
+      "$40$",
+      "$50$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور ۱۴۰۱: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q112",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 112 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "اگر درآمد افراد یک جامعه $2$ برابر شود، مقادیر خط فقر با استفاده از میانگین ($a$) و خط فقر با استفاده از میانه ($b$) چه تغییری می‌کنند؟",
+    "options": [
+      "$a$ و $b$، $2$ برابر می‌شوند.",
+      "$a$ و $b$، $4$ برابر می‌شوند.",
+      "$a$، $2$ برابر و $b$، $4$ برابر می‌شود.",
+      "$a$، $4$ برابر و $b$، $2$ برابر می‌شود."
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور ۱۴۰۱: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q107",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 107 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "اگر $f(x) = [1 - 3x]$ باشد، مقدار $f(-0.07) - f(-0.7)$ کدام است؟",
+    "options": [
+      "صفر",
+      "$6$",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور ۱۴۰۱: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q20",
+    "chapter": "فصل ۲: تابع",
+    "topic": "ضابطهٔ جبری تابع",
+    "text": "دامنهٔ طبیعی تابع $f(x) = \\frac{x + 1}{x^2 - 9}$ کدام است؟",
+    "options": [
+      "$\\mathbb{R} - \\{3\\}$",
+      "$\\mathbb{R} - \\{-3, 3\\}$",
+      "$\\mathbb{R} - \\{-1\\}$",
+      "$\\mathbb{R} - \\{9\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "تابع کسری در نقاطی که مخرج آن صفر شود تعریف‌نشده است. با حل x² - 9 = 0 داریم x = 3 و x = -3؛ بنابراین دامنه برابر R - {-3, 3} است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q23",
+    "chapter": "فصل ۲: تابع",
+    "topic": "ضابطهٔ جبری تابع",
+    "text": "اگر دامنهٔ تابع $f(x) = 2x - 1$ مجموعهٔ $\\{-1, 0, 2, 3\\}$ باشد، اختلاف بزرگ‌ترین و کوچک‌ترین عضو برد تابع کدام است؟",
+    "options": [
+      "$8$",
+      "$4$",
+      "$6$",
+      "$10$"
+    ],
+    "correctIndex": 0,
+    "explanation": "مقادیر تابع به ازای اعضای دامنه برابرند با: f(-1) = -3، f(0) = -1، f(2) = 3 و f(3) = 5. پس برد {-3, -1, 3, 5} است و اختلاف بزرگ‌ترین و کوچک‌ترین عضو برابر 5 - (-3) = ۸ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q118",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 118 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "اگر جمله اول و پنجم یک دنباله حسابی به‌ترتیب $3$ و $11$ باشد، جمله دهم این دنباله کدام است؟",
+    "options": [
+      "$21$",
+      "$22$",
+      "$23$",
+      "$24$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور ۱۴۰۱: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q104",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 104 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "اگر $f = \\{(1, x - 2y), (3, 3), (9, 5), (1, -7), (9, x + y)\\}$ یک تابع باشد، مقدار $x^2 + y^2$ چند برابر $-x - 4y$ است؟",
+    "options": [
+      "$2$",
+      "$1$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور ۱۴۰۱: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p05-q24",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع خطی",
+    "text": "شیب خط گذرنده از دو نقطهٔ $A(-1 , 4)$ و $B(3 , -8)$ کدام است؟",
+    "options": [
+      "$3$",
+      "$-3$",
+      "$-\\frac{1}{3}$",
+      "$-2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "شیب خط برابر m = (y₂ - y₁) / (x₂ - x₁) = (-8 - 4) / (3 - (-1)) = -12 / 4 = -۳ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q109",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 109 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "نمودار زیر، تعداد گل‌های زده یک فصل $4$ بازیکن $A$، $B$، $C$ و $D$ را نشان می‌دهد. میانگین گل زده این چهار بازیکن، کدام عدد زیر می‌تواند باشد؟",
+    "options": [
+      "$8$",
+      "$4$",
+      "$3$",
+      "$2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور ۱۴۰۱: گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1401/hq-konkur-1401-q109-1.webp",
+        "alt": "نمودار ستونی با محور عمودی که بیشترین مقدار یعنی ستون B برابر ۹ است و ارتفاع ستون‌های A، C و D به ترتیب کمتر از ۹ و نامساوی (A بلندتر از C و C بلندتر از D) است",
+        "width": 292,
+        "height": 299,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

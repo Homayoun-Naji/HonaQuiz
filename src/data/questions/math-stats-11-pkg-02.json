@@ -1,0 +1,650 @@
+[
+  {
+    "id": "hq-konkur-1399-q111",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 111 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "نمودار میله‌ای زیر، درصد تعداد عضوهای متغیر کیفی اسمی است. در نمودار دایره‌ای آن، زاویه مربوط به گروه $B$، چند درجه است؟",
+    "options": [
+      "$132$",
+      "$144$",
+      "$150$",
+      "$156$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q111-1.webp",
+        "alt": "نمودار میله‌ای با چهار گروه A=20، B=40، C=30، D=10 درصد.",
+        "width": 501,
+        "height": 360,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q116",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 116 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "داده‌های آماری $13$، $18$، $20$، $18.5$، $14.5$، $12$، $15$، $15.5$ و $17$، با نمودار جعبه‌ای، نشان داده شده است. انحراف معیار داده‌های داخل جعبه، کدام است؟",
+    "options": [
+      "$1.5$",
+      "$1.3$",
+      "$1.2$",
+      "$1.1$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q110",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 110 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "نرخ تورم کشوری با فاصله‌های زمانی دو سال، به صورت جدول زیر است. درون‌یابی آن در سال نهم، کدام است؟",
+    "options": [
+      "$22$",
+      "$23$",
+      "$24$",
+      "$25$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q110-1.webp",
+        "alt": "جدول مقادیر سال (x) و تورم (y): (2, 14)، (4, 18)، (6, 12)، (8, 20)، (10, 26)",
+        "width": 703,
+        "height": 168,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q19",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "برای بررسی جدول ارزش یک گزارهٔ مرکب که از $4$ گزارهٔ سادهٔ متمایز $p$، $q$، $r$ و $s$ ساخته شده است، جدول ارزش آن چند سطر دارد؟",
+    "options": [
+      "$4$",
+      "$8$",
+      "$32$",
+      "$16$"
+    ],
+    "correctIndex": 3,
+    "explanation": "تعداد سطرهای جدول ارزش برای n گزارهٔ ساده برابر 2ⁿ است. برای ۴ گزاره، تعداد سطرها برابر 2⁴ = ۱۶ است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q101",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 101 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تابع درآمد شرکتی به ازای تولید $x$ واحد از یک کالای مصرفی به‌صورت $R(x) = -\\frac{1}{4}x^2 + 8x$ و تابع هزینه آن به‌صورت $C(x) = 4x + b$ است. اگر فاصله دو نقطه سر به سر تابع سود این شرکت، $12$ واحد کالا باشد، مقدار $b$ کدام است؟",
+    "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q115",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 115 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در جعبه‌ای $5$ مهره سفید و $4$ مهره سیاه یکسان، قرار دارد. به تصادف $3$ مهره خارج می‌کنیم. با کدام احتمال، $2$ مهره سفید و یک مهره سیاه، خارج می‌شود؟",
+    "options": [
+      "$\\frac{5}{14}$",
+      "$\\frac{3}{7}$",
+      "$\\frac{10}{21}$",
+      "$\\frac{11}{21}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q107",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 107 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در بسط عبارت $(a^2 + 4b)^3$، ضریب $a^4b$، کدام است؟",
+    "options": [
+      "$4$",
+      "$6$",
+      "$8$",
+      "$12$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q103",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 103 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تابع $f(x) = -\\frac{1}{2}x + 4$ را در دامنه $\\{-99, -98, \\dots, 0, 1, \\dots, 99, 100\\}$ در نظر بگیرید. مقدار متوسط عضوهای برد تابع $f$ کدام است؟",
+    "options": [
+      "$3.5$",
+      "$3.75$",
+      "$4$",
+      "$4.25$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q20",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "کدام یک از گزاره‌های مرکب زیر همواره درست (راستگو) است؟",
+    "options": [
+      "$(p \\land q) \\Rightarrow p$",
+      "$p \\land \\sim p$",
+      "$p \\Rightarrow (p \\land q)$",
+      "$(p \\lor q) \\Rightarrow p$"
+    ],
+    "correctIndex": 0,
+    "explanation": "اگر (p ∧ q) درست باشد، حتماً p نیز درست است؛ و اگر (p ∧ q) نادرست باشد، گزارهٔ شرطی مقدمِ نادرست دارد و باز هم درست است. بنابراین (p ∧ q) ⇒ p همواره درست است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q102",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 102 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر عبارت‌های گویا تعریف شده باشند، مجموع جواب‌های معادله $\\frac{4x^3 - (2 - x)^3}{x + 2} - \\frac{7}{x} = 2$ کدام است؟",
+    "options": [
+      "$-1$",
+      "$\\frac{2}{3}$",
+      "$\\frac{4}{3}$",
+      "$\\frac{7}{3}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q21",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "نقیض گزارهٔ شرطی $(p \\Rightarrow q)$ با کدام عبارت هم‌ارز است؟",
+    "options": [
+      "$\\sim p \\Rightarrow \\sim q$",
+      "$p \\land \\sim q$",
+      "$\\sim p \\land q$",
+      "$\\sim p \\lor q$"
+    ],
+    "correctIndex": 1,
+    "explanation": "گزارهٔ شرطی (p ⇒ q) فقط در حالتی نادرست است که p درست و q نادرست باشد؛ بنابراین نقیض آن دقیقاً زمانی درست است که p درست و q نادرست باشد، یعنی p ∧ ∼q.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q109",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 109 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "اگر در شاخص بهای کالا و خدمات، واحد اندازه‌گیری $2$ برابر شود، آنگاه تغییرات مقدار این شاخص، کدام است؟",
+    "options": [
+      "تغییر نمی‌کند.",
+      "نصف می‌شود.",
+      "دو برابر می‌شود.",
+      "قابل پیش‌بینی نیست."
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q108",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 108 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "سهمی $y = -\\frac{1}{2}x^2 + ax + b$ با خط $y = 13 - x$، در دو نقطه به طول‌های $2$ و $8$، متقاطع‌اند. مختصات رأس این سهمی، کدام است؟",
+    "options": [
+      "$(1, 9)$",
+      "$(3, 9)$",
+      "$(3, 12)$",
+      "$(4, 13)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q24",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "در ساده‌سازی گزارهٔ مرکب $(p \\lor q) \\land (p \\lor \\sim q)$، حاصل با کدام گزاره هم‌ارز است؟",
+    "options": [
+      "$p$",
+      "$q$",
+      "$p \\land q$",
+      "$p \\lor q$"
+    ],
+    "correctIndex": 0,
+    "explanation": "با استفاده از خاصیت توزیع‌پذیری داریم (p ∨ q) ∧ (p ∨ ∼q) ≡ p ∨ (q ∧ ∼q). چون (q ∧ ∼q) همواره نادرست است، فصل آن با p برابر خود p می‌شود.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q117",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 117 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در نمودار جعبه‌ای داده‌های $16$، $17.5$، $14$، $17$، $13$، $10$، $12.5$، $9$، $15$ و $13$، تفاضل داده‌های ابتدا و انتهای جعبه، کدام است؟",
+    "options": [
+      "$3$",
+      "$3.25$",
+      "$3.5$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q22",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "اگر ارزش گزارهٔ $p$ نادرست باشد، ارزش کدام یک از گزاره‌های زیر قطعاً درست است (بدون نیاز به دانستن ارزش $q$)؟",
+    "options": [
+      "$p \\land q$",
+      "$p \\lor q$",
+      "$p \\Rightarrow q$",
+      "$p \\Leftrightarrow q$"
+    ],
+    "correctIndex": 2,
+    "explanation": "در گزارهٔ شرطی p ⇒ q، هرگاه مقدم (p) نادرست باشد، صرف‌نظر از ارزش تالی (q)، کل گزارهٔ شرطی درست است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q120",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 120 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "جمله پنجم از دنباله اعداد با رابطه $a_{n+1} = \\frac{2}{1 + a_n}$ و $a_1 = 2$، کدام است؟",
+    "options": [
+      "$\\frac{22}{21}$",
+      "$\\frac{32}{31}$",
+      "$\\frac{10}{11}$",
+      "$\\frac{42}{43}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q118",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 118 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در یک دنباله حسابی، مجموع $9$ جمله اول برابر $90$ و جمله هفتم آن $13$ است. تفاضل جملات متوالی، کدام است؟",
+    "options": [
+      "$1.5$",
+      "$2$",
+      "$2.5$",
+      "$3$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q113",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 113 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "مجموعه‌های $A$، $B$ و $C$، مطابق شکل زیر، مفروض‌اند. کدام مورد برای قسمت سایه‌خورده، نادرست است؟",
+    "options": [
+      "$A \\cap (B' \\cap C')$",
+      "$A \\cap (B \\cup C)'$",
+      "$(A - C) \\cap (A - B)$",
+      "$(A - C) \\cup (A - B)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q113-1.webp",
+        "alt": "نمودار ون سه مجموعه A، B و C که در آن قسمت مربوط به مجموعه A بدون اشتراک با B و C سایه خورده است.",
+        "width": 397,
+        "height": 266,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q104",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 104 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "ضابطه تابع $y = [-2x + |x|] + x$ در دامنه $-\\frac{2}{3} < x < -\\frac{1}{3}$ کدام است؟ ($[\\ ]$ نماد جزء صحیح است.)",
+    "options": [
+      "$-2x$",
+      "$x + 1$",
+      "$x - 2$",
+      "$2x + \\frac{8}{3}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q119",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 119 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "مجموع هشت جمله اول دنباله هندسی $64, 32, 16, \\dots$ کدام است؟",
+    "options": [
+      "$128.5$",
+      "$128$",
+      "$127.5$",
+      "$127$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q112",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 112 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "گزاره $((p \\Leftrightarrow q) \\land p) \\Rightarrow \\sim p$، در کدام حالت، نادرست است؟",
+    "options": [
+      "$p$ و $\\sim q$ درست",
+      "$p$ و $q$ درست",
+      "$\\sim p$ و $\\sim q$ درست",
+      "$\\sim p$ و $q$ درست"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q23",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "ارزش کدام یک از گزاره‌های دوشرطی زیر درست است؟",
+    "options": [
+      "$(5 < 3) \\Leftrightarrow (2 + 2 = 4)$",
+      "(عدد $2$ اول است) $\\Leftrightarrow$ (عدد $9$ اول است)",
+      "(مربع $4$ ضلع دارد) $\\Leftrightarrow$ (مثلث $3$ زاویه دارد)",
+      "($12$ زوج است) $\\Leftrightarrow$ ($15$ زوج است)"
+    ],
+    "correctIndex": 2,
+    "explanation": "گزارهٔ دوشرطی p ⇔ q زمانی درست است که هر دو گزاره هم‌ارزش باشند (هر دو درست یا هر دو نادرست). در گزینهٔ سوم هر دو گزاره درست‌اند؛ پس دوشرطی درست است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p02-q25",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "کدام یک از گزاره‌های زیر همواره نادرست (تناقض) است؟",
+    "options": [
+      "$p \\lor \\sim p$",
+      "$(p \\land \\sim q) \\land (\\sim p \\lor q)$",
+      "$p \\Rightarrow p$",
+      "$(p \\lor q) \\land \\sim p$"
+    ],
+    "correctIndex": 1,
+    "explanation": "چون ∼(p ⇒ q) ≡ p ∧ ∼q و همچنین p ⇒ q ≡ ∼p ∨ q است، عبارت (p ∧ ∼q) ∧ (∼p ∨ q) از عطف یک گزاره و نقیض آن تشکیل شده و همواره نادرست است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q114",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 114 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در یک اتومبیل معمولی، $5$ نفر به چند طریق می‌توانند بنشینند، به‌طوری که $3$ نفر آن‌ها، مجاز به رانندگی باشند؟",
+    "options": [
+      "$60$",
+      "$72$",
+      "$75$",
+      "$84$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

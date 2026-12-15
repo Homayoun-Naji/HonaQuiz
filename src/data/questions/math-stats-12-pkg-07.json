@@ -1,0 +1,631 @@
+[
+  {
+    "id": "hq-konkur-1404-ord-q019",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 19 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "دنبالهٔ $a_n$ با رابطهٔ بازگشتی $a_{n+1} = r a_n$ را در نظر بگیرید. اگر جملات دوم و سوم این دنباله به‌ترتیب $-9\\sqrt{3}$ و $9$ باشند، جملهٔ هشتم این دنباله کدام است؟",
+    "options": [
+      "$-1$",
+      "$-\\frac{1}{3}$",
+      "$-\\frac{\\sqrt{3}}{9}$",
+      "$-\\frac{\\sqrt{3}}{3}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 19 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q108",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 108 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "در نمودار ساقه و برگ داده‌های آماری روبه‌رو، واریانس داده‌های بین چارک اول و چارک سوم، کدام است؟ [تصویر: جدول ساقه و برگ با ساقه‌های $3$ (برگ‌ها: $2, 3, 4, 4, 6, 9$)، $4$ (برگ‌ها: $0, 1, 3, 5, 5, 7$) و $5$ (برگ‌ها: $1, 2, 4, 7, 8$)]",
+    "options": [
+      "$17.24$",
+      "$17.82$",
+      "$18.02$",
+      "$18.44$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۳: چرخهٔ آمار در حل مسائل",
+      "pageNumber": 42
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q106",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 106 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "مقادیر $120$ داده آماری، در بازه $[23, 59]$ می‌باشند. این داده‌ها در $9$ طبقه، دسته‌بندی شده‌اند. اگر مجموع فراوانی‌های دو دسته آخر $15$ باشد، چند درصد داده‌ها کمتر از $51$، هستند؟",
+    "options": [
+      "$82.5$",
+      "$87.5$",
+      "$90$",
+      "$92.5$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q102",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 102 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "حاصل $\\left(\\frac{8}{25}\\right)^{-3} \\times (0.8)^4 \\times (0.2)$ کدام است؟",
+    "options": [
+      "$\\frac{2}{5}$",
+      "$2$",
+      "$2.5$",
+      "$5$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q101",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 101 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "در یک کلاس $40$ نفری، $18$ نفر در فوق‌برنامه هنری و $21$ نفر در فوق‌برنامه علمی شرکت کرده‌اند. اگر $9$ نفر آن‌ها در این دو برنامه شرکت نکرده باشند، چند نفر آنان در هر دو برنامه شرکت کرده‌اند؟",
+    "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q016",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 16 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "هر یک از اعداد دو رقمی را که می‌توان با ارقام $1, 2, 3$ و $4$ نوشت، روی کارت‌هایی می‌نویسیم و پس از مخلوط کردن کارت‌ها، یک کارت را به‌طور تصادفی خارج می‌کنیم. با کدام احتمال عدد روی کارت مضرب $4$ یا $6$ است؟",
+    "options": [
+      "$\\frac{7}{16}$",
+      "$\\frac{5}{16}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{1}{4}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 16 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q111",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 111 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "ریشه‌های معادله $2x + \\frac{x^2 - 4x}{x - 2} - \\frac{x - 6}{x - 2} = 0$، چگونه‌اند؟",
+    "options": [
+      "یک جواب مورد قبول",
+      "دو جواب مساوی",
+      "دو جواب قرینه",
+      "دو جواب وارون هم"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q20",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "دنباله‌های حسابی",
+    "text": "اولین جملهٔ منفی در دنبالهٔ حسابی $40$، $37$، $34$، ... جملهٔ چندم است؟",
+    "options": [
+      "چهاردهم",
+      "شانزدهم",
+      "سیزدهم",
+      "پانزدهم"
+    ],
+    "correctIndex": 3,
+    "explanation": "داریم a₁ = 40 و d = -3. شرط منفی بودن: aₙ = 40 - 3(n - 1) < 0 ⇒ 43 < 3n ⇒ n > 14.33. پس اولین جملهٔ منفی جملهٔ پانزدهم (a₁₅ = -2) است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۲: دنباله‌های حسابی"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q24",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "در یک دنبالهٔ هندسی، جملهٔ دوم $6$ و جملهٔ پنجم $162$ است. قدر نسبت این دنباله کدام است؟",
+    "options": [
+      "$2$",
+      "$6$",
+      "$9$",
+      "$3$"
+    ],
+    "correctIndex": 3,
+    "explanation": "داریم a₅ / a₂ = r³ = 162 / 6 = 27؛ بنابراین r = ³√27 = ۳ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q22",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "دنباله‌های حسابی",
+    "text": "در یک دنبالهٔ حسابی، اگر جملهٔ هفتم $15$ و جملهٔ دهم $24$ باشد، جملهٔ سیزدهم کدام است؟",
+    "options": [
+      "$30$",
+      "$33$",
+      "$36$",
+      "$39$"
+    ],
+    "correctIndex": 1,
+    "explanation": "جملات هفتم، دهم و سیزدهم خود با گام ۳ یک دنبالهٔ حسابی می‌سازند؛ پس جملهٔ دهم میانگین جملات هفتم و سیزدهم است: 24 = (15 + a₁₃)/2 ⇒ a₁₃ = 48 - 15 = ۳۳.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۲: دنباله‌های حسابی"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q25",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "اگر سه عدد مثبت $4$، $x$ و $36$ سه جملهٔ متوالی یک دنبالهٔ هندسی باشند، مقدار $x$ کدام است؟",
+    "options": [
+      "$12$",
+      "$10$",
+      "$16$",
+      "$20$"
+    ],
+    "correctIndex": 0,
+    "explanation": "در دنبالهٔ هندسی مربع جملهٔ وسط برابر حاصل‌ضرب دو جملهٔ کناری است: x² = 4 × 36 = 144. چون x مثبت است، x = ۱۲.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 83
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q014",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 14 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "داده‌های $8, 9, 6, 3, 8, 1, 4, 7, a$ درآمد ماهانه کارمندان یک اداره برحسب میلیون تومان است. اگر مقدار خط فقر از دو روش میانگین و میانه برابر باشد، چند کارمند زیر خط فقر قرار دارند؟",
+    "options": [
+      "$4$",
+      "$3$",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 14 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q018",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 18 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "اگر مجموع جملات یازدهم و نوزدهم یک دنباله خطی برابر $144$ باشد، جمله پانزدهم این دنباله کدام است؟",
+    "options": [
+      "$48$",
+      "$52$",
+      "$72$",
+      "$84$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 18 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q23",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "در یک دنبالهٔ هندسی، جملهٔ اول $3$ و قدر نسبت $2$ است. جملهٔ ششم این دنباله کدام است؟",
+    "options": [
+      "$48$",
+      "$128$",
+      "$96$",
+      "$192$"
+    ],
+    "correctIndex": 2,
+    "explanation": "طبق فرمول جملهٔ عمومی دنبالهٔ هندسی aₙ = a₁rⁿ⁻¹ داریم: a₆ = 3 × 2⁵ = 3 × 32 = ۹۶.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 81
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q107",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 107 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "نمودار دایره‌ای برای کدام متغیر مناسب است و اندازه زاویه مرکزی هر قسمت متناسب با کدام است؟",
+    "options": [
+      "کیفی - فراوانی نسبی",
+      "کیفی - فراوانی تجمعی",
+      "گسسته - فراوانی مطلق",
+      "گسسته - فراوانی تجمعی"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q21",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "دنباله‌های حسابی",
+    "text": "مجموع تمام اعداد طبیعی مضرب $4$ بین $10$ تا $50$ کدام است؟",
+    "options": [
+      "$300$",
+      "$280$",
+      "$320$",
+      "$340$"
+    ],
+    "correctIndex": 0,
+    "explanation": "مضارب ۴ در این بازه عبارت‌اند از ۱۲، ۱۶، ۲۰، ...، ۴۸ که یک دنبالهٔ حسابی با a₁ = 12، d = 4 و تعداد جملات n = (48 - 12)/4 + 1 = 10 است. مجموع برابر (10/2)(12 + 48) = 5 × 60 = ۳۰۰.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۲: دنباله‌های حسابی"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q110",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 110 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "عرض از مبدأ خط گذرا بر نقطه $(5, -1)$ و عمود بر خط $y = 2x + 1$، کدام است؟",
+    "options": [
+      "$1$",
+      "$1.5$",
+      "$2$",
+      "$2.5$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q103",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 103 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "اگر $A = \\frac{2}{3}\\sqrt{18} + 2\\sqrt{27} - \\sqrt{108} + 0.3\\sqrt{200}$ باشد، $A^2$ برابر کدام است؟",
+    "options": [
+      "$32$",
+      "$45$",
+      "$48$",
+      "$50$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q105",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 105 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "حاصل عبارت $2x + \\frac{3x(2x^2 - 1)}{2x + 2} - \\frac{x - 2}{2x + 2}$ با شرط $x \\neq -1$، برابر کدام سه‌جمله‌ای است؟",
+    "options": [
+      "$3x^2 - x + 1$",
+      "$3x^2 + x - 1$",
+      "$3x^2 - 2x + 1$",
+      "$3x^2 + 2x - 1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q015",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 15 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "با حروف کلمه «آموزشی» چند کلمه $6$ حرفی بدون تکرار حروف می‌توان نوشت به‌طوری‌که هیچ حرف نقطه‌داری قبل از «آ» ظاهر نشود؟ (بدون توجه به معنی)",
+    "options": [
+      "$156$",
+      "$180$",
+      "$216$",
+      "$240$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 15 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q104",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 104 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "اگر $5x - \\frac{3}{2x} = 4$ باشد، حاصل $25x^2 + \\frac{9}{4x^2}$ کدام است؟",
+    "options": [
+      "$24$",
+      "$29$",
+      "$31$",
+      "$32$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p07-q19",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "دنباله‌های حسابی",
+    "text": "در یک دنبالهٔ حسابی، مجموع جملات سوم و هفتم برابر $26$ است. مجموع $9$ جملهٔ اول این دنباله کدام است؟",
+    "options": [
+      "$104$",
+      "$130$",
+      "$117$",
+      "$234$"
+    ],
+    "correctIndex": 2,
+    "explanation": "در دنبالهٔ حسابی، a₃ + a₇ = 2a₅ است؛ پس 2a₅ = 26 ⇒ a₅ = 13. از طرفی S₉ = (9/2)(a₁ + a₉) = 9 × a₅ = 9 × 13 = ۱۱۷.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۲: دنباله‌های حسابی"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q020",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 20 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "در تساوی زیر، مقدار $x$ کدام است؟\n$$\\frac{x^5 \\times \\sqrt[6]{5^3} \\times \\sqrt[3]{15^9}}{\\sqrt[4]{5^6} \\times \\left(\\frac{3}{5}\\right)^{-2}} = 21^5$$",
+    "options": [
+      "$7$",
+      "$15$",
+      "$5$",
+      "$21$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 20 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q017",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 17 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "دنباله‌های $a_n = n^2 - 2$ و $b_{n+1} = \\begin{cases} \\frac{1}{2}b_n & a_{n+1} \\text{ فرد} \\\\ 3b_n + 1 & a_{n+1} \\text{ زوج} \\end{cases}$ را در نظر بگیرید. اگر $b_1 = -3a_1$ باشد، حاصل $a_3 \\times b_3 + a_1 \\times b_2$ کدام است؟",
+    "options": [
+      "$25$",
+      "$30$",
+      "$40$",
+      "$45$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 17 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q109",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 109 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "اگر $f(x) = |2x - 5|$ باشد، مقدار $f(2 + \\sqrt{2}) + f(1 + \\sqrt{2})$ کدام است؟",
+    "options": [
+      "$2$",
+      "$4\\sqrt{2} - 4$",
+      "$3$",
+      "$2\\sqrt{2} + 2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

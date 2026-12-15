@@ -1,0 +1,632 @@
+[
+  {
+    "id": "hq-konkur-1395-q118",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 118 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "با سیمی به طول $600$ متر، می‌خواهیم قطعه زمینی به شکل مستطیل را که یک طرف آن رودخانه است محصور کنیم. ماکزیمم مساحت این زمین، کدام است؟ [تصویر: شکل مستطیلی هاشورخورده که یک ضلع طولی آن در امتداد خط ساحل رودخانه است و سه ضلع دیگر با سیم محصور شده‌اند]",
+    "options": [
+      "$42000$",
+      "$45000$",
+      "$46000$",
+      "$48000$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q120",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 120 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "در پرتاب سه سکه باهم، احتمال ظاهر شدن لااقل یک «رو»، کدام است؟",
+    "options": [
+      "$\\frac{3}{8}$",
+      "$\\frac{5}{8}$",
+      "$\\frac{6}{8}$",
+      "$\\frac{7}{8}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q115",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 115 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "در دنباله مثلثی مجموع جملات هفتم و هشتم، برابر کدام است؟",
+    "options": [
+      "$49$",
+      "$56$",
+      "$64$",
+      "$81$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q112",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 112 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "شکل روبه‌رو، نمودار کدام تابع است؟ [تصویر: نمودار سهمی رو به پایین در دستگاه مختصات که محور $y$ را در نقطه $-2$ قطع می‌کند و رأس آن روی محور $x$ در سمت منفی بر محور $x$ مماس است]",
+    "options": [
+      "$y = -2x^2 + 4x - 2$",
+      "$y = -2x^2 - 4x - 2$",
+      "$y = -x^2 - 2x - 2$",
+      "$y = 2x^2 + 4x - 2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q24",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "کدام دنبالهٔ غیرصفر هم‌زمان هم «حسابی» و هم «هندسی» است؟",
+    "options": [
+      "$1 , 2 , 3 , 4 , \\dots$",
+      "$1 , 2 , 4 , 8 , \\dots$",
+      "$5 , 5 , 5 , 5 , \\dots$",
+      "$2 , -2 , 2 , -2 , \\dots$"
+    ],
+    "correctIndex": 2,
+    "explanation": "دنبالهٔ ثابت ۵، ۵، ۵، ۵، ... هم دنبالهٔ حسابی با قدر نسبت d = 0 و هم دنبالهٔ هندسی با قدر نسبت r = 1 است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q19",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "مجموع $5$ جملهٔ اول دنبالهٔ هندسی $2$، $6$، $18$، ... کدام است؟",
+    "options": [
+      "$240$",
+      "$242$",
+      "$244$",
+      "$484$"
+    ],
+    "correctIndex": 1,
+    "explanation": "داریم a₁ = 2، r = 3 و n = 5. طبق فرمول مجموع داریم S₅ = a₁(rⁿ - 1)/(r - 1) = 2(3⁵ - 1)/(3 - 1) = 243 - 1 = ۲۴۲.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q103",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 103 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "خلاصه شدهٔ عبارت $\\frac{4x^3 + 4x + 1}{2x^2 + x} \\div \\left(x - 2 - \\frac{x^2 + 1}{x}\\right)$، کدام است؟",
+    "options": [
+      "$\\frac{1}{x - 1}$",
+      "$\\frac{-1}{x + 1}$",
+      "$1$",
+      "$-1$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۳۹۶: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q109",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 109 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "اگر $f(x) = |2x - 3|$ باشد، مقدار $f(\\sqrt{2} + 1) + f(\\sqrt{2} - 1)$، کدام است؟",
+    "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$4\\sqrt{2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۳۹۶: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q102",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 102 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "از تساوی $(0.5)^x = 4 \\times 2^{x+1}$، عدد $x$ کدام است؟",
+    "options": [
+      "$-\\frac{3}{4}$",
+      "$-\\frac{5}{4}$",
+      "$-\\frac{3}{2}$",
+      "$-\\frac{5}{2}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۳۹۶: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q117",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 117 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "در شدت صدا سطح دسی‌بل صدا از رابطه $D = 10\\log\\left(\\frac{I}{I_0}\\right)$ به دست می‌آید که در آن $I_0 = 10^{-12}$ است. تعداد واحد دسی‌بل از صدا با شدت $3.6 \\times 10^{-9}$، کدام است؟ ($\\log 36 = 1.56$)",
+    "options": [
+      "$17.8$",
+      "$25.6$",
+      "$35.6$",
+      "$52.4$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q108",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 108 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "میانگین و واریانس $29$ دادهٔ آماری به ترتیب $17$ و $5$ می‌باشد. اگر داده‌های ناجور $12$ و $13$ و $21$ و $22$، از بین آن‌ها حذف شوند، واریانس داده‌های باقیمانده، کدام است؟",
+    "options": [
+      "$2.52$",
+      "$2.54$",
+      "$2.64$",
+      "$2.66$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۳۹۶: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q106",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 106 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "داده‌های آماری در $14$ طبقه، دسته‌بندی شده‌اند. بازهٔ دسته سوم به صورت $(48, 52]$ می‌باشد. اگر این داده‌ها در $8$ طبقه، دسته‌بندی شوند، کران بالای دسته چهارم کدام است؟",
+    "options": [
+      "$67$",
+      "$68$",
+      "$69$",
+      "$70$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۳۹۶: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q23",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "حاصل جمع چهار جملهٔ نخستین از تصاعد هندسی نزولی $16$، $8$، $4$، ... برابر چیست؟",
+    "options": [
+      "$28$",
+      "$30$",
+      "$31$",
+      "$32$"
+    ],
+    "correctIndex": 1,
+    "explanation": "چهار جملهٔ اول این دنباله عبارت‌اند از ۱۶، ۸، ۴ و ۲ که مجموع آن‌ها برابر 16 + 8 + 4 + 2 = ۳۰ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q20",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "سه عبارت جبری $x - 1$، $x + 2$ و $x + 8$ به ترتیب سه جملهٔ متوالی یک تصاعد هندسی می‌سازند؛ عدد $x$ کدام است؟",
+    "options": [
+      "$3$",
+      "$5$",
+      "$4$",
+      "$6$"
+    ],
+    "correctIndex": 2,
+    "explanation": "طبق خاصیت واسطهٔ هندسی داریم (x + 2)² = (x - 1)(x + 8) یعنی x² + 4x + 4 = x² + 7x - 8 که می‌دهد 3x = 12 و x = ۴ (جملات ۳، ۶ و ۱۲ می‌شوند).",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q101",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 101 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "اگر مجموعه‌های $A = \\left\\{\\frac{1}{x} \\mid x \\in \\mathbb{N}\\right\\}$ و $B = \\left\\{\\frac{x}{8} \\mid x \\in \\mathbb{N}\\right\\}$ مفروض باشند، کدام یک از مجموعه‌های زیر متناهی است؟",
+    "options": [
+      "$A - B$",
+      "$B - A$",
+      "$A \\cap B$",
+      "$A \\cup B$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۳۹۶: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q116",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 116 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "اگر $\\log x = 2.72$، $y = 10^{1.03}$ و $\\log z = 0.52$ باشند، حاصل $\\log\\left(\\frac{y\\sqrt{x}}{z^3}\\right)$ کدام است؟",
+    "options": [
+      "$0.78$",
+      "$0.83$",
+      "$0.94$",
+      "$1.02$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q104",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 104 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "حاصل $\\frac{2}{2 + \\sqrt{5}} - \\sqrt{20} + \\sqrt{48} \\times \\frac{\\sqrt{3}}{3}$، کدام است؟",
+    "options": [
+      "صفر",
+      "$1$",
+      "$2$",
+      "$\\sqrt{5}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۳۹۶: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q113",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 113 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "شش رقم $8, 4, 8, 3, 7$ و $2$، را از مقوا بریده و هر سه رقم انتخابی از آن‌ها را در کنار هم جابه‌جا می‌کنیم. چند عدد سه رقمی متمایز حاصل می‌شود؟",
+    "options": [
+      "$60$",
+      "$63$",
+      "$72$",
+      "$75$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q119",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 119 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "از بین $20$ کارت یکسان که اعداد $1$ تا $20$ بر روی آن‌ها نوشته شده است، دو کارت با شماره‌های زوج را کنار می‌کشیم، از بین بقیه به تصادف یک کارت بیرون می‌آوریم. با کدام احتمال عدد این کارت زوج است؟",
+    "options": [
+      "$\\frac{4}{9}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{5}{9}$",
+      "$\\frac{7}{18}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q21",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "جملهٔ پنجم دنبالهٔ هندسی $81$، $-27$، $9$، ... کدام است؟",
+    "options": [
+      "$-3$",
+      "$-1$",
+      "$3$",
+      "$1$"
+    ],
+    "correctIndex": 3,
+    "explanation": "در این دنباله a₁ = 81 و قدر نسبت r = -27 / 81 = -1/3 است. بنابراین a₅ = 81 × (-1/3)⁴ = 81 × (1/81) = ۱.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q105",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 105 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "در تقسیم عبارت $6x^3 - 13x^2 + 18x$ بر دو جمله‌ای $3x - 2$، مقدار چند جمله‌ای خارج قسمت، به ازای $x = 2$ کدام است؟",
+    "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۳۹۶: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q25",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "قیمت یک کالا $200$ میلیون تومان است و هر سال $10$ درصد از ارزش سال قبل خود را از دست می‌دهد. ارزش این کالا پس از $2$ سال چند میلیون تومان است؟",
+    "options": [
+      "$160$",
+      "$180$",
+      "$182$",
+      "$162$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کاهش ۱۰ درصدی یعنی ضرب در ۰/۹ در هر سال. پس ارزش کالا پس از ۲ سال برابر 200 × (0.9)² = 200 × 0.81 = ۱۶۲ میلیون تومان است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-konkur-1395-q114",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 114 کنکور ۱۳۹۵",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1395,
+    "examSession": "کنکور سراسری ۱۳۹۵ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۵",
+    "text": "کارفرمایی به یک کارگر مبتدی، در هفته اول $750$ واحد پول دستمزد می‌دهد. متعهد می‌شود که در صورت رضایت‌کاری در پایان هر هفته، $25$ واحد پول بر دستمزد وی اضافه کند تا به دستمزد ثابت $2000$ واحد پول برسد. با رضایت‌کاری پس از چند هفته، به دستمزد ثابت می‌رسد؟",
+    "options": [
+      "$48$",
+      "$49$",
+      "$50$",
+      "$51$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۵ (دفترچه C): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p08-q22",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "دنبالهٔ هندسی",
+    "text": "تعداد باکتری‌های یک کشت آزمایشگاهی در ابتدا $10$ هزار عدد است و هر ساعت $2$ برابر می‌شود. پس از $6$ ساعت تعداد باکتری‌ها به چند هزار عدد می‌رسد؟",
+    "options": [
+      "$640$",
+      "$120$",
+      "$320$",
+      "$1280$"
+    ],
+    "correctIndex": 0,
+    "explanation": "پس از ۶ ساعت، تعداد باکتری‌ها ۶ بار دو برابر شده است: 10 × 2⁶ = 10 × 64 = ۶۴۰ هزار عدد.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q107",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 107 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "شکل روبه‌رو، نمودار تجمعی داده‌های مفروض است. اگر داده‌های $17$ و $15$ و $14$ و $12$ به آن‌ها افزوده شود، فراوانی نسبی داده‌های جدید در بازه $(14, 17]$، کدام است؟",
+    "options": [
+      "$0.10$",
+      "$0.11$",
+      "$0.12$",
+      "$0.14$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۶: گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1396/hq-konkur-1396-q107-1.webp",
+        "alt": "نمودار فراوانی تجمعی F بر حسب x با نقاط (۱۱, ۹)، (۱۴, ۲۴)، (۱۷, ۲۸)، (۲۰, ۳۸) و (۲۳, ۴۶)",
+        "width": 386,
+        "height": 411,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

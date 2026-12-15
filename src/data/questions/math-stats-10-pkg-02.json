@@ -1,0 +1,650 @@
+[
+  {
+    "id": "hq-math-stats-10-p02-q19",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "معادلهٔ $x^2 + (m - 1)x + 4 = 0$ به ازای چند مقدار صحیح $m$ فاقد ریشهٔ حقیقی است؟",
+    "options": [
+      "$5$",
+      "$6$",
+      "$8$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "برای اینکه معادله ریشهٔ حقیقی نداشته باشد باید Δ < 0 باشد: (m - 1)² - 16 < 0 یعنی |m - 1| < 4 یا -3 < m < 5. مقادیر صحیح m در این بازه عبارت‌اند از -2, -1, 0, 1, 2, 3, 4 که ۷ عدد است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q113",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 113 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "بین دو عدد $4$ و $972$، چهار عدد صحیح طوری قرار می‌دهیم که جملات دنبالهٔ هندسی از $4$ شروع و به $972$ ختم شوند. مجموع این $6$ عدد، کدام است؟",
+    "options": [
+      "$1456$",
+      "$1468$",
+      "$1546$",
+      "$1654$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۸: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p02-q20",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "اگر $\\alpha$ و $\\beta$ ریشه‌های معادلهٔ $3x^2 - 12x + 7 = 0$ باشند، مقدار $\\alpha ^2 + \\beta ^2$ کدام است؟",
+    "options": [
+      "$\\frac{34}{3}$",
+      "$\\frac{48}{3}$",
+      "$\\frac{62}{3}$",
+      "$10$"
+    ],
+    "correctIndex": 0,
+    "explanation": "مجموع ریشه‌ها α + β = 12/3 = 4 و حاصل‌ضرب ریشه‌ها αβ = 7/3 است. با استفاده از اتحاد α² + β² = (α + β)² - 2αβ داریم: 4² - 2(7/3) = 16 - 14/3 = 34/3.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p02-q22",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "کدام معادلهٔ درجهٔ دوم دارای ریشه‌های $2 + \\sqrt{3}$ و $2 - \\sqrt{3}$ است؟",
+    "options": [
+      "$x^2 + 4x + 1 = 0$",
+      "$x^2 - 4x + 7 = 0$",
+      "$x^2 - 4x + 1 = 0$",
+      "$x^2 - 2x + 1 = 0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "مجموع دو ریشه برابر S = (2 + √3) + (2 - √3) = 4 و حاصل‌ضرب آن‌ها P = 2² - (√3)² = 4 - 3 = 1 است. معادلهٔ درجهٔ دوم به صورت x² - Sx + P = 0 یعنی x² - 4x + 1 = 0 نوشته می‌شود.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q116",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 116 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "اگر $p$ گزارهٔ درست و $q$ گزارهٔ نادرست و $r$ گزارهٔ دلخواه باشد، ارزش گزارهٔ $(r \\Leftrightarrow p) \\Rightarrow (p \\land q)$، برابر ارزش کدام است؟",
+    "options": [
+      "$r$",
+      "همیشه درست",
+      "$\\sim r$",
+      "همیشه نادرست"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p02-q24",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "در معادلهٔ $x^2 - 8x + m = 0$ یکی از ریشه‌ها سه برابر ریشهٔ دیگر است. مقدار $m$ کدام است؟",
+    "options": [
+      "$12$",
+      "$6$",
+      "$15$",
+      "$16$"
+    ],
+    "correctIndex": 0,
+    "explanation": "اگر ریشه‌ها r و 3r باشند، مجموع آن‌ها r + 3r = 4r = 8 است؛ پس r = 2 و ریشه‌ها ۲ و ۶ هستند. بنابراین m = P = 2 × 6 = ۱۲ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q115",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 115 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "در مورد گردآوری داده‌ها، کدام بیان درست است؟",
+    "options": [
+      "علم آمار نحوۀ گردآوری، سازمان‌دهی، تحلیل و تفسیر اطلاعات است.",
+      "یک روش آماری مناسب می‌تواند دقیق‌تر از داده‌ها و حقایق اصلی باشد.",
+      "دادگان‌ها همیشه اطلاعات ثبتی را در اختیار آمارگر قرار می‌دهند.",
+      "عدد آماره همواره کوچک‌تر از عدد پارامتر است."
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۸: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۳ · درس ۱: گردآوری داده‌ها",
+      "pageNumber": 83
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q112",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 112 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "مجموع $30$ عدد طبیعی فرد متوالی، با کوچک‌ترین عدد $51$، کدام است؟",
+    "options": [
+      "$1800$",
+      "$2100$",
+      "$2250$",
+      "$2400$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۸: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q117",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 117 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "اگر $f = \\{(4, 3m + 2), (2n - 5, t), (m, 8), (3, n^2 - 2n)\\}$ یک تابع ثابت سه‌عضوی باشد، $m + n + t$، کدام است؟",
+    "options": [
+      "$10$",
+      "$11$",
+      "$12$",
+      "$14$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۸: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q104",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 104 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "اگر $f = \\{(1, 5), (5, 3), (2, 6), (3, 4)\\}$ و $g = \\{(4, 1), (3, 2), (1, 2), (5, 6)\\}$ باشند، برد تابع $\\frac{f + g}{f - g}$، کدام است؟",
+    "options": [
+      "$\\left\\{-3, 2, \\frac{5}{3}\\right\\}$",
+      "$\\left\\{-3, 3, \\frac{7}{3}\\right\\}$",
+      "$\\left\\{-2, 4, \\frac{5}{3}\\right\\}$",
+      "$\\left\\{-2, 3, \\frac{7}{3}\\right\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q119",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 119 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "در نمودار سری زمانی، خطا برای هر نقطه، برابر کدام است؟",
+    "options": [
+      "قدرمطلق تفاضل مقدار واقعی از درون‌یابی آن",
+      "نصف درون‌یابی خطی است.",
+      "قدرمطلق تفاضل مقدار واقعی از برون‌یابی آن",
+      "نصف برون‌یابی خطی است."
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۸: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۳ · درس ۲: سری‌های زمانی",
+      "pageNumber": 67
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q107",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 107 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در بسط عبارت $(a^2 + 4b)^3$، ضریب $a^4b$، کدام است؟",
+    "options": [
+      "$4$",
+      "$6$",
+      "$8$",
+      "$12$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p02-q25",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "در معادلهٔ $x^2 + (k^2 - 9)x - 4 = 0$ اگر دو ریشه قرینهٔ یکدیگر باشند، مقادیر ممکن برای $k$ کدام است؟",
+    "options": [
+      "فقط $3$",
+      "$3$ و $-3$",
+      "$2$ و $-2$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "اگر دو ریشه قرینهٔ هم باشند، مجموع ریشه‌ها صفر است (S = -b/a = 0). پس -(k² - 9) = 0 که می‌دهد k = 3 یا k = -3. در این حالت معادله x² - 4 = 0 می‌شود که دو ریشهٔ حقیقی قرینهٔ ۲ و -۲ دارد.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p02-q21",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "مجموع معکوس ریشه‌های معادلهٔ $2x^2 + 7x - 5 = 0$ کدام است؟",
+    "options": [
+      "$-\\frac{7}{5}$",
+      "$\\frac{7}{5}$",
+      "$-\\frac{5}{7}$",
+      "$\\frac{7}{2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "مجموع معکوس ریشه‌ها برابر (1/x₁) + (1/x₂) = (x₁ + x₂) / (x₁x₂) = S / P است. از معادله داریم S = -7/2 و P = -5/2؛ پس S/P = (-7/2) ÷ (-5/2) = ۷/۵.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q105",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 105 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "دو تابع با ضابطه‌های $f(x) = x^2 - 2x - 2$ و $g(x) = \\frac{|x|}{x}$، در نقطه‌ای با کدام طول، مشترک‌اند؟",
+    "options": [
+      "$1 - \\sqrt{2}$ و $3$",
+      "$1 + \\sqrt{2}$ و $-1$",
+      "$1 + \\sqrt{2}$ و $3$",
+      "$1 - \\sqrt{2}$ و $-1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p02-q23",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "هنگام حل معادلهٔ $x^2 - 6x + 2 = 0$ به روش مربع کامل، معادله به کدام صورت درمی‌آید؟",
+    "options": [
+      "$(x - 3)^2 = 11$",
+      "$(x - 6)^2 = 34$",
+      "$(x + 3)^2 = 7$",
+      "$(x - 3)^2 = 7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "با انتقال ۲ به سمت راست داریم x² - 6x = -2. مربع نصف ضریب x یعنی (-3)² = 9 را به دو طرف اضافه می‌کنیم: x² - 6x + 9 = -2 + 9 که به صورت (x - 3)² = 7 درمی‌آید.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q114",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 114 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "حاصل $2^{0.76} \\times 4^{0.12} \\times 8^{-\\frac{1}{3}}$، کدام است؟",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{2}$",
+      "$1$",
+      "$2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q103",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 103 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "مجموع ریشه‌های معادله $\\frac{2x - 1}{x + 2} - \\frac{x - 3}{x - 2} = \\frac{2}{3}$، کدام است؟",
+    "options": [
+      "$-4$",
+      "$4$",
+      "$6$",
+      "$12$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q101",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 101 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "اگر عبارت مخرج کسرها، صفر نباشند، حاصل عبارت $\\frac{x^3 + 3x^2 + 2x}{x(x + 1)(x^2 - 4)} - \\frac{2}{x^2 - 2x}$، کدام است؟",
+    "options": [
+      "$\\frac{1}{x}$",
+      "$\\frac{1}{x - 2}$",
+      "$\\frac{2}{x}$",
+      "$\\frac{x}{x - 2}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q111",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 111 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "در دنبالهٔ اعداد $1, 2, 4, 7, 11, 16, \\dots$، جملهٔ دهم، کدام است؟",
+    "options": [
+      "$37$",
+      "$42$",
+      "$45$",
+      "$46$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۳۹۸: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q110",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 110 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "یک سکه و یک تاس با هم پرتاب می‌شود، با کدام احتمال سکه «رو» و عدد تاس مضرب $3$ ظاهر می‌شود؟",
+    "options": [
+      "$\\frac{1}{12}$",
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{3}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۳۹۸: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q102",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 102 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در شکل زیر، مساحت مثلث متساوی‌الساقین، از $\\frac{2}{3}$ مساحت مربع به اندازه $\\frac{8}{3}$ واحد مربع، کمتر است. مساحت مثلث، کدام است؟",
+    "options": [
+      "$30$",
+      "$35$",
+      "$40$",
+      "$45$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q102-1.webp",
+        "alt": "مربعی که بر ضلع سمت راست آن مثلث متساوی‌الساقینی قرار دارد و ارتفاع مثلث عمود بر ضلع مشترک به طول ۱۰ رسم شده است.",
+        "width": 344,
+        "height": 169,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q118",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 118 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "در یک منطقه $1500$ نفر، از افراد $16$ ساله و بیشتر شاغل‌اند. در این منطقه $143$ نفر، $16$ ساله و بیشتر جویای کار هستند، حداقل چند شغل ایجاد شود تا نرخ بیکاری $6$ درصد باشد؟",
+    "options": [
+      "$40$",
+      "$45$",
+      "$50$",
+      "$60$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۳ · درس ۱: شاخص‌های آماری",
+      "pageNumber": 61
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q120",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 120 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "در ظرفی $4$ مهرهٔ سفید و $3$ مهرهٔ سیاه است. به‌تصادف $2$ مهره از ظرف خارج می‌کنیم. با کدام احتمال مهره‌های خارج شده، از یک رنگ هستند؟",
+    "options": [
+      "$\\frac{5}{14}$",
+      "$\\frac{3}{7}$",
+      "$\\frac{4}{7}$",
+      "$\\frac{9}{14}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۸: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q106",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 106 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "اگر $f(x) = [2x - 1]$ باشد، مقدار $f\\left(\\frac{\\sqrt{5}}{2}\\right) + f\\left(-\\frac{3}{4}\\right)$، کدام است؟",
+    "options": [
+      "صفر",
+      "$1$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

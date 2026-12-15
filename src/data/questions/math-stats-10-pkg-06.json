@@ -1,0 +1,650 @@
+[
+  {
+    "id": "hq-konkur-1402-q011",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 11 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "با کدام شرط، استدلال گزاره زیر، درست است؟\n«در یک مستطیل با اضلاع $a$ و $b$، اگر اندازه $a$، $\\frac{16}{9}$ برابر شود، اندازه قطر $\\frac{4}{3}$ برابر می‌شود.»",
+    "options": [
+      "$a > b$",
+      "$b = \\frac{4}{3}a$",
+      "$b = \\frac{16}{9}a$",
+      "برای هر مستطیلی، این گزاره درست است."
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 11 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q007",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 7 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "تابع $f(x) = |2x - 2|$ و $g(x) = [x]$ با دامنه $-1 \\le x \\le 1$ است. اگر مجموعه $A$ بُرد تابع $f + g$ باشد، کدام عدد عضو $A$ است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$-2$",
+      "$-3$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 7 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q008",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 8 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "شیب خط $y = ax + b$، $-1.5$ برابر شیب خط $y = cx + d$ است. اگر دو خط در $x = -2$ روی محور $x$ها یکدیگر را قطع کنند، محور تقارن $f(x) = \\left(\\frac{c}{2}x + d\\right)^2 - (ax + b)^2$ کدام است؟",
+    "options": [
+      "$x = -2$",
+      "$x = -3$",
+      "$x = -\\frac{3}{2}$",
+      "$x = -\\frac{7}{4}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 8 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q014",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 14 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "تابع هزینه برای تولید تعداد $x$ کالا از یک محصول، به‌صورت خطی است. به ازای هزینه‌های $850$ و $1000$ تومانی به‌ترتیب $20$ و $25$ کالا تولید می‌شود. اگر شرکت هر کالا را $55$ تومان بفروشد، این شرکت، حداقل چه تعداد از این کالا را باید بفروشد تا سوددهی آغاز شود؟",
+    "options": [
+      "$9$",
+      "$10$",
+      "$11$",
+      "$12$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 14 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی",
+      "pageNumber": 62
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q017",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 17 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "در یک مسابقه دومیدانی، $7$ نفر شرکت کرده‌اند که $3$ دانش‌آموز از مدرسه $A$ و $4$ دانش‌آموز از مدرسه $B$ به خط پایان رسیده‌اند. با کدام احتمال، مقام اول و آخر، از مدرسه $A$ است؟",
+    "options": [
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{7}$",
+      "$\\frac{5}{9}$",
+      "$\\frac{3}{14}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 17 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q25",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع درجهٔ ۲",
+    "text": "معادلهٔ محور تقارن سهمی $y = 3x^2 - 12x + 5$ کدام است؟",
+    "options": [
+      "$x = -2$",
+      "$x = 2$",
+      "$x = 4$",
+      "$y = -7$"
+    ],
+    "correctIndex": 1,
+    "explanation": "معادلهٔ محور تقارن سهمی به صورت x = -b / (2a) است. در اینجا x = -(-12) / (2 × 3) = 12 / 6 = 2 است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۴: نمودار تابع درجهٔ ۲"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q015",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 15 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "محصول تولیدی یک شرکت، در بطری بسته‌بندی می‌شود. بنا بر آنچه روی بطری‌ها درج شده، تقریباً حجم $96\\%$ بطری‌های بسته‌بندی‌شده، بین $220$ و $230$ میلی‌لیتر است. واریانس حجم بطری‌ها کدام است؟",
+    "options": [
+      "$2.56$",
+      "$6.25$",
+      "$16$",
+      "$25$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 15 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q005",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 5 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "رابطه $f = \\{(a, x + y), (b, m^2), (a, m^2 - 1), (b, x - y), (a, 4)\\}$ یک تابع است. مقدار $x^2 + y^2$ کدام است؟",
+    "options": [
+      "$2.5$",
+      "$20.5$",
+      "$24$",
+      "$42$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 5 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q21",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع خطی",
+    "text": "اگر نقطهٔ $(a , b)$ محل تقاطع دو خط $y = 3x - 5$ و $y = -x + 7$ باشد، مقدار $a + b$ کدام است؟",
+    "options": [
+      "$5$",
+      "$7$",
+      "$6$",
+      "$8$"
+    ],
+    "correctIndex": 1,
+    "explanation": "در نقطهٔ تقاطع دو ضابطه برابرند: 3x - 5 = -x + 7 که می‌دهد 4x = 12 و x = 3. با جایگذاری در یکی از خطوط، y = 3(3) - 5 = 4 به دست می‌آید؛ پس a + b = 3 + 4 = ۷.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q016",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 16 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "$3$ نفر به همراه علی و حسن قرار است در یک هتل، هرکدام در یک اتاق، اقامت کنند. هتل سه اتاق خالی کنار هم در یک طرف راهرو و دو اتاق دیگر در کنار هم، در طرف دیگر راهرو دارد. به چند طریق، این افراد در اتاق‌ها می‌توانند اقامت کنند؛ به‌طوری‌که علی و حسن در اتاق‌های کنار هم ساکن شوند؟",
+    "options": [
+      "$8$",
+      "$24$",
+      "$36$",
+      "$72$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 16 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q23",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع درجهٔ ۲",
+    "text": "بیشترین مقدار (ماکزیمم) تابع $f(x) = -2x^2 + 8x - 3$ کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$8$",
+      "$5$"
+    ],
+    "correctIndex": 3,
+    "explanation": "چون ضریب x² منفی است (a = -2 < 0)، دهانهٔ سهمی رو به پایین است و تابع در رأس خود ماکزیمم دارد. طول رأس h = -8 / (2 × -2) = 2 و ماکزیمم برابر f(2) = -2(4) + 8(2) - 3 = -8 + 16 - 3 = ۵ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۴: نمودار تابع درجهٔ ۲"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q002",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 2 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "می‌خواهیم دورتادور باغچه‌ای به شکل مستطیل که طول آن، دو برابر عرض آن است را حصار بکشیم، به‌طوری‌که بازدیدکنندگان به یک متری باغچه نزدیک نشوند. اگر مساحت زمین محصورشده، $1 + \\frac{1}{18}\\pi$ برابر بیشتر از مساحت باغچه باشد، طول باغچه چند متر است؟",
+    "options": [
+      "$8$",
+      "$6$",
+      "$4$",
+      "$3$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 2 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q019",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 19 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "اگر ریشه دوم جملات دوم، نهم و شانزدهم از یک دنباله حسابی، سه جمله متوالی از یک دنباله هندسی را تشکیل دهند، نسبت‌مشترک دنباله هندسی کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 19 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 85
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q20",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع خطی",
+    "text": "عرض از مبدأ خطی که از نقطهٔ $(3 , 1)$ می‌گذرد و با خط $y = -2x + 5$ موازی است، کدام است؟",
+    "options": [
+      "$7$",
+      "$5$",
+      "$6$",
+      "$-5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "دو خط موازی شیب برابر دارند؛ پس شیب خط مورد نظر m = -2 است. با قرار دادن نقطهٔ (3 , 1) در y = -2x + b داریم 1 = -2(3) + b که می‌دهد b = ۷.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q009",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 9 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "برای رسم نمودار تابع $y = -\\frac{1}{2}|2x + 1|$ به کمک نمودار $y = |x|$، کدام مورد برای کامل کردن جمله زیر، مناسب است؟\n«ابتدا نمودار تابع قدرمطلق را $\\frac{1}{2}$ واحد به سمت ................ جابه‌جا کرده و سپس قرینه آن را نسبت به محور ................ رسم می‌کنیم.»",
+    "options": [
+      "چپ - $x$ها",
+      "راست - $x$ها",
+      "بالا - $y$ها",
+      "پایین - $y$ها"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 9 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی",
+      "pageNumber": 59
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q19",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع خطی",
+    "text": "مساحت مثلثی که خط $2x + 3y = 12$ با محورهای مختصات می‌سازد، چند واحد مربع است؟",
+    "options": [
+      "$6$",
+      "$10$",
+      "$24$",
+      "$12$"
+    ],
+    "correctIndex": 3,
+    "explanation": "برای یافتن محل برخورد با محور x، قرار می‌دهیم y = 0 که می‌دهد x = 6. برای برخورد با محور y، قرار می‌دهیم x = 0 که می‌دهد y = 4. پس مساحت مثلث قائم‌الزاویه برابر (۶ × ۴) ÷ ۲ = ۱۲ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q018",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 18 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "مقدار $a_3 = \\frac{17}{12}$ از رابطه بازگشتی $a_{n+1} = \\frac{1}{2}\\left(a_n + \\frac{a_1}{a_n}\\right)$، تقریبی از $\\sqrt{k}$ است. اگر $k \\in \\mathbb{N}$ و $a_1 = k$ باشد، مقدار $k$ کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$5$",
+      "$7$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 18 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q006",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 6 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "ضرایب معادله $2kx^2 - 4x - 4k - 5 = 0$ صحیح هستند. اگر به ازای مقدار $k$، حاصل‌ضرب ریشه‌های این معادله دارای بیشترین مقدار باشد، مقدار $\\Delta$ کدام است؟",
+    "options": [
+      "$4$",
+      "$5$",
+      "$7$",
+      "$28$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 6 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q22",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع درجهٔ ۲",
+    "text": "مختصات رأس سهمی $f(x) = x^2 - 6x + 11$ کدام است؟",
+    "options": [
+      "$(-3 , 2)$",
+      "$(3 , -2)$",
+      "$(3 , 2)$",
+      "$(6 , 11)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "طول رأس سهمی برابر x_v = -b / (2a) = 6 / 2 = 3 است. عرض رأس برابر f(3) = 3² - 6(3) + 11 = 9 - 18 + 11 = 2 می‌باشد؛ پس رأس (3 , 2) است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۴: نمودار تابع درجهٔ ۲"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q004",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 4 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "برای برخی مقادیر $x$، زوج مرتب $(f(x) + f(-x), 3x^2 - 17x + 15)$ روی نیمساز ناحیه دوم و چهارم قرار دارد. اگر تابع $f$ همانی با دامنه $\\mathbb{R}$ باشد، اختلاف مقادیر $x$ کدام است؟",
+    "options": [
+      "$\\frac{7}{3}$",
+      "$\\frac{10}{3}$",
+      "$\\frac{13}{3}$",
+      "$\\frac{17}{3}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 4 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q010",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 10 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "به یک مرکز درمانی، هر روز تعدادی بیمار مراجعه می‌کنند. نمودار زیر، تعداد مراجعه‌کنندگان در روزهای کاری یک هفته به این مرکز درمانی را نشان می‌دهد. کدام عدد می‌تواند میانه تعداد بیماران در این هفته باشد؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$6$",
+      "$7$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 10 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1402/hq-konkur-1402-q010-1.webp",
+        "alt": "نمودار خطی تعداد بیماران از شنبه تا پنج‌شنبه؛ شنبه روی محور افقی در پایین‌ترین نقطه، یکشنبه افزایش، دوشنبه کمی کاهش، سه‌شنبه افزایش، چهارشنبه بیشترین مقدار برابر ۹، پنج‌شنبه کاهش به مقداری بین دوشنبه و سه‌شنبه.",
+        "width": 456,
+        "height": 339,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q003",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 3 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "اگر $\\alpha$ و $\\beta$ ریشه‌های معادله $x^2 + 7x - 3 = 0$ و $\\alpha > 0$ باشد، حاصل $|\\alpha + 2\\beta| + |\\alpha| - |\\beta|$ کدام است؟",
+    "options": [
+      "$2\\alpha + 3\\beta$",
+      "$-2\\alpha - 3\\beta$",
+      "$-\\beta$",
+      "$\\beta$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 3 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q013",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 13 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "قیمت برنج و گوشت در سال پایه به‌ترتیب $42$ و $137.5$ هزار تومان و در سال موردنظر به‌ترتیب $120$ و $240$ هزار تومان است. اگر شاخص بهای برنج و گوشت در سال موردنظر $240$ و مقادیر مصرفی برنج و گوشت به‌ترتیب $a$ و $16$ کیلوگرم باشد، مقدار $a$ چند کیلوگرم است؟",
+    "options": [
+      "$48$",
+      "$50$",
+      "$64$",
+      "$75$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 13 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q012",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 12 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "کدام مورد درخصوص ارزش گزاره $(p \\land \\sim q) \\Rightarrow q$، درست است؟",
+    "options": [
+      "هم‌ارز $p \\Rightarrow q$ است.",
+      "همواره نادرست است.",
+      "همواره درست است.",
+      "هم‌ارز $q \\Rightarrow \\sim p$ است."
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 12 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p06-q24",
+    "chapter": "فصل ۲: تابع",
+    "topic": "نمودار تابع درجهٔ ۲",
+    "text": "برد تابع $f(x) = x^2 + 4x + 7$ با دامنهٔ $\\mathbb{R}$ کدام است؟",
+    "options": [
+      "$[3 , +\\infty)$",
+      "$[7 , +\\infty)$",
+      "$(-\\infty , 3]$",
+      "$[-2 , +\\infty)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "با مربع کامل کردن داریم f(x) = (x + 2)² + 3. چون (x + 2)² ≥ 0 است، کمترین مقدار تابع برابر ۳ است و دهانهٔ سهمی رو به بالا است؛ بنابراین برد برابر [3 , +∞) می‌باشد.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۴: نمودار تابع درجهٔ ۲"
+    }
+  }
+]

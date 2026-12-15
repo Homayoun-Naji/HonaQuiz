@@ -1,0 +1,650 @@
+[
+  {
+    "id": "hq-math-stats-12-p10-q19",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "تابع $f(x) = (2m - 4)^x$ به‌ازای کدام مقادیر $m$ یک «تابع نمایی» است؟",
+    "options": [
+      "$m > 2$",
+      "$m \\neq 2$",
+      "$m > 0$ و $m \\neq 1$",
+      "$m > 2$ و $m \\neq \\frac{5}{2}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "در تابع نمایی f(x) = aˣ باید پایه مثبت و مخالف ۱ باشد (a > 0 و a ≠ 1). پس 2m - 4 > 0 ⇒ m > 2 و 2m - 4 ≠ 1 ⇒ m ≠ 5/2.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی",
+      "pageNumber": 101
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q111",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 111 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در معادلهٔ درجه دوم $2x^2 + (m + 1)x - 12 = 0$، مجموع دو ریشه $\\frac{5}{2}$ می‌باشد، ریشهٔ مثبت کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$6$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۳۹۷: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها",
+      "pageNumber": 23
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p10-q25",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "نمودار تمام توابع نمایی به صورت $f(x) = a^x$ (با $a > 0$ و $a \\neq 1$) همواره از کدام نقطهٔ ثابت می‌گذرد و برد آن کدام است؟",
+    "options": [
+      "نقطهٔ $(1, 0)$ و برد $\\mathbb{R}$",
+      "نقطهٔ $(0, 1)$ و برد $(0, +\\infty)$",
+      "نقطهٔ $(0, 1)$ و برد $[0, +\\infty)$",
+      "نقطهٔ $(1, 1)$ و برد $(0, +\\infty)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "برای هر پایهٔ مجاز a، مقدار f(0) = a⁰ = 1 است؛ پس نمودار همیشه از (0 , 1) می‌گذرد. همچنین aˣ همواره مثبت است، پس برد آن بازهٔ باز (0 , +∞) می‌باشد.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q105",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 105 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "نمرات ادبیات دانش‌آموزی در $10$ آزمون به‌صورت زیر است. با حذف دو نمرهٔ کمترین و بیشترین آن‌ها، مقدار انحراف معیار، تقریباً کدام است؟\n$$14, 12, 15, 9, 14, 15, 16, 15, 20, 11$$",
+    "options": [
+      "$0.9$",
+      "$1.2$",
+      "$1.5$",
+      "$1.6$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۳۹۸: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q109",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 109 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "اگر $f(x) = \\sqrt{|2x - 5|}$ باشد، مقدار $f(-2) + 2f\\left(\\frac{1}{2}\\right)$، کدام است؟",
+    "options": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۳۹۷: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p10-q21",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "نمودار تابع نمایی $f(x) = a^x$ از نقطهٔ $(3 , \\frac{1}{8})$ می‌گذرد. مقدار $f(-2)$ کدام است؟",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$4$",
+      "$2$",
+      "$8$"
+    ],
+    "correctIndex": 1,
+    "explanation": "از f(3) = 1/8 داریم a³ = 1/8 ⇒ a = 1/2. بنابراین f(x) = (1/2)ˣ و مقدار f(-2) = (1/2)⁻² = 2² = ۴ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی",
+      "pageNumber": 101
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q104",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 104 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "می‌خواهیم با یک قطعه سیم به‌طول $56$ متر، زمینی به‌شکل مستطیل، که یک طرف آن دیوار است محصور شود. بیشترین مساحت زمین محصور شده، کدام است؟",
+    "options": [
+      "$364$",
+      "$378$",
+      "$392$",
+      "$406$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1398/hq-konkur-1398-q104-1.webp",
+        "alt": "مستطیلی که ضلع بالایی آن متصل به یک دیوار هاشورخورده است و سه ضلع دیگر با سیم محصور شده‌اند.",
+        "width": 471,
+        "height": 198,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q118",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 118 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در یک قطعه زمین اگر $30$ بوته گوجه‌فرنگی با فاصله‌های مساوی از هم کاشته شوند، هر بوته $4$ کیلو محصول می‌دهد. به ازای هر بوته اضافی که کاشته شود، $\\frac{1}{10}$ کیلو از میانگین محصول بوته‌ها کم می‌شود. بیشترین محصول برداشتی، کدام است؟",
+    "options": [
+      "$122.5$",
+      "$127.5$",
+      "$130.5$",
+      "$132.5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p10-q23",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "ریشهٔ معادلهٔ $\\left(\\frac{1}{3}\\right)^{x + 2} = 9^{x - 1}$ کدام است؟",
+    "options": [
+      "$-1$",
+      "$1$",
+      "$2$",
+      "$0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "هر دو طرف را به پایهٔ ۳ می‌بریم: 3^(-(x + 2)) = (3²)^(x - 1) ⇒ 3^(-x - 2) = 3^(2x - 2). با مساوی قرار دادن توان‌ها داریم -x - 2 = 2x - 2 ⇒ 3x = 0 ⇒ x = ۰.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q102",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 102 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "به‌ازای کدام مقدار $a$، معادلهٔ $\\frac{a + 2}{x - 1} - 1 = \\frac{x - 2}{ax - 5}$، دارای جواب $x = 3$ است؟",
+    "options": [
+      "$-2 , \\frac{1}{3}$",
+      "$2 , -\\frac{1}{3}$",
+      "$1 , -\\frac{2}{3}$",
+      "$1 , \\frac{2}{3}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۳۹۸: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q101",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 101 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "حاصل عبارت بامعنی $\\frac{2x^2 - x}{4x^2 - 1} + \\frac{x - 1}{2x + 1} - \\frac{2x + 1}{2x - 1}$، به‌صورت $\\frac{P(x)}{4x^2 - 1}$ است. $P(x)$ کدام است؟",
+    "options": [
+      "$-8x$",
+      "$-4x$",
+      "$-4x + 1$",
+      "$2x - 3$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۳۹۸: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p10-q24",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "جرم اولیهٔ یک مادهٔ رادیواکتیو $80$ گرم و نیمه‌عمر آن $4$ ساعت است (هر $4$ ساعت جرم آن نصف می‌شود). پس از $12$ ساعت چند گرم از این ماده باقی می‌ماند؟",
+    "options": [
+      "$10$ گرم",
+      "$5$ گرم",
+      "$20$ گرم",
+      "$40$ گرم"
+    ],
+    "correctIndex": 0,
+    "explanation": "تعداد دوره‌های ۴ ساعته در ۱۲ ساعت برابر 12 ÷ 4 = 3 دوره است. جرم باقی‌مانده برابر 80 × (1/2)³ = 80 / 8 = ۱۰ گرم است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q108",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 108 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "نمودار زیر طول $80$ گیاه پرورش‌داده‌شده در یک آزمایشگاه است. واریانس طول‌ها کدام است؟",
+    "options": [
+      "$90$",
+      "$100$",
+      "$120$",
+      "$125$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۳۹۷: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1397/hq-konkur-1397-q108-1.webp",
+        "alt": "نمودار ستونی فراوانی (f) بر حسب طول (x)؛ بازه‌های ۵–۱۵ با فراوانی ۱۰، ۱۵–۲۵ با فراوانی ۱۵، ۲۵–۳۵ با فراوانی ۲۵، ۳۵–۴۵ با فراوانی ۲۵، ۴۵–۵۵ با فراوانی ۵",
+        "width": 644,
+        "height": 450,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q116",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 116 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در دنبالهٔ مثلثی، مجموع هر دو جملهٔ متوالی، کدام دنباله را تشکیل می‌دهند؟",
+    "options": [
+      "مربعی",
+      "حسابی",
+      "هندسی",
+      "فیبوناچی"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q114",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 114 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "با کدام روش، اطمینان قطعی به درستی یا نادرستی نتایج نداریم؟",
+    "options": [
+      "استنتاجی",
+      "وجود مثال نقض",
+      "استقرای ریاضی",
+      "استدلال استقرایی"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۷: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p10-q22",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "ریشهٔ حقیقی در معادلهٔ نمایی $2^{3x - 1} = 32$ در کدام گزینه درج شده است؟",
+    "options": [
+      "$1$",
+      "$3$",
+      "$2$",
+      "$\\frac{5}{3}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "عدد ۳۲ را به صورت توان ۲ می‌نویسیم: 32 = 2⁵. پس 2^(3x - 1) = 2⁵ که از تساوی توان‌ها داریم 3x - 1 = 5 ⇒ 3x = 6 ⇒ x = ۲.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q120",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 120 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "یک تاس قرمز و یک تاس سبز را با هم پرتاب می‌کنیم. احتمال اینکه مجموع دو عدد رو شده، برابر $7$ باشد، کدام است؟",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{2}{9}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{5}{18}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q113",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 113 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "با حروف کلمهٔ DANESH، چند رمز عبور چهار حرفی می‌توان ساخت، به‌طوری که حرف $S$ در هر رمز باشد؟",
+    "options": [
+      "$240$",
+      "$250$",
+      "$260$",
+      "$270$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p10-q20",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "تابع نمایی",
+    "text": "کدام یک از توابع نمایی زیر اکیداً «نزولی» است؟",
+    "options": [
+      "$f(x) = 2^x$",
+      "$g(x) = \\left(\\frac{3}{2}\\right)^x$",
+      "$h(x) = \\left(\\frac{2}{5}\\right)^x$",
+      "$k(x) = 10^x$"
+    ],
+    "correctIndex": 2,
+    "explanation": "تابع نمایی f(x) = aˣ زمانی نزولی است که 0 < a < 1 باشد. در میان گزینه‌ها فقط 2/5 بین ۰ و ۱ است؛ پس h(x) = (2/5)ˣ نزولی است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۳: تابع نمایی",
+      "pageNumber": 101
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q103",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 103 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "اگر رابطهٔ $\\{(5, 2a - b), (3, 7), (7, 2), (5, 4), (3, a + 2b)\\}$، یک تابع باشد، $a^2 - b^2$ کدام است؟",
+    "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q119",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 119 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "اعداد یک‌رقمی $1, 2, 3, \\dots, 9$ بر روی $9$ کارت یکسان نوشته شده است. اگر یک کارت از بین آن‌ها بیرون آوریم، احتمال اینکه عدد آن، بر $2$ یا $3$ بخش‌پذیر باشد، کدام است؟",
+    "options": [
+      "$\\frac{3}{5}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{5}{9}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q115",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 115 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "مجموع اعداد طبیعی فرد و متوالی شروع از $23$ و ختم به $61$، کدام است؟",
+    "options": [
+      "$780$",
+      "$840$",
+      "$850$",
+      "$870$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q112",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 112 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "فاصلهٔ رأس سهمی به معادلهٔ $y = 2x^2 - 3x + 4$، از نقطهٔ $A\\left(\\frac{19}{4}, -\\frac{1}{8}\\right)$، کدام است؟",
+    "options": [
+      "$4$",
+      "$5$",
+      "$4\\sqrt{2}$",
+      "$6$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q110",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 110 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "خط $d$ از نقطهٔ $A(-2, 4)$ و نقطهٔ تلاقی دو خط به معادلات $2x + y = 5$ و $3y - x + 6 = 0$، گذشته است. شیب خط $d$ کدام است؟",
+    "options": [
+      "$-2$",
+      "$-1$",
+      "$1$",
+      "$2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q117",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 117 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "اگر $\\log(x - 2) = 2\\log 2 - \\frac{1}{2}\\log\\left(\\frac{25}{4}\\right)$ باشد، $x$ کدام است؟",
+    "options": [
+      "$2.8$",
+      "$3.2$",
+      "$3.6$",
+      "$4.2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۷: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

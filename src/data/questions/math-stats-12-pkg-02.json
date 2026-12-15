@@ -1,0 +1,657 @@
+[
+  {
+    "id": "hq-konkur-1400-q120",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 120 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تعداد کالای فروخته شده توسط یک فروشگاه در هفته‌های اول تا هفتم به‌صورت جدول زیر است؛ پیش‌بینی‌ها نشان می‌دهد که تعداد کالایی که در هفته نهم به فروش می‌رسد $8$ کالا است. مقدار $x + y$ کدام است؟",
+    "options": [
+      "$26$",
+      "$36$",
+      "$50$",
+      "$76$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1400/hq-konkur-1400-q120-1.webp",
+        "alt": "جدول هفته ۱ تا ۷ با تعداد کالاهای فروخته شده به‌ترتیب ۸، x، ۵، y، ۱۵، ۱۰، ۱۲",
+        "width": 931,
+        "height": 165,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q108",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 108 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "نمودار تابع با ضابطه $f(x) = a\\left(\\frac{1}{2}\\right)^x + b$، محور $x$ها را با طول $-1$ و محور $y$ها را با عرض $2$ قطع می‌کند. مقدار تابع $f$ در $x = 1$ کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q24",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "احتمال",
+    "text": "اگر $P(A) = 0.4$، $P(B) = 0.5$ و $P(A \\cap B) = 0.15$ باشد، مقدار $P(A \\cup B)$ کدام است؟",
+    "options": [
+      "$0.75$",
+      "$0.65$",
+      "$0.85$",
+      "$0.90$"
+    ],
+    "correctIndex": 0,
+    "explanation": "طبق فرمول احتمال اجتماع دو پیشامد داریم: P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.4 + 0.5 - 0.15 = ۰/۷۵.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۲: احتمال"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q114",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 114 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر گزاره‌های $\\sim p \\Rightarrow q$ و $p \\Rightarrow q$ هر دو درست باشند، آنگاه کدام گزاره زیر همواره درست است؟",
+    "options": [
+      "$q \\lor p \\Rightarrow q$",
+      "$q \\lor p \\Rightarrow p$",
+      "$p \\land \\sim q$",
+      "$q \\lor p \\Rightarrow p \\land q$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q119",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 119 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "دامنه میان‌چارکی نمودار جعبه‌ای شامل $10$ داده، $25$ و اختلاف چارک اول با سبیل‌ها $38$ و $26$ است. اگر کوچک‌ترین عضو داده‌ها $3$ باشد، مجموع مقادیر ممکن برای چارک سوم کدام است؟",
+    "options": [
+      "$120$",
+      "$100$",
+      "$64$",
+      "$36$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q113",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 113 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "جدول ارزشی کدام‌یک از گزاره‌های زیر با جدول ارزشی گزاره $(p \\lor q) \\Rightarrow (q \\lor r)$، یکسان نیست؟",
+    "options": [
+      "$p \\Rightarrow (q \\lor r)$",
+      "$(p \\land q) \\lor r$",
+      "$\\sim p \\lor q \\lor r$",
+      "$(p \\Rightarrow q) \\lor r$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q115",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 115 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر متمم مجموعه $(A - B) \\cup (B - A)$ برابر $A \\cap B$ باشد، کدام عبارت درست است؟ ($S$ مجموعه مرجع است.)",
+    "options": [
+      "$A \\subseteq B$",
+      "$A \\subseteq B'$",
+      "$A \\cup B = S$",
+      "$A = \\emptyset$ یا $B = \\emptyset$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q104",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 104 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "ضابطه تابع $y = [-2x + |x|] + x$ در دامنه $-\\frac{2}{3} < x < -\\frac{1}{3}$ کدام است؟ ($[\\ ]$ نماد جزء صحیح است.)",
+    "options": [
+      "$-2x$",
+      "$x + 1$",
+      "$x - 2$",
+      "$2x + \\frac{8}{3}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q111",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 111 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "مجموع $10$ جمله اول یک دنباله حسابی $-26$ و نسبت جمله پانزدهم به جمله ششم دنباله $6$ است. جمله یازدهم دنباله کدام است؟",
+    "options": [
+      "$-13.6$",
+      "$-14.8$",
+      "$-15.6$",
+      "$-16.8$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q118",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 118 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "میانگین و واریانس داده‌های یک جامعه به‌ترتیب $152$ و $36$ است. تقریباً $96$ درصد داده‌ها در کدام فاصله قرار می‌گیرند؟",
+    "options": [
+      "$(116, 188)$",
+      "$(134, 170)$",
+      "$(146, 158)$",
+      "$(140, 164)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q112",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 112 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "جمله چهاردهم دنباله بازگشتی $a_{n+1} = \\frac{1}{a_n} + 1$ با فرض $a_{16} = \\frac{1597}{987}$ کدام است؟",
+    "options": [
+      "$\\frac{233}{377}$",
+      "$\\frac{377}{610}$",
+      "$\\frac{377}{233}$",
+      "$\\frac{610}{377}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q23",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "احتمال",
+    "text": "در پرتاب هم‌زمان $3$ سکهٔ سالم، احتمال اینکه حداقل یک سکه «رو» بیاید کدام است؟",
+    "options": [
+      "$\\frac{3}{8}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{5}{8}$",
+      "$\\frac{7}{8}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "پیشامد متمم «حداقل یک رو» این است که «هیچ سکه‌ای رو نیاید» (هر سه پشت بیایند) که احتمالش 1/8 است. پس احتمال مطلوب برابر 1 - 1/8 = ۷/۸ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۲: احتمال"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q106",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 106 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "نمودار تابع با ضابطه‌های سهمی $y = f(x)$ و خط راست $y = g(x)$ در صفحه مختصات مطابق شکل زیر داده شده است. مجموع جواب‌های معادله $f(x) = g^2(x)$ کدام است؟",
+    "options": [
+      "$-2$",
+      "$-\\frac{1}{2}$",
+      "$\\frac{1}{2}$",
+      "$2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1400/hq-konkur-1400-q106-1.webp",
+        "alt": "سهمی رو به پایین y = f(x) گذرنده از مبدأ (0,0) و نقطه (1,1) و محور xها در نقطه‌ای با طول بزرگ‌تر از ۱، و خط راست y = g(x) گذرنده از (0,1) و (1,0)",
+        "width": 538,
+        "height": 375,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q21",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "با ارقام $\\{2, 3, 4, 5, 6\\}$ چند عدد سه‌رقمی بزرگ‌تر از $400$ و بدون تکرار ارقام می‌توان نوشت؟",
+    "options": [
+      "$24$",
+      "$36$",
+      "$48$",
+      "$60$"
+    ],
+    "correctIndex": 1,
+    "explanation": "برای اینکه عدد بزرگ‌تر از ۴۰۰ باشد، رقم صدگان باید ۴، ۵ یا ۶ باشد (۳ انتخاب). برای دهگان ۴ رقم و برای یکان ۳ رقم باقی می‌ماند: 3 × 4 × 3 = ۳۶.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش",
+      "pageNumber": 6
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q25",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "احتمال",
+    "text": "دو پیشامد $A$ و $B$ ناسازگارند. اگر $P(A \\cup B) = 0.7$ و $P(A) = 0.35$ باشد، مقدار $P(B')$ کدام است؟",
+    "options": [
+      "$0.35$",
+      "$0.65$",
+      "$0.30$",
+      "$0.70$"
+    ],
+    "correctIndex": 1,
+    "explanation": "چون A و B ناسازگارند، P(A ∩ B) = 0 و در نتیجه P(A ∪ B) = P(A) + P(B). پس 0.7 = 0.35 + P(B) که می‌دهد P(B) = 0.35. بنابراین P(B') = 1 - 0.35 = ۰/۶۵.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۲: احتمال"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q20",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "از بین $6$ داوطلب، به چند طریق می‌توان یک رئیس، یک نایب‌رئیس و یک دبیر انتخاب کرد (هر نفر حداکثر یک سمت بگیرد)؟",
+    "options": [
+      "$120$",
+      "$20$",
+      "$60$",
+      "$216$"
+    ],
+    "correctIndex": 0,
+    "explanation": "برای رئیس ۶ انتخاب، برای نایب‌رئیس ۵ انتخاب و برای دبیر ۴ انتخاب داریم؛ پس تعداد کل حالات برابر 6 × 5 × 4 = ۱۲۰ طریق است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q22",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "احتمال",
+    "text": "دو تاس همگن را با هم پرتاب می‌کنیم. احتمال اینکه مجموع اعداد رو شده برابر $9$ شود، کدام است؟",
+    "options": [
+      "$\\frac{1}{12}$",
+      "$\\frac{5}{36}$",
+      "$\\frac{1}{9}$",
+      "$\\frac{1}{6}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "فضای نمونه دارای 6 × 6 = 36 عضو است. حالات مطلوب با مجموع ۹ عبارت‌اند از (3,6)، (4,5)، (5,4) و (6,3) که ۴ حالت است. پس احتمال برابر 4/36 = ۱/۹ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۲: احتمال"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q101",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 101 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "در شکل زیر، مساحت مربع از $\\frac{1}{3}$ مساحت مثلث به اندازه $3$ واحد مربع بیشتر است. مساحت ذوزنقه، کدام است؟",
+    "options": [
+      "$5$",
+      "$5.5$",
+      "$6.5$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1401/hq-konkur-1401-q101-1.webp",
+        "alt": "یک ذوزنقه قائم‌الزاویه شامل یک مربع هاشورخورده در سمت چپ و یک مثلث قائم‌الزاویه چسبیده به ضلع عمودی سمت راست آن که طول ضلع مشترک (ارتفاع مثلث و ضلع مربع) برابر ۲ است",
+        "width": 261,
+        "height": 127,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p02-q19",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "بین شهرهای الف و ب $3$ جاده و بین شهرهای ب و ج $4$ جاده وجود دارد. شخصی می‌خواهد از الف به ج برود و برگردد به طوری که در مسیر برگشت از هیچ‌یک از جاده‌های مسیر رفت استفاده نکند. چند مسیر رفت‌وبرگشت وجود دارد؟",
+    "options": [
+      "$24$",
+      "$96$",
+      "$144$",
+      "$72$"
+    ],
+    "correctIndex": 3,
+    "explanation": "برای رفت از الف به ب (۳ راه) و از ب به ج (۴ راه) داریم: 3 × 4 = 12 حالت. برای برگشت از ج به ب (۳ راه باقی‌مانده) و از ب به الف (۲ راه باقی‌مانده) داریم: 3 × 2 = 6 حالت. کل: 12 × 6 = ۷۲.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q116",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 116 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "یک کتابخانه شامل $5$ کتاب ریاضی، $3$ کتاب ادبیات و $2$ کتاب داستان است. $4$ کتاب به دلخواه انتخاب می‌کنیم. با کدام احتمال این چهار کتاب، حداقل در دو موضوع مختلف هستند؟",
+    "options": [
+      "$\\frac{19}{21}$",
+      "$\\frac{13}{14}$",
+      "$\\frac{20}{21}$",
+      "$\\frac{41}{42}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q110",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 110 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر $4x$، $z$، $y$ و $x - \\frac{3}{2}$ جملات متوالی یک دنباله هندسی باشند، مقدار $|x| + |y| + |z|$ کدام است؟",
+    "options": [
+      "$1$",
+      "$3$",
+      "$5$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 83
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q107",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 107 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "فرض کنید تابع $f$ به‌صورت $f = \\{(a, a^2) \\mid a = 0, 1, 2\\} \\cup \\{(a, a + b) \\mid a, b \\in \\{0, 1, 2\\}\\}$ توصیف شده باشد. تعداد عناصر $f$ کدام است؟",
+    "options": [
+      "$8$",
+      "$9$",
+      "$10$",
+      "$12$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q117",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 117 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "برای اندازه‌گیری داده‌هایی که قابل مرتب‌کردن بوده و اختلاف بین مقادیر داده‌ها با معنا است، از کدام مقیاس اندازه‌گیری استفاده می‌شود؟",
+    "options": [
+      "اسمی",
+      "نسبتی",
+      "ترتیبی",
+      "فاصله‌ای"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q109",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 109 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "مقدار عبارت $3^{\\frac{1}{4}} \\times 3^{\\frac{1}{8}} \\times 3^{\\frac{1}{16}} \\times \\dots \\times 3^{\\frac{1}{256}}$ کدام است؟",
+    "options": [
+      "$3^{\\frac{127}{256}}$",
+      "$3^{\\frac{127}{512}}$",
+      "$3^{\\frac{63}{256}}$",
+      "$3^{\\frac{255}{512}}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q105",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 105 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "معادله $\\frac{ax^3 + 2x}{x + 1} = x^2 - x$ دارای سه ریشه حقیقی متمایز است. کدام نامساوی زیر همواره برقرار است؟",
+    "options": [
+      "$a < -2$",
+      "$a \\ge -2$",
+      "$a \\le 1$",
+      "$a < 1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

@@ -1,0 +1,656 @@
+[
+  {
+    "id": "hq-math-stats-11-p07-q22",
+    "chapter": "فصل ۲: تابع",
+    "topic": "اعمال بر روی توابع",
+    "text": "اگر $f = \\{(1 , 3), (2 , 5), (4 , -1)\\}$ و $g = \\{(2 , 4), (3 , 7), (4 , 2)\\}$ باشند، تابع $f + g$ کدام است؟",
+    "options": [
+      "$\\{(1 , 3), (2 , 9), (3 , 7), (4 , 1)\\}$",
+      "$\\{(2 , 9), (4 , 1)\\}$",
+      "$\\{(2 , 20), (4 , -2)\\}$",
+      "$\\{(2 , 1), (4 , -3)\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "دامنهٔ تابع f + g برابر اشتراک دامنه‌های دو تابع است: D_f ∩ D_g = {1, 2, 4} ∩ {2, 3, 4} = {2, 4}. داریم (f+g)(2) = 5+4 = 9 و (f+g)(4) = -1+2 = 1؛ پس f + g = {(2 , 9), (4 , 1)}.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۳: اعمال بر روی توابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q004",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 4 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "اگر تابع $f$ به هر عدد حقیقی، دو برابر مکعب همان عدد، منهای $3$ را نسبت دهد، حاصل $f(\\sqrt[3]{4}) - f\\left(\\frac{1}{\\sqrt[3]{4}}\\right)$ کدام است؟",
+    "options": [
+      "$-7.5$",
+      "$-2.5$",
+      "$2.5$",
+      "$7.5$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 4 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع",
+      "pageNumber": 54
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q011",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 11 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "اگر گزارهٔ $r \\Rightarrow (q \\lor \\sim p)$ نادرست باشد، آنگاه کدام گزارهٔ زیر با آن هم‌ارز است؟",
+    "options": [
+      "$r \\Rightarrow p$",
+      "$p \\Rightarrow r$",
+      "$q \\Rightarrow p$",
+      "$p \\Rightarrow q$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 11 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q012",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 12 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "دو مجموعهٔ $20$ عضوی $A = \\{3x_1 - 5, 3x_2 - 5, \\dots, 3x_{20} - 5\\}$ و $B = \\left\\{\\frac{x_1 + 4}{5}, \\frac{x_2 + 4}{5}, \\dots, \\frac{x_{20} + 4}{5}\\right\\}$ را در نظر بگیرید. اگر میانگین اعضای مجموعهٔ $A$ برابر $13$ باشد، میانگین اعضای مجموعهٔ $B$ کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$5$",
+      "$6$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 12 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q009",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 9 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "در یک نمودار حبابی، سه‌تایی مرتب $(a, b, c)$ مربوط به حبابی به شعاع $\\frac{2}{\\sqrt{\\pi}}$ است. کدام مورد در خصوص مختصات این حباب می‌تواند درست باشد؟",
+    "options": [
+      "$(4, 4, 4)$",
+      "$(2, 2, 2)$",
+      "$(4\\sqrt{\\pi}, 4\\sqrt{\\pi}, 4\\sqrt{\\pi})$",
+      "$\\left(\\frac{2}{\\sqrt{\\pi}}, \\frac{2}{\\sqrt{\\pi}}, \\frac{2}{\\sqrt{\\pi}}\\right)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 9 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q020",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 20 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "در تساوی زیر، مقدار $x$ کدام است؟\n$$\\frac{(2x)^5 \\times 21^3}{15^3 \\times 5^2} = 7^3$$",
+    "options": [
+      "$2.5$",
+      "$3$",
+      "$4.5$",
+      "$5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 20 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p07-q19",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "کمترین مقدار (مینیمم) تابع $f(x) = |x - 3| + 2$ کدام است و در چه نقطه‌ای رخ می‌دهد؟",
+    "options": [
+      "مقدار $3$ در $x = 2$",
+      "مقدار $2$ در $x = -3$",
+      "مقدار $2$ در $x = 3$",
+      "مقدار $0$ در $x = 3$"
+    ],
+    "correctIndex": 2,
+    "explanation": "چون |x - 3| ≥ 0 است، کمترین مقدار آن برابر صفر است که در x = 3 رخ می‌دهد. در این نقطه مقدار تابع برابر 0 + 2 = ۲ است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p07-q21",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "حاصل‌ضرب ریشه‌های معادلهٔ $|2x + 1| = |x - 4|$ کدام است؟",
+    "options": [
+      "$-5$",
+      "$-4$",
+      "$1$",
+      "$5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "تساوی قدر مطلق‌ها دو حالت دارد: 2x + 1 = x - 4 که می‌دهد x = -5، و 2x + 1 = -(x - 4) = -x + 4 که می‌دهد 3x = 3 و x = 1. حاصل‌ضرب ریشه‌ها برابر (-5) × 1 = -۵ است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p07-q24",
+    "chapter": "فصل ۲: تابع",
+    "topic": "اعمال بر روی توابع",
+    "text": "برای دو تابع حقیقی $f(x) = x^2 + 1$ و $g(x) = 2x - 3$، حاصل عملیات ترکیبی $(3f - 2g)$ در نقطهٔ $x = 2$ کدام است؟",
+    "options": [
+      "$11$",
+      "$15$",
+      "$17$",
+      "$13$"
+    ],
+    "correctIndex": 3,
+    "explanation": "مقدار f(2) = 2² + 1 = 5 و g(2) = 2(2) - 3 = 1 است. پس (3f - 2g)(2) = 3f(2) - 2g(2) = 3(5) - 2(1) = 15 - 2 = ۱۳.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۳: اعمال بر روی توابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q010",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 10 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "دانش‌آموزی معادلهٔ «$x - 2 = 2$» را با استدلال زیر حل کرده است. ایراد این استدلال در کدام گام است؟\nاول) $(x - 2)(x - 5) = 2(x - 5)$\nدوم) $x^2 - 7x + 10 = 2x - 10$\nسوم) $(x^2 - 7x + 10) - (x - 6) = (2x - 10) - (x - 6)$\nچهارم) $x^2 - 8x + 16 = x - 4$\nپنجم) $\\frac{(x - 4)^2}{x - 4} = \\frac{x - 4}{x - 4}$\nششم) $x - 4 = 1$\nهفتم) $x = 5$",
+    "options": [
+      "یکم",
+      "سوم",
+      "پنجم",
+      "ششم"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 10 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q018",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 18 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "در یک دنباله حسابی، مجموع جملات سوم و بیست‌وهشتم از جمله پنجم، $61$ واحد بیشتر است. جمله بیست‌وششم این دنباله کدام است؟",
+    "options": [
+      "$76$",
+      "$61$",
+      "$55$",
+      "$43$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 18 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q013",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 13 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "انحراف‌معیار $30$ دادهٔ آماری که $10$ درصد آن‌ها با میانگین برابر است، $3$ می‌باشد. اگر داده‌های برابر میانگین را از کل داده‌ها کنار بگذاریم، واریانس داده‌های باقیمانده کدام است؟",
+    "options": [
+      "$3$",
+      "$5$",
+      "$9$",
+      "$10$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 13 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q007",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 7 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "می‌خواهیم از یک رشته سیم به طول $100$، یک مستطیل به اضلاع $\\frac{a}{2}$ و $2x$ بسازیم به‌طوری‌که مساحت آن ماکسیمم شود. مقدار $x$ کدام است؟",
+    "options": [
+      "$50$",
+      "$25$",
+      "$12.5$",
+      "$6.25$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 7 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q017",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 17 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر دنباله‌های $a_n = \\frac{1}{n^2 + 1}$ و $b_n = \\frac{2n + 1}{n + 1}$ باشند، حاصل $a_3 - b_4$ کدام است؟",
+    "options": [
+      "$1.2$",
+      "$-1.2$",
+      "$1.7$",
+      "$-1.7$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 17 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q019",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 19 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "جمله اول و نسبت مشترک یک دنباله هندسی به‌ترتیب برابر $1458$ و $\\frac{1}{3}$ است. اگر جمله $n$ام این دنباله برابر $2$ باشد، $n$ کدام است؟",
+    "options": [
+      "$9$",
+      "$8$",
+      "$6$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 19 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p07-q23",
+    "chapter": "فصل ۲: تابع",
+    "topic": "اعمال بر روی توابع",
+    "text": "اگر $f(x) = 2x + 1$ و $g(x) = x^2 - 4$ باشد، دامنهٔ تابع $(\\frac{f}{g})(x)$ کدام است؟",
+    "options": [
+      "$\\mathbb{R}$",
+      "$\\mathbb{R} - \\{2\\}$",
+      "$\\mathbb{R} - \\{-2, 2\\}$",
+      "$\\mathbb{R} - \\{-\\frac{1}{2}\\}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "دامنهٔ تقسیم دو تابع برابر D_f ∩ D_g منهای ریشه‌های مخرج (g(x) = 0) است. از x² - 4 = 0 داریم x = ±2؛ بنابراین دامنه برابر R - {-2, 2} است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۳: اعمال بر روی توابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q014",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 14 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "داده‌های $8, 9, 6, 3, 8, 1, 4, 7, a$ درآمد ماهانه کارمندان یک اداره برحسب میلیون تومان است. اگر مقدار خط فقر از دو روش میانگین و میانه برابر باشد، چند کارمند زیر خط فقر قرار دارند؟",
+    "options": [
+      "$4$",
+      "$3$",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 14 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q008",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 8 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "نمودار پلکانی هزینه برق مصرفی در یک دوره در زیر رسم شده است. اگر هزینه مصرفی مازاد بر $100$ تا $200$ (کیلووات ساعت) $6150$ تومان باشد، هزینه کل برق مصرفی در این دوره چند هزار ریال است؟",
+    "options": [
+      "$240$",
+      "$244$",
+      "$250$",
+      "$254$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 8 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1404/hq-konkur-1404-ord-q008-1.webp",
+        "alt": "نمودار پلکانی با محور افقی مصرف (کیلووات) در بازه‌های 0 تا 100، 100 تا 200 و 200 تا 300 و محور عمودی هزینه (ریال) با مقادیر 514 برای پله اول، مقدار نامشخص میانی برای پله دوم و 1311 برای پله سوم",
+        "width": 762,
+        "height": 409,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q003",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 3 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "مجموع معکوس دو مضرب متوالی عدد $5$ برابر $\\frac{1}{6}$ است. اگر $a$ مجموع آن دو عدد باشد، مجموع ارقام $a$ کدام است؟",
+    "options": [
+      "$6$",
+      "$7$",
+      "$8$",
+      "$9$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 3 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q005",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 5 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "اگر تابع $f = \\{(-1, 1 - 2a^2), (a^2 - 3b, 2a + b + 1), (a + 6b, 4b^2 - a)\\}$ تابع همانی باشد، مقدار $b - a$ کدام است؟",
+    "options": [
+      "$\\frac{3}{2}$",
+      "$\\frac{1}{2}$",
+      "$-\\frac{3}{2}$",
+      "$-\\frac{1}{2}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 5 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q002",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 2 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "با توجه به نمودار وِن زیر، مجموعهٔ سایه‌زده‌شده کدام است؟",
+    "options": [
+      "$(A \\cup B)'$",
+      "$(A' \\cap B')'$",
+      "$(A \\cup B') \\cap (A' \\cup B)$",
+      "$(A' \\cup B') \\cup (A \\cap B)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 2 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1404/hq-konkur-1404-ord-q002-1.webp",
+        "alt": "نمودار ون با مجموعه مرجع U و دو دایره متقاطع A و B که ناحیه بیرون از دو دایره A و B در مستطیل U سایه‌زده شده است",
+        "width": 372,
+        "height": 281,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q001",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 1 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "اگر شعاع دایرهٔ شکل زیر برابر $\\frac{1}{\\sqrt{2\\pi}}x$ و مجموع مساحت‌های دو شکل برابر $16$ باشد، محیط دایره کدام است؟",
+    "options": [
+      "$\\sqrt{\\pi}$",
+      "$2\\sqrt{\\pi}$",
+      "$3\\sqrt{\\pi}$",
+      "$4\\sqrt{\\pi}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 1 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1404/hq-konkur-1404-ord-q001-1.webp",
+        "alt": "لوزی به ضلع‌های برابر با دو زاویه قائمه در بالا و پایین و یک مستطیل به ضلع x در میان آن، در کنار یک دایره با مرکز مشخص",
+        "width": 578,
+        "height": 199,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p07-q20",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "با دانستن تساوی جزء صحیح $[x] = 4$، تفاضل دو عبارت $[x + 3] - [x - 2]$ برابر با چه عددی است؟",
+    "options": [
+      "$1$",
+      "$3$",
+      "$7$",
+      "$5$"
+    ],
+    "correctIndex": 3,
+    "explanation": "برای هر عدد صحیح n داریم [x + n] = [x] + n. بنابراین [x + 3] = [x] + 3 = 7 و [x - 2] = [x] - 2 = 2. حاصل تفاضل برابر 7 - 2 = ۵ است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-konkur-1404-ord-q006",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 6 کنکور سراسری ۱۴۰۴",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1404,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۴)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۴",
+    "text": "تابع $f : A \\to B$ که در آن $B$ مجموعه‌ای تک‌عضوی است را در نظر بگیرید. اگر $a \\in A \\cap B$ و رابطهٔ $f\\left(\\frac{1}{a}\\right) = \\frac{f(1)}{f(a)} - a$ باشد، کدام مورد قطعاً درست است؟",
+    "options": [
+      "$3 \\in A$",
+      "$2 \\in A$",
+      "$3 \\notin A$",
+      "$2 \\notin A$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 6 کنکور سراسری ۱۴۰۴ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p07-q25",
+    "chapter": "فصل ۲: تابع",
+    "topic": "اعمال بر روی توابع",
+    "text": "دامنهٔ تابع $(f \\cdot g)(x)$ برای $f(x) = \\frac{1}{x - 1}$ و $g(x) = \\frac{1}{x + 3}$ کدام است؟",
+    "options": [
+      "$\\mathbb{R} - \\{-3, 1\\}$",
+      "$\\mathbb{R} - \\{1\\}$",
+      "$\\mathbb{R} - \\{-3\\}$",
+      "$\\mathbb{R}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "دامنهٔ ضرب دو تابع برابر اشتراک دامنه‌های آن‌ها است. چون D_f = R - {1} و D_g = R - {-3}، اشتراک آن‌ها R - {-3, 1} است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۳: اعمال بر روی توابع"
+    }
+  }
+]

@@ -1,0 +1,662 @@
+[
+  {
+    "id": "hq-konkur-1400-q116",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 116 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "یک کتابخانه شامل $5$ کتاب ریاضی، $3$ کتاب ادبیات و $2$ کتاب داستان است. $4$ کتاب به دلخواه انتخاب می‌کنیم. با کدام احتمال این چهار کتاب، حداقل در دو موضوع مختلف هستند؟",
+    "options": [
+      "$\\frac{19}{21}$",
+      "$\\frac{13}{14}$",
+      "$\\frac{20}{21}$",
+      "$\\frac{41}{42}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q19",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله‌های شامل عبارت‌های گویا",
+    "text": "ریشهٔ معادلهٔ $\\frac{2x}{x + 1} - \\frac{x}{x - 1} = 1$ کدام است؟",
+    "options": [
+      "$-\\frac{1}{3}$",
+      "$\\frac{1}{3}$",
+      "$3$",
+      "$1$"
+    ],
+    "correctIndex": 1,
+    "explanation": "با شرط x ≠ ±1 طرفین را در (x+1)(x-1) ضرب می‌کنیم: 2x(x - 1) - x(x + 1) = x² - 1 که می‌شود 2x² - 2x - x² - x = x² - 1. در نتیجه -3x = -1 و x = ۱/۳ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۳: معادله‌های شامل عبارت‌های گویا"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q23",
+    "chapter": "فصل ۲: تابع",
+    "topic": "مفهوم تابع",
+    "text": "اگر $f = \\{(1 , 2), (a , 3), (4 , 5)\\}$ یک تابع باشد، مقدار $a$ کدام عدد نمی‌تواند باشد؟",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+    ],
+    "correctIndex": 1,
+    "explanation": "اگر a = 1 باشد، دو زوج مرتب (1 , 2) و (1 , 3) با مؤلفهٔ اول یکسان و مؤلفهٔ دوم متفاوت خواهیم داشت که با تعریف تابع در تضاد است. (مقدار a = 4 نیز غیرمجاز است که در گزینه‌ها نیست.)",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۱: مفهوم تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q119",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 119 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "دامنه میان‌چارکی نمودار جعبه‌ای شامل $10$ داده، $25$ و اختلاف چارک اول با سبیل‌ها $38$ و $26$ است. اگر کوچک‌ترین عضو داده‌ها $3$ باشد، مجموع مقادیر ممکن برای چارک سوم کدام است؟",
+    "options": [
+      "$120$",
+      "$100$",
+      "$64$",
+      "$36$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q115",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 115 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر متمم مجموعه $(A - B) \\cup (B - A)$ برابر $A \\cap B$ باشد، کدام عبارت درست است؟ ($S$ مجموعه مرجع است.)",
+    "options": [
+      "$A \\subseteq B$",
+      "$A \\subseteq B'$",
+      "$A \\cup B = S$",
+      "$A = \\emptyset$ یا $B = \\emptyset$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q101",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 101 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "در شکل زیر، مساحت مربع از $\\frac{1}{3}$ مساحت مثلث به اندازه $3$ واحد مربع بیشتر است. مساحت ذوزنقه، کدام است؟",
+    "options": [
+      "$5$",
+      "$5.5$",
+      "$6.5$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1401/hq-konkur-1401-q101-1.webp",
+        "alt": "یک ذوزنقه قائم‌الزاویه شامل یک مربع هاشورخورده در سمت چپ و یک مثلث قائم‌الزاویه چسبیده به ضلع عمودی سمت راست آن که طول ضلع مشترک (ارتفاع مثلث و ضلع مربع) برابر ۲ است",
+        "width": 261,
+        "height": 127,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q25",
+    "chapter": "فصل ۲: تابع",
+    "topic": "ضابطهٔ جبری تابع",
+    "text": "اگر ضابطهٔ تابع $f$ به صورت $f(x) = 2x^2 - 3x + 1$ باشد، مقدار $f(-2)$ کدام است؟",
+    "options": [
+      "$3$",
+      "$7$",
+      "$13$",
+      "$15$"
+    ],
+    "correctIndex": 3,
+    "explanation": "با جایگذاری x = -2 در ضابطه داریم: f(-2) = 2(-2)² - 3(-2) + 1 = 2(4) + 6 + 1 = 8 + 6 + 1 = ۱۵.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۲: ضابطهٔ جبری تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q118",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 118 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "میانگین و واریانس داده‌های یک جامعه به‌ترتیب $152$ و $36$ است. تقریباً $96$ درصد داده‌ها در کدام فاصله قرار می‌گیرند؟",
+    "options": [
+      "$(116, 188)$",
+      "$(134, 170)$",
+      "$(146, 158)$",
+      "$(140, 164)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q114",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 114 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر گزاره‌های $\\sim p \\Rightarrow q$ و $p \\Rightarrow q$ هر دو درست باشند، آنگاه کدام گزاره زیر همواره درست است؟",
+    "options": [
+      "$q \\lor p \\Rightarrow q$",
+      "$q \\lor p \\Rightarrow p$",
+      "$p \\land \\sim q$",
+      "$q \\lor p \\Rightarrow p \\land q$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q22",
+    "chapter": "فصل ۲: تابع",
+    "topic": "مفهوم تابع",
+    "text": "اگر $f = \\{(-1 , 3), (0 , 5), (2 , 3), (4 , -1)\\}$ باشد، مجموعهٔ برد این تابع چند عضو دارد؟",
+    "options": [
+      "$3$",
+      "$2$",
+      "$4$",
+      "$5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "برد تابع مجموعهٔ مؤلفه‌های دوم زوج‌های مرتب است: R_f = {3, 5, -1}. در مجموعه، عضو تکراری ۳ یک بار شمرده می‌شود؛ بنابراین برد ۳ عضو دارد.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۱: مفهوم تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q113",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 113 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "جدول ارزشی کدام‌یک از گزاره‌های زیر با جدول ارزشی گزاره $(p \\lor q) \\Rightarrow (q \\lor r)$، یکسان نیست؟",
+    "options": [
+      "$p \\Rightarrow (q \\lor r)$",
+      "$(p \\land q) \\lor r$",
+      "$\\sim p \\lor q \\lor r$",
+      "$(p \\Rightarrow q) \\lor r$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q106",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 106 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "نمودار تابع با ضابطه‌های سهمی $y = f(x)$ و خط راست $y = g(x)$ در صفحه مختصات مطابق شکل زیر داده شده است. مجموع جواب‌های معادله $f(x) = g^2(x)$ کدام است؟",
+    "options": [
+      "$-2$",
+      "$-\\frac{1}{2}$",
+      "$\\frac{1}{2}$",
+      "$2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1400/hq-konkur-1400-q106-1.webp",
+        "alt": "سهمی رو به پایین y = f(x) گذرنده از مبدأ (0,0) و نقطه (1,1) و محور xها در نقطه‌ای با طول بزرگ‌تر از ۱، و خط راست y = g(x) گذرنده از (0,1) و (1,0)",
+        "width": 538,
+        "height": 375,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q112",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 112 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "جمله چهاردهم دنباله بازگشتی $a_{n+1} = \\frac{1}{a_n} + 1$ با فرض $a_{16} = \\frac{1597}{987}$ کدام است؟",
+    "options": [
+      "$\\frac{233}{377}$",
+      "$\\frac{377}{610}$",
+      "$\\frac{377}{233}$",
+      "$\\frac{610}{377}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q108",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 108 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "نمودار تابع با ضابطه $f(x) = a\\left(\\frac{1}{2}\\right)^x + b$، محور $x$ها را با طول $-1$ و محور $y$ها را با عرض $2$ قطع می‌کند. مقدار تابع $f$ در $x = 1$ کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q102",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 102 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "حاصل‌ضرب ریشه‌های معادله $\\frac{x}{x - 2} - \\frac{3}{x + 3} = 2$، کدام است؟",
+    "options": [
+      "$-18$",
+      "$-6.5$",
+      "$-3$",
+      "$-1.5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور ۱۴۰۱: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q109",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 109 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "مقدار عبارت $3^{\\frac{1}{4}} \\times 3^{\\frac{1}{8}} \\times 3^{\\frac{1}{16}} \\times \\dots \\times 3^{\\frac{1}{256}}$ کدام است؟",
+    "options": [
+      "$3^{\\frac{127}{256}}$",
+      "$3^{\\frac{127}{512}}$",
+      "$3^{\\frac{63}{256}}$",
+      "$3^{\\frac{255}{512}}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q120",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 120 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تعداد کالای فروخته شده توسط یک فروشگاه در هفته‌های اول تا هفتم به‌صورت جدول زیر است؛ پیش‌بینی‌ها نشان می‌دهد که تعداد کالایی که در هفته نهم به فروش می‌رسد $8$ کالا است. مقدار $x + y$ کدام است؟",
+    "options": [
+      "$26$",
+      "$36$",
+      "$50$",
+      "$76$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1400/hq-konkur-1400-q120-1.webp",
+        "alt": "جدول هفته ۱ تا ۷ با تعداد کالاهای فروخته شده به‌ترتیب ۸، x، ۵، y، ۱۵، ۱۰، ۱۲",
+        "width": 931,
+        "height": 165,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q24",
+    "chapter": "فصل ۲: تابع",
+    "topic": "مفهوم تابع",
+    "text": "در تابع $f = \\{(1 , -2), (3 , 4), (5 , 0)\\}$، حاصل‌جمع اعضای دامنه منهای حاصل‌جمع اعضای برد کدام است؟",
+    "options": [
+      "$5$",
+      "$9$",
+      "$7$",
+      "$11$"
+    ],
+    "correctIndex": 2,
+    "explanation": "دامنه D_f = {1, 3, 5} با مجموع 1 + 3 + 5 = 9 و برد R_f = {-2, 4, 0} با مجموع -2 + 4 + 0 = 2 است. بنابراین تفاضل آن‌ها برابر 9 - 2 = ۷ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۱: مفهوم تابع"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q21",
+    "chapter": "فصل ۲: تابع",
+    "topic": "مفهوم تابع",
+    "text": "کدام یک از روابط زیر روی مجموعهٔ اعداد حقیقی یک تابع نیست؟",
+    "options": [
+      "$y = x^2 + 1$",
+      "$y = 3x - 2$",
+      "$y = |x|$",
+      "$x = y^2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "در رابطهٔ x = y² به ازای هر مقدار مثبت x (مثلاً x = 4) دو مقدار y (یعنی y = 2 و y = -2) وجود دارد که آزمون خط عمودی را نقض می‌کند؛ بنابراین x = y² تابع نیست.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۱: مفهوم تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q110",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 110 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر $4x$، $z$، $y$ و $x - \\frac{3}{2}$ جملات متوالی یک دنباله هندسی باشند، مقدار $|x| + |y| + |z|$ کدام است؟",
+    "options": [
+      "$1$",
+      "$3$",
+      "$5$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 83
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q117",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 117 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "برای اندازه‌گیری داده‌هایی که قابل مرتب‌کردن بوده و اختلاف بین مقادیر داده‌ها با معنا است، از کدام مقیاس اندازه‌گیری استفاده می‌شود؟",
+    "options": [
+      "اسمی",
+      "نسبتی",
+      "ترتیبی",
+      "فاصله‌ای"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q103",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 103 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "نمودار یک تابع خطی از نقاط $(-2, a)$، $(-1, 3)$ و $(1, -4)$ می‌گذرد. مقدار $a$ کدام است؟",
+    "options": [
+      "$6$",
+      "$6.5$",
+      "$7$",
+      "$7.5$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور ۱۴۰۱: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۳: نمودار تابع خطی",
+      "pageNumber": 62
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p04-q20",
+    "chapter": "فصل ۲: تابع",
+    "topic": "مفهوم تابع",
+    "text": "اگر رابطهٔ $f = \\{(2 , a + 1), (3 , 5), (2 , 7), (4 , a - 2)\\}$ یک تابع باشد، مقدار $f(4)$ کدام است؟",
+    "options": [
+      "$5$",
+      "$6$",
+      "$4$",
+      "$8$"
+    ],
+    "correctIndex": 2,
+    "explanation": "در یک تابع به هر عضو دامنه دقیقاً یک عضو برد نسبت داده می‌شود؛ بنابراین دو زوج مرتب با مؤلفهٔ اول ۲ باید مؤلفهٔ دوم برابر داشته باشند: a + 1 = 7 که می‌دهد a = 6. پس f(4) = a - 2 = 6 - 2 = ۴ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۲ · درس ۱: مفهوم تابع"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q111",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 111 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "مجموع $10$ جمله اول یک دنباله حسابی $-26$ و نسبت جمله پانزدهم به جمله ششم دنباله $6$ است. جمله یازدهم دنباله کدام است؟",
+    "options": [
+      "$-13.6$",
+      "$-14.8$",
+      "$-15.6$",
+      "$-16.8$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q107",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 107 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "فرض کنید تابع $f$ به‌صورت $f = \\{(a, a^2) \\mid a = 0, 1, 2\\} \\cup \\{(a, a + b) \\mid a, b \\in \\{0, 1, 2\\}\\}$ توصیف شده باشد. تعداد عناصر $f$ کدام است؟",
+    "options": [
+      "$8$",
+      "$9$",
+      "$10$",
+      "$12$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

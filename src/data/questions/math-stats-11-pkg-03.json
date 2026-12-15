@@ -1,0 +1,656 @@
+[
+  {
+    "id": "hq-konkur-1400-q113",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 113 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "جدول ارزشی کدام‌یک از گزاره‌های زیر با جدول ارزشی گزاره $(p \\lor q) \\Rightarrow (q \\lor r)$، یکسان نیست؟",
+    "options": [
+      "$p \\Rightarrow (q \\lor r)$",
+      "$(p \\land q) \\lor r$",
+      "$\\sim p \\lor q \\lor r$",
+      "$(p \\Rightarrow q) \\lor r$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q107",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 107 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "فرض کنید تابع $f$ به‌صورت $f = \\{(a, a^2) \\mid a = 0, 1, 2\\} \\cup \\{(a, a + b) \\mid a, b \\in \\{0, 1, 2\\}\\}$ توصیف شده باشد. تعداد عناصر $f$ کدام است؟",
+    "options": [
+      "$8$",
+      "$9$",
+      "$10$",
+      "$12$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q21",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "استدلال ریاضی",
+    "text": "عبارت توصیفی «اختلاف مربع یک عدد با سه برابر آن عدد، از نصف همان عدد $6$ واحد بیشتر است» به کدام صورت جبری نوشته می‌شود؟",
+    "options": [
+      "$x^2 - 3x = \\frac{x}{2} + 6$",
+      "$(x - 3x)^2 = \\frac{x}{2} + 6$",
+      "$x^2 - 3x + 6 = \\frac{x}{2}$",
+      "$3x - x^2 = \\frac{x}{2} - 6$"
+    ],
+    "correctIndex": 0,
+    "explanation": "اگر عدد را x بنامیم، مربع آن x² و سه برابر آن 3x است؛ پس اختلاف آن‌ها x² - 3x می‌شود. نصف عدد x/2 است و ۶ واحد بیشتر از آن برابر x/2 + 6 است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۲: استدلال ریاضی"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q20",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "عکسِ گزارهٔ شرطی «اگر $x > 2$ باشد، آنگاه $x^2 > 4$ است» کدام است و ارزش آن برای اعداد حقیقی چیست؟",
+    "options": [
+      "اگر $x^2 > 4$ باشد، آنگاه $x > 2$ است؛ درست",
+      "اگر $x \\le 2$ باشد، آنگاه $x^2 \\le 4$ است؛ نادرست",
+      "اگر $x^2 \\le 4$ باشد، آنگاه $x \\le 2$ است؛ درست",
+      "اگر $x^2 > 4$ باشد، آنگاه $x > 2$ است؛ نادرست"
+    ],
+    "correctIndex": 3,
+    "explanation": "عکس گزارهٔ p ⇒ q برابر q ⇒ p است: «اگر x² > 4 باشد، آنگاه x > 2 است». این گزاره نادرست است؛ زیرا مثلاً برای x = -3 داریم (-3)² = 9 > 4 ولی -3 > 2 نیست.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q114",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 114 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر گزاره‌های $\\sim p \\Rightarrow q$ و $p \\Rightarrow q$ هر دو درست باشند، آنگاه کدام گزاره زیر همواره درست است؟",
+    "options": [
+      "$q \\lor p \\Rightarrow q$",
+      "$q \\lor p \\Rightarrow p$",
+      "$p \\land \\sim q$",
+      "$q \\lor p \\Rightarrow p \\land q$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q23",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "استدلال ریاضی",
+    "text": "برای رد کردن گزارهٔ «به ازای هر عدد حقیقی $x$، داریم $x^2 \\ge x$»، کدام عدد به عنوان «مثال نقض» مناسب است؟",
+    "options": [
+      "$x = -2$",
+      "$x = 0$",
+      "$x = \\frac{1}{2}$",
+      "$x = 2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "برای x = 1/2 داریم (1/2)² = 1/4 که کوچک‌تر از 1/2 است (1/4 < 1/2)؛ پس x = ۱/۲ مثال نقضی است که نادرستی این گزارهٔ کلی را ثابت می‌کند.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۲: استدلال ریاضی"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q119",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 119 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "دامنه میان‌چارکی نمودار جعبه‌ای شامل $10$ داده، $25$ و اختلاف چارک اول با سبیل‌ها $38$ و $26$ است. اگر کوچک‌ترین عضو داده‌ها $3$ باشد، مجموع مقادیر ممکن برای چارک سوم کدام است؟",
+    "options": [
+      "$120$",
+      "$100$",
+      "$64$",
+      "$36$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q110",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 110 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر $4x$، $z$، $y$ و $x - \\frac{3}{2}$ جملات متوالی یک دنباله هندسی باشند، مقدار $|x| + |y| + |z|$ کدام است؟",
+    "options": [
+      "$1$",
+      "$3$",
+      "$5$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 83
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q101",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 101 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "در شکل زیر، مساحت مربع از $\\frac{1}{3}$ مساحت مثلث به اندازه $3$ واحد مربع بیشتر است. مساحت ذوزنقه، کدام است؟",
+    "options": [
+      "$5$",
+      "$5.5$",
+      "$6.5$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور ۱۴۰۱: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1401/hq-konkur-1401-q101-1.webp",
+        "alt": "یک ذوزنقه قائم‌الزاویه شامل یک مربع هاشورخورده در سمت چپ و یک مثلث قائم‌الزاویه چسبیده به ضلع عمودی سمت راست آن که طول ضلع مشترک (ارتفاع مثلث و ضلع مربع) برابر ۲ است",
+        "width": 261,
+        "height": 127,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q117",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 117 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "برای اندازه‌گیری داده‌هایی که قابل مرتب‌کردن بوده و اختلاف بین مقادیر داده‌ها با معنا است، از کدام مقیاس اندازه‌گیری استفاده می‌شود؟",
+    "options": [
+      "اسمی",
+      "نسبتی",
+      "ترتیبی",
+      "فاصله‌ای"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q109",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 109 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "مقدار عبارت $3^{\\frac{1}{4}} \\times 3^{\\frac{1}{8}} \\times 3^{\\frac{1}{16}} \\times \\dots \\times 3^{\\frac{1}{256}}$ کدام است؟",
+    "options": [
+      "$3^{\\frac{127}{256}}$",
+      "$3^{\\frac{127}{512}}$",
+      "$3^{\\frac{63}{256}}$",
+      "$3^{\\frac{255}{512}}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q24",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "استدلال ریاضی",
+    "text": "کدام عدد برای رد گزارهٔ «مربع هر عدد اول، عددی فرد است» مثال نقض به شمار می‌رود؟",
+    "options": [
+      "$1$",
+      "$3$",
+      "$9$",
+      "$2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "عدد ۲ یک عدد اول است و مربع آن 2² = 4 عددی زوج است؛ بنابراین x = ۲ مثال نقض گزاره است. (۱ و ۹ اول نیستند.)",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۲: استدلال ریاضی"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q115",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 115 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر متمم مجموعه $(A - B) \\cup (B - A)$ برابر $A \\cap B$ باشد، کدام عبارت درست است؟ ($S$ مجموعه مرجع است.)",
+    "options": [
+      "$A \\subseteq B$",
+      "$A \\subseteq B'$",
+      "$A \\cup B = S$",
+      "$A = \\emptyset$ یا $B = \\emptyset$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q111",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 111 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "مجموع $10$ جمله اول یک دنباله حسابی $-26$ و نسبت جمله پانزدهم به جمله ششم دنباله $6$ است. جمله یازدهم دنباله کدام است؟",
+    "options": [
+      "$-13.6$",
+      "$-14.8$",
+      "$-15.6$",
+      "$-16.8$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q19",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "گزاره‌ها و ترکیب گزاره‌ها",
+    "text": "اگر ارزش گزارهٔ $(p \\lor q)$ نادرست باشد، ارزش کدام گزاره نیز قطعاً نادرست است؟",
+    "options": [
+      "$p \\Rightarrow q$",
+      "$\\sim p \\land \\sim q$",
+      "$\\sim p \\Rightarrow q$",
+      "$p \\Leftrightarrow q$"
+    ],
+    "correctIndex": 2,
+    "explanation": "از نادرستی (p ∨ q) نتیجه می‌شود هر دو گزارهٔ p و q نادرست‌اند. در گزارهٔ ∼p ⇒ q مقدم (∼p) درست و تالی (q) نادرست است؛ پس ∼p ⇒ q قطعاً نادرست است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۱: گزاره‌ها و ترکیب گزاره‌ها"
+    }
+  },
+  {
+    "id": "hq-konkur-1401-q102",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 102 کنکور ۱۴۰۱",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1401,
+    "examSession": "کنکور سراسری ۱۴۰۱ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۱",
+    "text": "حاصل‌ضرب ریشه‌های معادله $\\frac{x}{x - 2} - \\frac{3}{x + 3} = 2$، کدام است؟",
+    "options": [
+      "$-18$",
+      "$-6.5$",
+      "$-3$",
+      "$-1.5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور ۱۴۰۱: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q120",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 120 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تعداد کالای فروخته شده توسط یک فروشگاه در هفته‌های اول تا هفتم به‌صورت جدول زیر است؛ پیش‌بینی‌ها نشان می‌دهد که تعداد کالایی که در هفته نهم به فروش می‌رسد $8$ کالا است. مقدار $x + y$ کدام است؟",
+    "options": [
+      "$26$",
+      "$36$",
+      "$50$",
+      "$76$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1400/hq-konkur-1400-q120-1.webp",
+        "alt": "جدول هفته ۱ تا ۷ با تعداد کالاهای فروخته شده به‌ترتیب ۸، x، ۵، y، ۱۵، ۱۰، ۱۲",
+        "width": 931,
+        "height": 165,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q118",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 118 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "میانگین و واریانس داده‌های یک جامعه به‌ترتیب $152$ و $36$ است. تقریباً $96$ درصد داده‌ها در کدام فاصله قرار می‌گیرند؟",
+    "options": [
+      "$(116, 188)$",
+      "$(134, 170)$",
+      "$(146, 158)$",
+      "$(140, 164)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q22",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "استدلال ریاضی",
+    "text": "معادلهٔ کلامی «سومین بخشِ عدد به علاوهٔ ربعِ آن عدد، برابر $35$ است» در نوشتار ریاضی به کدام معادله تبدیل می‌شود و جواب آن چیست؟",
+    "options": [
+      "$3x + 4x = 35$ و $x = 5$",
+      "$\\frac{x}{3} + \\frac{x}{4} = 35$ و $x = 60$",
+      "$\\frac{x}{3} + \\frac{x}{4} = 35$ و $x = 42$",
+      "$\\frac{x}{3} - \\frac{x}{4} = 35$ و $x = 420$"
+    ],
+    "correctIndex": 1,
+    "explanation": "سومین بخش عدد یعنی x/3 و ربع آن یعنی x/4. پس x/3 + x/4 = 35 که با مخرج مشترک‌گیری می‌شود 7x/12 = 35، در نتیجه x = (35 × 12) / 7 = ۶۰.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۲: استدلال ریاضی"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q108",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 108 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "نمودار تابع با ضابطه $f(x) = a\\left(\\frac{1}{2}\\right)^x + b$، محور $x$ها را با طول $-1$ و محور $y$ها را با عرض $2$ قطع می‌کند. مقدار تابع $f$ در $x = 1$ کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q116",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 116 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "یک کتابخانه شامل $5$ کتاب ریاضی، $3$ کتاب ادبیات و $2$ کتاب داستان است. $4$ کتاب به دلخواه انتخاب می‌کنیم. با کدام احتمال این چهار کتاب، حداقل در دو موضوع مختلف هستند؟",
+    "options": [
+      "$\\frac{19}{21}$",
+      "$\\frac{13}{14}$",
+      "$\\frac{20}{21}$",
+      "$\\frac{41}{42}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q105",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 105 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "معادله $\\frac{ax^3 + 2x}{x + 1} = x^2 - x$ دارای سه ریشه حقیقی متمایز است. کدام نامساوی زیر همواره برقرار است؟",
+    "options": [
+      "$a < -2$",
+      "$a \\ge -2$",
+      "$a \\le 1$",
+      "$a < 1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۴۰۰: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q106",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 106 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "نمودار تابع با ضابطه‌های سهمی $y = f(x)$ و خط راست $y = g(x)$ در صفحه مختصات مطابق شکل زیر داده شده است. مجموع جواب‌های معادله $f(x) = g^2(x)$ کدام است؟",
+    "options": [
+      "$-2$",
+      "$-\\frac{1}{2}$",
+      "$\\frac{1}{2}$",
+      "$2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1400/hq-konkur-1400-q106-1.webp",
+        "alt": "سهمی رو به پایین y = f(x) گذرنده از مبدأ (0,0) و نقطه (1,1) و محور xها در نقطه‌ای با طول بزرگ‌تر از ۱، و خط راست y = g(x) گذرنده از (0,1) و (1,0)",
+        "width": 538,
+        "height": 375,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p03-q25",
+    "chapter": "فصل ۱: آشنایی با منطق و استدلال ریاضی",
+    "topic": "استدلال ریاضی",
+    "text": "«بیست درصد قیمت فروش یک کالا، برابر سود حاصل از فروش آن است.» اگر قیمت خرید را $y$ و قیمت فروش را $x$ بنامیم، کدام رابطهٔ ریاضی این بیان را نشان می‌دهد؟",
+    "options": [
+      "$0.2x = x - y$",
+      "$0.2y = x - y$",
+      "$0.2x = y - x$",
+      "$x = 1.2y$"
+    ],
+    "correctIndex": 0,
+    "explanation": "سود برابر تفاوت قیمت فروش و قیمت خرید یعنی x - y است. چون ۲۰ درصد قیمت فروش (0.2x) برابر سود است، رابطهٔ 0.2x = x - y برقرار است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۱ · درس ۲: استدلال ریاضی"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q112",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 112 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "جمله چهاردهم دنباله بازگشتی $a_{n+1} = \\frac{1}{a_n} + 1$ با فرض $a_{16} = \\frac{1597}{987}$ کدام است؟",
+    "options": [
+      "$\\frac{233}{377}$",
+      "$\\frac{377}{610}$",
+      "$\\frac{377}{233}$",
+      "$\\frac{610}{377}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۴۰۰: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

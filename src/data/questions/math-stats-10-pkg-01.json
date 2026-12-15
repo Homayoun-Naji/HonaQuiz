@@ -1,0 +1,641 @@
+[
+  {
+    "id": "hq-math-stats-10-p01-q19",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله و مسائل توصیفی",
+    "text": "محیط یک زمین مستطیل‌شکل $34$ متر و مساحت آن $60$ متر مربع است. اختلاف طول و عرض این مستطیل چند متر است؟",
+    "options": [
+      "$7$",
+      "$5$",
+      "$9$",
+      "$12$"
+    ],
+    "correctIndex": 0,
+    "explanation": "اگر طول و عرض مستطیل را x و y بنامیم، داریم x + y = 17 و xy = 60. با حل معادلهٔ t² - 17t + 60 = 0 ریشه‌ها 12 و 5 به دست می‌آیند. بنابراین اختلاف طول و عرض برابر 12 - 5 = 7 متر است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۱: معادله و مسائل توصیفی"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q101",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 101 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "حاصل عبارت بامعنی $\\frac{2x^2 - x}{4x^2 - 1} + \\frac{x - 1}{2x + 1} - \\frac{2x + 1}{2x - 1}$، به‌صورت $\\frac{P(x)}{4x^2 - 1}$ است. $P(x)$ کدام است؟",
+    "options": [
+      "$-8x$",
+      "$-4x$",
+      "$-4x + 1$",
+      "$2x - 3$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۳۹۸: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q114",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 114 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "با کدام روش، اطمینان قطعی به درستی یا نادرستی نتایج نداریم؟",
+    "options": [
+      "استنتاجی",
+      "وجود مثال نقض",
+      "استقرای ریاضی",
+      "استدلال استقرایی"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۷: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q117",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 117 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "اگر $\\log(x - 2) = 2\\log 2 - \\frac{1}{2}\\log\\left(\\frac{25}{4}\\right)$ باشد، $x$ کدام است؟",
+    "options": [
+      "$2.8$",
+      "$3.2$",
+      "$3.6$",
+      "$4.2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۷: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q113",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 113 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "با حروف کلمهٔ DANESH، چند رمز عبور چهار حرفی می‌توان ساخت، به‌طوری که حرف $S$ در هر رمز باشد؟",
+    "options": [
+      "$240$",
+      "$250$",
+      "$260$",
+      "$270$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q116",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 116 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در دنبالهٔ مثلثی، مجموع هر دو جملهٔ متوالی، کدام دنباله را تشکیل می‌دهند؟",
+    "options": [
+      "مربعی",
+      "حسابی",
+      "هندسی",
+      "فیبوناچی"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q102",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 102 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "به‌ازای کدام مقدار $a$، معادلهٔ $\\frac{a + 2}{x - 1} - 1 = \\frac{x - 2}{ax - 5}$، دارای جواب $x = 3$ است؟",
+    "options": [
+      "$-2 , \\frac{1}{3}$",
+      "$2 , -\\frac{1}{3}$",
+      "$1 , -\\frac{2}{3}$",
+      "$1 , \\frac{2}{3}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۳۹۸: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q118",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 118 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در یک قطعه زمین اگر $30$ بوته گوجه‌فرنگی با فاصله‌های مساوی از هم کاشته شوند، هر بوته $4$ کیلو محصول می‌دهد. به ازای هر بوته اضافی که کاشته شود، $\\frac{1}{10}$ کیلو از میانگین محصول بوته‌ها کم می‌شود. بیشترین محصول برداشتی، کدام است؟",
+    "options": [
+      "$122.5$",
+      "$127.5$",
+      "$130.5$",
+      "$132.5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p01-q22",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله و مسائل توصیفی",
+    "text": "فروشگاهی با بودجهٔ $180$ هزار تومان تعدادی دفتر خریداری می‌کند. اگر قیمت هر دفتر $5$ هزار تومان کمتر بود، با همان بودجه می‌توانست $3$ دفتر بیشتر بخرد. قیمت واقعی هر دفتر چند هزار تومان بوده است؟",
+    "options": [
+      "$15$",
+      "$25$",
+      "$30$",
+      "$20$"
+    ],
+    "correctIndex": 3,
+    "explanation": "اگر قیمت هر دفتر x هزار تومان باشد، تعداد دفترها 180/x است. طبق فرض 180/(x-5) - 180/x = 3 است. با ضرب در x(x-5) داریم 900 = 3x(x-5) یا x² - 5x - 300 = 0 که ریشهٔ مثبت آن x = ۲۰ هزار تومان است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۱: معادله و مسائل توصیفی"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q115",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 115 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "مجموع اعداد طبیعی فرد و متوالی شروع از $23$ و ختم به $61$، کدام است؟",
+    "options": [
+      "$780$",
+      "$840$",
+      "$850$",
+      "$870$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p01-q24",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله و مسائل توصیفی",
+    "text": "مربع یک عدد منفی، از سه برابر آن عدد $28$ واحد بیشتر است. دو برابر آن عدد کدام است؟",
+    "options": [
+      "$-4$",
+      "$-8$",
+      "$7$",
+      "$14$"
+    ],
+    "correctIndex": 1,
+    "explanation": "عدد را x می‌نامیم: x² = 3x + 28 پس x² - 3x - 28 = 0 که به صورت (x - 7)(x + 4) = 0 تجزیه می‌شود. چون عدد منفی است، x = -4 و دو برابر آن برابر -۸ است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۱: معادله و مسائل توصیفی"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q120",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 120 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "یک تاس قرمز و یک تاس سبز را با هم پرتاب می‌کنیم. احتمال اینکه مجموع دو عدد رو شده، برابر $7$ باشد، کدام است؟",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{2}{9}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{5}{18}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q104",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 104 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "می‌خواهیم با یک قطعه سیم به‌طول $56$ متر، زمینی به‌شکل مستطیل، که یک طرف آن دیوار است محصور شود. بیشترین مساحت زمین محصور شده، کدام است؟",
+    "options": [
+      "$364$",
+      "$378$",
+      "$392$",
+      "$406$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1398/hq-konkur-1398-q104-1.webp",
+        "alt": "مستطیلی که ضلع بالایی آن متصل به یک دیوار هاشورخورده است و سه ضلع دیگر با سیم محصور شده‌اند.",
+        "width": 471,
+        "height": 198,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q105",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 105 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "نمرات ادبیات دانش‌آموزی در $10$ آزمون به‌صورت زیر است. با حذف دو نمرهٔ کمترین و بیشترین آن‌ها، مقدار انحراف معیار، تقریباً کدام است؟\n$$14, 12, 15, 9, 14, 15, 16, 15, 20, 11$$",
+    "options": [
+      "$0.9$",
+      "$1.2$",
+      "$1.5$",
+      "$1.6$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۳۹۸: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q112",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 112 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "فاصلهٔ رأس سهمی به معادلهٔ $y = 2x^2 - 3x + 4$، از نقطهٔ $A\\left(\\frac{19}{4}, -\\frac{1}{8}\\right)$، کدام است؟",
+    "options": [
+      "$4$",
+      "$5$",
+      "$4\\sqrt{2}$",
+      "$6$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p01-q25",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "حل معادلهٔ درجهٔ ۲ و کاربردها",
+    "text": "به ازای کدام مقدار $k$، معادلهٔ $2x^2 - 5x + k = 0$ دارای ریشهٔ مضاعف است؟",
+    "options": [
+      "$\\frac{25}{4}$",
+      "$\\frac{8}{25}$",
+      "$\\frac{25}{8}$",
+      "$-\\frac{25}{8}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "شرط داشتن ریشهٔ مضاعف، صفر شدن دلتا (Δ = b² - 4ac = 0) است. داریم (-5)² - 4(2)(k) = 0 یعنی 25 - 8k = 0 که نتیجه می‌دهد k = ۲۵/۸.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۲: حل معادلهٔ درجهٔ ۲ و کاربردها"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p01-q20",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله و مسائل توصیفی",
+    "text": "مجموع مربعات دو عدد فرد متوالی و مثبت برابر $130$ است. حاصل‌ضرب این دو عدد کدام است؟",
+    "options": [
+      "$35$",
+      "$63$",
+      "$99$",
+      "$143$"
+    ],
+    "correctIndex": 1,
+    "explanation": "دو عدد فرد متوالی را x و x+2 می‌گیریم. داریم x² + (x+2)² = 130 که به معادلهٔ 2x² + 4x - 126 = 0 و پس از تقسیم بر ۲ به x² + 2x - 63 = 0 می‌انجامد. ریشهٔ مثبت x = 7 و عدد بعدی 9 است؛ پس حاصل‌ضرب برابر 63 است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۱: معادله و مسائل توصیفی"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q109",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 109 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "با ارقام $5, 4, 3, 2, 1, 0$، چند عدد چهاررقمی بخش‌پذیر بر $5$، بدون تکرار رقم‌ها، می‌توان نوشت؟",
+    "options": [
+      "$72$",
+      "$96$",
+      "$108$",
+      "$120$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p01-q23",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله و مسائل توصیفی",
+    "text": "طول وتر یک مثلث قائم‌الزاویه $13$ سانتی‌متر و طول یکی از اضلاع قائمه $7$ سانتی‌متر بیشتر از ضلع قائمهٔ دیگر است. مساحت این مثلث چند سانتی‌متر مربع است؟",
+    "options": [
+      "$30$",
+      "$20$",
+      "$39$",
+      "$60$"
+    ],
+    "correctIndex": 0,
+    "explanation": "اگر ضلع کوچک‌تر x باشد، ضلع دیگر x+7 است. طبق قضیهٔ فیثاغورس x² + (x+7)² = 13² یعنی 2x² + 14x - 120 = 0 یا x² + 7x - 60 = 0. ریشهٔ مثبت x = ۵ و ضلع دیگر ۱۲ است؛ بنابراین مساحت برابر (۵ × ۱۲) ÷ ۲ = ۳۰ سانتی‌متر مربع است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۱: معادله و مسائل توصیفی"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q108",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 108 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "اگر $f = \\{(1, 7), (4, 6), (3, 4), (2, 5)\\}$ و $g = \\{(4, 9), (5, 2), (2, 6), (1, 3)\\}$ باشند، برد تابع $g - f$، کدام است؟",
+    "options": [
+      "$\\{-4, 1, 3\\}$",
+      "$\\{-4, 2, 3\\}$",
+      "$\\{-4, 1, 2, 3\\}$",
+      "$\\{1, 2, 3, 4\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۳۹۸: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-10-p01-q21",
+    "chapter": "فصل ۱: معادلهٔ درجهٔ دوم",
+    "topic": "معادله و مسائل توصیفی",
+    "text": "پدری $28$ سال از فرزندش بزرگ‌تر است. اگر $4$ سال دیگر حاصل‌ضرب سن‌های آن دو برابر $380$ شود، سن کنونی فرزند چند سال است؟",
+    "options": [
+      "$4$ سال",
+      "$8$ سال",
+      "$6$ سال",
+      "$10$ سال"
+    ],
+    "correctIndex": 2,
+    "explanation": "سن کنونی فرزند را x و سن پدر را x + 28 در نظر می‌گیریم. چهار سال دیگر (x + 4)(x + 32) = 380 است. با بسط و ساده‌سازی x² + 36x - 252 = 0 به دست می‌آید که ریشهٔ مثبت آن x = 6 است.",
+    "subject": "math-stats",
+    "grade": 10,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۱)",
+      "textbookCode": "110212",
+      "subject": "math-stats",
+      "grade": 10,
+      "lessonTitle": "فصل ۱ · درس ۱: معادله و مسائل توصیفی"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q103",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 103 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "اگر رابطهٔ $\\{(5, 2a - b), (3, 7), (7, 2), (5, 4), (3, a + 2b)\\}$، یک تابع باشد، $a^2 - b^2$ کدام است؟",
+    "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۳۹۸: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q106",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 106 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "شکل روبه‌رو، نمودار کدام تابع است؟",
+    "options": [
+      "$y = x - |x|$",
+      "$y = x + |x|$",
+      "$y = |x - 1| - 1$",
+      "$y = 1 - |x - 1|$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۳۹۸: گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1398/hq-konkur-1398-q106-1.webp",
+        "alt": "دستگاه مختصات x-y که نمودار آن شامل نیم‌خط منطبق بر محور xهای منفی و صفر (y = 0 برای x ≤ 0) و نیم‌خطی با شیب مثبت در ربع اول از مبدأ مختصات (y = 2x برای x ≥ 0) است.",
+        "width": 349,
+        "height": 301,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q119",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 119 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "اعداد یک‌رقمی $1, 2, 3, \\dots, 9$ بر روی $9$ کارت یکسان نوشته شده است. اگر یک کارت از بین آن‌ها بیرون آوریم، احتمال اینکه عدد آن، بر $2$ یا $3$ بخش‌پذیر باشد، کدام است؟",
+    "options": [
+      "$\\frac{3}{5}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{5}{9}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1398-q107",
+    "subject": "math-stats",
+    "grade": 10,
+    "chapter": "سوال 107 کنکور ۱۳۹۸",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1398,
+    "examSession": "کنکور سراسری ۱۳۹۸ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۸",
+    "text": "در تابع $f(x) = \\left[x + \\frac{3}{2}\\right] - [-x]$، مقدار $f\\left(\\frac{9}{4}\\right) + f\\left(-\\frac{1}{2}\\right)$ کدام است؟",
+    "options": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۸: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

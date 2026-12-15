@@ -1,0 +1,656 @@
+[
+  {
+    "id": "hq-konkur-1403-q007",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 7 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $\\sqrt{3}$ واسطه هندسی ریشه‌های معادله $mx^2 - 4x + m^2 - 4 = 0$ باشد، مجموع ریشه‌های این معادله کدام است؟",
+    "options": [
+      "$1$",
+      "$-1$",
+      "$4$",
+      "$-4$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 7 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q21",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "تعداد ریشه‌های معادلهٔ $|3x + 1| + 4 = 2$ کدام است؟",
+    "options": [
+      "$1$",
+      "$0$ (بدون جواب)",
+      "$2$",
+      "بی‌نهایت"
+    ],
+    "correctIndex": 1,
+    "explanation": "معادله به صورت |3x + 1| = -2 درمی‌آید. از آنجا که قدر مطلق هر عبارت همواره نامنفی (≥ 0) است، نمی‌تواند برابر عدد منفی -۲ شود؛ پس معادله هیچ ریشه‌ای ندارد.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q001",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 1 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "در شکل زیر که از کنار هم قرار گرفتن $4$ مثلث یکسان تشکیل شده است، مساحت متوازی‌الاضلاع از مساحت هر مثلث قائم‌الزاویه $3$ واحد بیشتر است. اندازه قطر مربع کدام است؟",
+    "options": [
+      "$2$",
+      "$\\sqrt{2}$",
+      "$3$",
+      "$\\sqrt{3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 1 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1403/hq-konkur-1403-q001-1.webp",
+        "alt": "شکلی متشکل از یک مربع که با یک قطر به دو مثلث قائم‌الزاویه تقسیم شده و در سمت چپ و راست آن دو مثلث قائم‌الزاویه هم‌نهشت دیگر به گونه‌ای قرار گرفته‌اند که دو مثلث میانی یک مربع و کل شکل یا متوازی‌الاضلاع را تشکیل می‌دهند",
+        "width": 523,
+        "height": 160,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q020",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 20 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "تابع نمایی $f(x) = 3^{ax+b} - 5$ را در نظر بگیرید. اگر $f(5) = \\frac{1}{2}f\\left(\\frac{1}{2}\\right) = 2$ باشد، مقدار جزء صحیح $f\\left(-\\frac{1}{4}\\right)$ کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$-1$",
+      "صفر"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 20 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q013",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 13 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "شاخص اجاره‌بهای مسکن در سال $95$، $6$ واحد بیشتر از شاخص اجاره‌بها در سال $94$ و درصد تورم شاخص اجاره‌بها در سال $96$ نسبت به سال $94$، $44$ درصد است. اگر درصد تورم این شاخص در هر سال نسبت به سال قبل یکسان باشد، درصد تورم اجاره‌بهای مسکن در سال $95$ نسبت به سال $94$ کدام است؟",
+    "options": [
+      "$22$",
+      "$20$",
+      "$18$",
+      "$16$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 13 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q22",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "هزینهٔ توقف در یک پارکینگ برای ساعت اول $5$ هزار تومان و برای هر ساعت اضافه (یا کسری از ساعت) $3$ هزار تومان است. هزینهٔ توقف $3$ ساعت و $20$ دقیقه چند هزار تومان می‌شود؟",
+    "options": [
+      "$11$",
+      "$12$",
+      "$14$",
+      "$17$"
+    ],
+    "correctIndex": 2,
+    "explanation": "۳ ساعت و ۲۰ دقیقه یعنی ۱ ساعت اول به علاوهٔ ۲ ساعت و ۲۰ دقیقه مازاد. چون هر کسری از ساعت یک ساعت کامل حساب می‌شود، ۳ بخش اضافه در نظر گرفته می‌شود: 5 + 3 × 3 = ۱۴ هزار تومان.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q016",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 16 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "مریم می‌خواهد $6$ کتاب متمایز را به تعداد یکسان در دو ردیف یک قفسه به تصادف قرار دهد. با کدام احتمال مریم دو کتاب با عناوین ریاضی و ادبیات را کنار هم در یک ردیف قرار می‌دهد؟",
+    "options": [
+      "$\\frac{4}{15}$",
+      "$\\frac{1}{5}$",
+      "$\\frac{5}{6}$",
+      "$\\frac{9}{10}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 16 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q19",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "مجموعه جواب معادلهٔ $[2x - 1] = 3$ کدام بازه است؟",
+    "options": [
+      "$(2, 2.5]$",
+      "$[1, 1.5)$",
+      "$[3, 4)$",
+      "$[2, 2.5)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "معادلهٔ [u] = 3 هم‌ارز با 3 ≤ u < 4 است. پس 3 ≤ 2x - 1 < 4 که با اضافه کردن ۱ می‌شود 4 ≤ 2x < 5 و با تقسیم بر ۲ بازهٔ [2 , 2.5) به دست می‌آید.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q25",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "برد تابع $f(x) = 2 \\operatorname{sgn}(x) + 1$ با دامنهٔ $\\mathbb{R}$ کدام مجموعه است؟",
+    "options": [
+      "$\\{-2, 0, 2\\}$",
+      "$\\{-1, 1, 3\\}$",
+      "$\\{-1, 0, 1\\}$",
+      "$\\{1, 3\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "چون برد تابع sgn(x) مجموعهٔ {-1, 0, 1} است، برد 2 sgn(x) + 1 از جایگذاری این سه عدد به دست می‌آید: 2(-1)+1 = -1، 2(0)+1 = 1 و 2(1)+1 = 3؛ پس برد {-1, 1, 3} است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q005",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 5 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "نمودار دو تابع خطی $f(x) = -mx - h$ و $g(x) = ax + h$ از نقطه $(-2, 3)$ می‌گذرند. اگر $f\\left(-\\frac{5}{4}\\right) = g(-5)$ باشد، مقدار $\\frac{m}{a}$ کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 5 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q015",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 15 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "با ارقام $0$، $1$، $2$، $4$، $5$، $7$ چند عدد سه‌رقمی فرد بدون تکرار رقم‌ها که مضرب $5$ نباشد، می‌توان نوشت؟",
+    "options": [
+      "$48$",
+      "$40$",
+      "$36$",
+      "$32$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 15 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q006",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 6 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر توابع $f$ و $g$ به صورت زیر باشد، مجموعه بُرد تابع $\\frac{f}{f \\times g}$ کدام است؟\n$$f = \\{(1, -1), (\\sqrt{2}, -2), (\\sqrt{3}, -3), (2, 2), (\\sqrt{5}, 1)\\}$$\n$$g = \\{(3, -1), (\\sqrt{2}, -1), (-3, 4), (\\sqrt{5}, -3), (\\sqrt{3}, 2)\\}$$",
+    "options": [
+      "$\\{2, -3, -1\\}$",
+      "$\\left\\{\\frac{1}{2}, -\\frac{1}{3}, -1\\right\\}$",
+      "$\\{-3, 1, -2\\}$",
+      "$\\left\\{-\\frac{1}{2}, \\frac{1}{3}, -1\\right\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 6 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q019",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 19 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "اگر ریشه دوم جملات دوم، نهم و شانزدهم از یک دنباله حسابی، سه جمله متوالی از یک دنباله هندسی را تشکیل دهند، نسبت‌مشترک دنباله هندسی کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 19 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 85
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q014",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 14 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $P(x) = 200(-x^2 - 540x + 112000)$، سود حاصل از فروش تعداد $x$ کالای تولیدی یک شرکت باشد، این شرکت با فروش چند کالا، نه سود و نه ضرر می‌کند؟",
+    "options": [
+      "$800$",
+      "$700$",
+      "$160$",
+      "$140$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 14 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q004",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 4 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $f(x) = \\begin{cases} |x|\\,\\operatorname{sign}(-x) & [x] \\ge 0 \\\\ 2 - \\operatorname{sign}(-x) & [x] < 0 \\end{cases}$ باشد، حاصل $f\\left(\\frac{1}{2}\\right) + f\\left(-\\frac{1}{3}\\right)$ کدام است؟",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$-\\frac{1}{4}$",
+      "$-\\frac{5}{6}$",
+      "$\\frac{10}{3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 4 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q011",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 11 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "نمودار زیر توصیف‌کننده شاخص‌های (مرکزی و پراکندگی) مناسب داده‌های $\\frac{a}{2}, 6, 12, a, b$ است. اگر انحراف‌معیار این داده‌ها $\\frac{1}{4}$ میانگین باشد، انحراف‌معیار داده‌ها کدام است؟",
+    "options": [
+      "$1.2$",
+      "$1.8$",
+      "$2.4$",
+      "$3.6$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 11 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1403/hq-konkur-1403-q011-1.webp",
+        "alt": "نمودار جعبه‌ای که لبه بالای مستطیل آن برابر (۳/۲)a و انتهای سبیلک بالای آن برابر (۵/۶)b است",
+        "width": 559,
+        "height": 503,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q009",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 9 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر یکی از داده‌های $2$، $4$، $6$ و $8$ را با یک عدد فرد که فقط کوچک‌تر از همان عدد است، جایگزین کنیم، به‌طوری که واریانس داده‌های جدید کمتر از واریانس داده‌های اولیه باشد. میانگین داده‌های جدید کدام است؟",
+    "options": [
+      "$4$",
+      "$4.25$",
+      "$4.5$",
+      "$4.75$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 9 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q24",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "اگر $f(x) = \\left[\\left|x - \\frac{1}{5}\\right|\\right]$ باشد، مقدار $f(-0.3)$ کدام است؟",
+    "options": [
+      "$1$",
+      "$-2$",
+      "$-1$",
+      "$2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "ابتدا مقدار داخل قدر مطلق را حساب می‌کنیم: |-0.3 - 1.5| = |-1.8| = 1.8. سپس جزء صحیح آن برابر [1.8] = ۱ است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q20",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "مجموع ریشه‌های معادلهٔ $|2x - 5| = 7$ کدام است؟",
+    "options": [
+      "$5$",
+      "$-1$",
+      "$6$",
+      "$7$"
+    ],
+    "correctIndex": 0,
+    "explanation": "از |2x - 5| = 7 دو حالت داریم: 2x - 5 = 7 که می‌دهد x = 6، و 2x - 5 = -7 که می‌دهد x = -1. مجموع ریشه‌ها برابر 6 + (-1) = ۵ است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q012",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 12 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $p$ گزاره‌ای درست، $q$ گزاره‌ای نادرست و $r$ گزاره‌ای دلخواه باشد، ارزش کدام‌یک از گزاره‌های زیر هم‌ارز منطقی $r$ است؟",
+    "options": [
+      "$(\\sim q \\Rightarrow \\sim p) \\land r$",
+      "$(p \\Rightarrow (p \\land q)) \\land r$",
+      "$(q \\Rightarrow (p \\land q)) \\land r$",
+      "$(p \\Rightarrow q) \\land r$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 12 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q003",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 3 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $f = \\{(m, 3m - 1), (-1, k^2 - k), (k^2 - k, 2)\\}$ تابع ثابت باشد، حاصل‌ضرب اعضای دامنه $f$ کدام است؟",
+    "options": [
+      "$2$",
+      "$-2$",
+      "$8$",
+      "$-8$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 3 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q002",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 2 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $C = (A' - B) \\cup (A' - B')$ و $D = (B' - A) \\cup (B' - A')$ و $E = C \\cup D$ باشد، $E'$ کدام است؟",
+    "options": [
+      "$A' \\cup B'$",
+      "$A' \\cap B'$",
+      "$A \\cup B$",
+      "$A \\cap B$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 2 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-11-p06-q23",
+    "chapter": "فصل ۲: تابع",
+    "topic": "توابع پلکانی و قدر مطلقی",
+    "text": "مجموعه جواب معادلهٔ $\\operatorname{sgn}(x^2 - 4) = 0$ کدام است؟",
+    "options": [
+      "$\\{2\\}$",
+      "$(-2, 2)$",
+      "$\\mathbb{R} - \\{-2, 2\\}$",
+      "$\\{-2, 2\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "تابع علامت فقط زمانی صفر می‌شود که عبارت داخل آن برابر صفر باشد. پس x² - 4 = 0 که می‌دهد x = 2 یا x = -2؛ یعنی مجموعه جواب {-2, 2} است.",
+    "subject": "math-stats",
+    "grade": 11,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه یازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۲)",
+      "textbookCode": "111212",
+      "subject": "math-stats",
+      "grade": 11,
+      "lessonTitle": "فصل ۲ · درس ۲: توابع پلکانی و قدر مطلقی"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q008",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 8 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "یک کیک را ابتدا بین افراد حاضر در یک مهمانی به‌طور مساوی تقسیم کردیم. سپس چهار نفر این مهمانی را ترک کردند و دوباره کیکی به همان اندازه قبل را بین نفرات باقیمانده تقسیم کردیم که $\\frac{1}{3}$ بیشتر از قبل به هر نفر رسید. اگر نصف کیک را بین نفرات ابتدایی تقسیم می‌کردیم به هر نفر چه سهمی از کیک می‌رسید؟",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{16}$",
+      "$\\frac{1}{12}$",
+      "$\\frac{1}{24}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 8 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q010",
+    "subject": "math-stats",
+    "grade": 11,
+    "chapter": "سوال 10 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "نمودار زیر، جمعیت دانش‌آموزان $6$ شهر را برحسب هزار نفر نشان می‌دهد. در نمودار دایره‌ای آن، زاویه مربوط به جمعیت دانش‌آموزان شهر «ج»، چند درجه است؟",
+    "options": [
+      "$78.75$",
+      "$94.5$",
+      "$56.25$",
+      "$64.5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 10 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1403/hq-konkur-1403-q010-1.webp",
+        "alt": "نمودار خطی تعداد دانش‌آموزان برحسب شهر؛ مقادیر شهرها: الف=۲۵، ب=۱۳، ج=۳۵، د=۴۲، ه=۲۰، و=۲۵",
+        "width": 698,
+        "height": 656,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

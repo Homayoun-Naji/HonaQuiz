@@ -1,0 +1,650 @@
+[
+  {
+    "id": "hq-konkur-1400-q101",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 101 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تابع درآمد شرکتی به ازای تولید $x$ واحد از یک کالای مصرفی به‌صورت $R(x) = -\\frac{1}{4}x^2 + 8x$ و تابع هزینه آن به‌صورت $C(x) = 4x + b$ است. اگر فاصله دو نقطه سر به سر تابع سود این شرکت، $12$ واحد کالا باشد، مقدار $b$ کدام است؟",
+    "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q25",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "در معادلهٔ فاکتوریلی $\\frac{(n + 1)!}{(n - 1)!} = 56$، عدد طبیعی $n$ برابر کدام گزینه است؟",
+    "options": [
+      "$6$",
+      "$8$",
+      "$7$",
+      "$9$"
+    ],
+    "correctIndex": 2,
+    "explanation": "داریم (n + 1)! / (n - 1)! = (n + 1)n. پس n(n + 1) = 56. چون 7 × 8 = 56 است، مقدار n = ۷ به دست می‌آید.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q103",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 103 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "تابع $f(x) = -\\frac{1}{2}x + 4$ را در دامنه $\\{-99, -98, \\dots, 0, 1, \\dots, 99, 100\\}$ در نظر بگیرید. مقدار متوسط عضوهای برد تابع $f$ کدام است؟",
+    "options": [
+      "$3.5$",
+      "$3.75$",
+      "$4$",
+      "$4.25$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۴۰۰: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q116",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 116 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "داده‌های آماری $13$، $18$، $20$، $18.5$، $14.5$، $12$، $15$، $15.5$ و $17$، با نمودار جعبه‌ای، نشان داده شده است. انحراف معیار داده‌های داخل جعبه، کدام است؟",
+    "options": [
+      "$1.5$",
+      "$1.3$",
+      "$1.2$",
+      "$1.1$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q108",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 108 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "سهمی $y = -\\frac{1}{2}x^2 + ax + b$ با خط $y = 13 - x$، در دو نقطه به طول‌های $2$ و $8$، متقاطع‌اند. مختصات رأس این سهمی، کدام است؟",
+    "options": [
+      "$(1, 9)$",
+      "$(3, 9)$",
+      "$(3, 12)$",
+      "$(4, 13)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 108 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q21",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "با ارقام $\\{0, 1, 2, 3, 4, 5\\}$ چند عدد سه‌رقمی «بدون تکرار ارقام» می‌توان نوشت؟",
+    "options": [
+      "$120$",
+      "$150$",
+      "$100$",
+      "$180$"
+    ],
+    "correctIndex": 2,
+    "explanation": "رقم صدگان نمی‌تواند ۰ باشد، پس ۵ انتخاب دارد. رقم دهگان می‌تواند ۰ هم باشد ولی رقم صدگان نباشد، پس ۵ انتخاب دارد. رقم یکان ۴ انتخاب دارد. کل: 5 × 5 × 4 = ۱۰۰.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q115",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 115 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در جعبه‌ای $5$ مهره سفید و $4$ مهره سیاه یکسان، قرار دارد. به تصادف $3$ مهره خارج می‌کنیم. با کدام احتمال، $2$ مهره سفید و یک مهره سیاه، خارج می‌شود؟",
+    "options": [
+      "$\\frac{5}{14}$",
+      "$\\frac{3}{7}$",
+      "$\\frac{10}{21}$",
+      "$\\frac{11}{21}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q113",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 113 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "مجموعه‌های $A$، $B$ و $C$، مطابق شکل زیر، مفروض‌اند. کدام مورد برای قسمت سایه‌خورده، نادرست است؟",
+    "options": [
+      "$A \\cap (B' \\cap C')$",
+      "$A \\cap (B \\cup C)'$",
+      "$(A - C) \\cap (A - B)$",
+      "$(A - C) \\cup (A - B)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q113-1.webp",
+        "alt": "نمودار ون سه مجموعه A، B و C که در آن قسمت مربوط به مجموعه A بدون اشتراک با B و C سایه خورده است.",
+        "width": 397,
+        "height": 266,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q23",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "با ارقام $\\{0, 2, 3, 5, 7\\}$ چند عدد چهاررقمی مضرب $5$ بدون تکرار ارقام می‌توان ساخت؟",
+    "options": [
+      "$42$",
+      "$36$",
+      "$48$",
+      "$60$"
+    ],
+    "correctIndex": 0,
+    "explanation": "عدد مضرب ۵ است که یکانش ۰ یا ۵ باشد. اگر یکان ۰ باشد، برای سه رقم دیگر 4 × 3 × 2 = 24 حالت داریم. اگر یکان ۵ باشد، رقم هزارگان نمی‌تواند ۰ یا ۵ باشد (۳ انتخاب) و دو رقم وسط ۳ و ۲ انتخاب دارند: 3 × 3 × 2 = 18 حالت. مجموع: 24 + 18 = ۴۲.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q111",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 111 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "نمودار میله‌ای زیر، درصد تعداد عضوهای متغیر کیفی اسمی است. در نمودار دایره‌ای آن، زاویه مربوط به گروه $B$، چند درجه است؟",
+    "options": [
+      "$132$",
+      "$144$",
+      "$150$",
+      "$156$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q111-1.webp",
+        "alt": "نمودار میله‌ای با چهار گروه A=20، B=40، C=30، D=10 درصد.",
+        "width": 501,
+        "height": 360,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q22",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "با ارقام $\\{1, 2, 3, 4, 5\\}$ چند عدد سه‌رقمی «زوج» (با مجاز بودن تکرار ارقام) می‌توان ساخت؟",
+    "options": [
+      "$24$",
+      "$60$",
+      "$125$",
+      "$50$"
+    ],
+    "correctIndex": 3,
+    "explanation": "برای زوج بودن عدد، رقم یکان باید ۲ یا ۴ باشد (۲ انتخاب). ارقام دهگان و صدگان هر کدام ۵ انتخاب دارند (تکرار مجاز است). پس تعداد برابر 5 × 5 × 2 = ۵۰.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q19",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "شخصی $4$ پیراهن، $3$ شلوار و $2$ جفت کفش دارد. او به چند طریق می‌تواند یک دست لباس شامل پیراهن، شلوار و کفش انتخاب کند؟",
+    "options": [
+      "$24$",
+      "$9$",
+      "$14$",
+      "$48$"
+    ],
+    "correctIndex": 0,
+    "explanation": "طبق اصل ضرب، تعداد حالات کل برابر حاصل‌ضرب تعداد انتخاب‌های هر مرحله است: 4 × 3 × 2 = ۲۴ طریق.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q119",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 119 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "مجموع هشت جمله اول دنباله هندسی $64, 32, 16, \\dots$ کدام است؟",
+    "options": [
+      "$128.5$",
+      "$128$",
+      "$127.5$",
+      "$127$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q118",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 118 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در یک دنباله حسابی، مجموع $9$ جمله اول برابر $90$ و جمله هفتم آن $13$ است. تفاضل جملات متوالی، کدام است؟",
+    "options": [
+      "$1.5$",
+      "$2$",
+      "$2.5$",
+      "$3$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q20",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "برای سفر از شهر الف به شهر ب، $3$ خط اتوبوس‌رانی، $2$ خط قطار و $4$ پرواز هوایی وجود دارد. یک مسافر به چند طریق می‌تواند از شهر الف به شهر ب سفر کند؟",
+    "options": [
+      "$10$",
+      "$9$",
+      "$24$",
+      "$12$"
+    ],
+    "correctIndex": 1,
+    "explanation": "چون مسافر دقیقاً یکی از این روش‌ها را انتخاب می‌کند (انتخاب‌ها ناسازگار و هم‌زمان نیستند)، طبق اصل جمع تعداد راه‌ها برابر 3 + 2 + 4 = ۹ طریق است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q114",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 114 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در یک اتومبیل معمولی، $5$ نفر به چند طریق می‌توانند بنشینند، به‌طوری که $3$ نفر آن‌ها، مجاز به رانندگی باشند؟",
+    "options": [
+      "$60$",
+      "$72$",
+      "$75$",
+      "$84$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q117",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 117 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در نمودار جعبه‌ای داده‌های $16$، $17.5$، $14$، $17$، $13$، $10$، $12.5$، $9$، $15$ و $13$، تفاضل داده‌های ابتدا و انتهای جعبه، کدام است؟",
+    "options": [
+      "$3$",
+      "$3.25$",
+      "$3.5$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۹: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q106",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 106 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "اگر $f(x) = [2x - 1]$ باشد، مقدار $f\\left(\\frac{\\sqrt{5}}{2}\\right) + f\\left(-\\frac{3}{4}\\right)$، کدام است؟",
+    "options": [
+      "صفر",
+      "$1$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q120",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 120 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "جمله پنجم از دنباله اعداد با رابطه $a_{n+1} = \\frac{2}{1 + a_n}$ و $a_1 = 2$، کدام است؟",
+    "options": [
+      "$\\frac{22}{21}$",
+      "$\\frac{32}{31}$",
+      "$\\frac{10}{11}$",
+      "$\\frac{42}{43}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q109",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 109 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "اگر در شاخص بهای کالا و خدمات، واحد اندازه‌گیری $2$ برابر شود، آنگاه تغییرات مقدار این شاخص، کدام است؟",
+    "options": [
+      "تغییر نمی‌کند.",
+      "نصف می‌شود.",
+      "دو برابر می‌شود.",
+      "قابل پیش‌بینی نیست."
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 109 کنکور سراسری ۱۳۹۹: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q110",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 110 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "نرخ تورم کشوری با فاصله‌های زمانی دو سال، به صورت جدول زیر است. درون‌یابی آن در سال نهم، کدام است؟",
+    "options": [
+      "$22$",
+      "$23$",
+      "$24$",
+      "$25$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1399/hq-konkur-1399-q110-1.webp",
+        "alt": "جدول مقادیر سال (x) و تورم (y): (2, 14)، (4, 18)، (6, 12)، (8, 20)، (10, 26)",
+        "width": 703,
+        "height": 168,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q107",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 107 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "در بسط عبارت $(a^2 + 4b)^3$، ضریب $a^4b$، کدام است؟",
+    "options": [
+      "$4$",
+      "$6$",
+      "$8$",
+      "$12$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۹: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1400-q102",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 102 کنکور ۱۴۰۰",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1400,
+    "examSession": "کنکور سراسری ۱۴۰۰ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۰",
+    "text": "اگر عبارت‌های گویا تعریف شده باشند، مجموع جواب‌های معادله $\\frac{4x^3 - (2 - x)^3}{x + 2} - \\frac{7}{x} = 2$ کدام است؟",
+    "options": [
+      "$-1$",
+      "$\\frac{2}{3}$",
+      "$\\frac{4}{3}$",
+      "$\\frac{7}{3}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۴۰۰: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p01-q24",
+    "chapter": "فصل ۱: آمار و احتمال",
+    "topic": "شمارش",
+    "text": "$5$ دانش‌آموز در یک ردیف کنار هم می‌نشینند. به چند طریق ممکن است دو دانش‌آموزِ خاص (علی و رضا) همیشه کنار هم بنشینند؟",
+    "options": [
+      "$24$",
+      "$48$",
+      "$72$",
+      "$120$"
+    ],
+    "correctIndex": 1,
+    "explanation": "علی و رضا را یک بستهٔ واحد در نظر می‌گیریم. اکنون ۴ بسته داریم که به 4! = 24 طریق کنار هم قرار می‌گیرند. در داخل بسته نیز علی و رضا به 2! = 2 حالت جابه‌جا می‌شوند. کل حالات: 24 × 2 = ۴۸.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۱ · درس ۱: شمارش"
+    }
+  },
+  {
+    "id": "hq-konkur-1399-q112",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 112 کنکور ۱۳۹۹",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1399,
+    "examSession": "کنکور سراسری ۱۳۹۹ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۹",
+    "text": "گزاره $((p \\Leftrightarrow q) \\land p) \\Rightarrow \\sim p$، در کدام حالت، نادرست است؟",
+    "options": [
+      "$p$ و $\\sim q$ درست",
+      "$p$ و $q$ درست",
+      "$\\sim p$ و $\\sim q$ درست",
+      "$\\sim p$ و $q$ درست"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۹: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

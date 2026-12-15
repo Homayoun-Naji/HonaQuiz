@@ -1,0 +1,641 @@
+[
+  {
+    "id": "hq-konkur-1396-q111",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 111 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "در معادلهٔ $x + \\frac{2x - 1}{x - 4} = -2$، ریشه‌ها چگونه اند؟",
+    "options": [
+      "فقط یک جواب قابل قبول",
+      "دو جواب وارون هم",
+      "دو جواب مساوی هم",
+      "دو جواب قرینه"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 111 کنکور سراسری ۱۳۹۶: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q20",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "حاصل عبارت $\\left(\\frac{8}{27}\\right)^{-\\frac{2}{3}}$ کدام است؟",
+    "options": [
+      "$\\frac{4}{9}$",
+      "$\\frac{9}{4}$",
+      "$-\\frac{4}{9}$",
+      "$\\frac{3}{2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "توان منفی کسر را معکوس می‌کند: (27/8)^(2/3) = ((3/2)³)^(2/3) = (3/2)² = ۹/۴.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q101",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 101 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "کدام‌یک از مجموعه‌های زیر، متناهی است؟",
+    "options": [
+      "اعداد صحیح کمتر از $25$",
+      "اعداد طبیعی کمتر از $500$",
+      "اعداد حقیقی بین $7$ و $12$",
+      "اعداد طبیعی مضرب‌های $3$ و $5$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 101 کنکور سراسری ۱۳۹۷: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q25",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "مرتب‌سازی صحیح سه عدد $\\sqrt{2}$، $\\sqrt[3]{3}$ و $\\sqrt[6]{6}$ از کوچک به بزرگ کدام است؟",
+    "options": [
+      "$\\sqrt{2} < \\sqrt[3]{3} < \\sqrt[6]{6}$",
+      "$\\sqrt[6]{6} < \\sqrt[3]{3} < \\sqrt{2}$",
+      "$\\sqrt[6]{6} < \\sqrt{2} < \\sqrt[3]{3}$",
+      "$\\sqrt[3]{3} < \\sqrt{2} < \\sqrt[6]{6}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "هر سه عدد مثبت را به توان ۶ می‌رسانیم: (√2)⁶ = 2³ = 8، (³√3)⁶ = 3² = 9 و (⁶√6)⁶ = 6. چون 6 < 8 < 9 است، ترتیب برابر ⁶√6 < √2 < ³√3 می‌باشد.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q102",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 102 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "ساده‌شدهٔ عبارت $(0.25)^4 \\times \\left(\\frac{3}{4}\\right)^{-3} \\times 6^4$، کدام است؟",
+    "options": [
+      "$6$",
+      "$8$",
+      "$12$",
+      "$18$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 102 کنکور سراسری ۱۳۹۷: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q116",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 116 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "در دنبالهٔ فیبوناتچی، دو جملهٔ آخر $377$ و $610$ می‌باشند. مجموع جملات این دنباله، کدام است؟",
+    "options": [
+      "$1576$",
+      "$1596$",
+      "$1618$",
+      "$1628$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 116 کنکور سراسری ۱۳۹۶: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q19",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "حاصل عبارت $16^{\\frac{3}{4}} + 27^{\\frac{2}{3}}$ کدام است؟",
+    "options": [
+      "$17$",
+      "$15$",
+      "$21$",
+      "$25$"
+    ],
+    "correctIndex": 0,
+    "explanation": "داریم 16^(3/4) = (2⁴)^(3/4) = 2³ = 8 و 27^(2/3) = (3³)^(2/3) = 3² = 9. بنابراین مجموع برابر 8 + 9 = ۱۷ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q112",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 112 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "شکل روبه‌رو، نمودار تابع $y = -2x^2 + ax + b$ است. $b$ کدام است؟",
+    "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 112 کنکور سراسری ۱۳۹۶: گزینه 4.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1396/hq-konkur-1396-q112-1.webp",
+        "alt": "نمودار سهمی رو به پایین که محور xها را در −1 قطع می‌کند و خط تقارن آن x = 1 است",
+        "width": 329,
+        "height": 251,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q105",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 105 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "حاصل عبارت $\\frac{\\sqrt{8} + \\sqrt{6}}{\\sqrt{2}} - \\frac{1 - \\sqrt{3}}{1 + \\sqrt{3}}$، کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$2\\sqrt{3}$",
+      "$4$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 105 کنکور سراسری ۱۳۹۷: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q107",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 107 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "درصد فراوانی نسبی جمعیت کشور، در گروه‌های سنی زیر داده شده است. اگر کل جمعیت $75$ میلیون باشد، چند میلیون بین سن $20$ تا $50$ هستند؟",
+    "options": [
+      "$30$",
+      "$32$",
+      "$33$",
+      "$34$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 107 کنکور سراسری ۱۳۹۷: گزینه 3.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1397/hq-konkur-1397-q107-1.webp",
+        "alt": "جدول سن و درصد فراوانی نسبی؛ <۱۰: ۱۰، ۱۰–۲۰: ۱۲، ۲۰–۳۰: ۱۵، ۳۰–۴۰: a، ۴۰–۵۰: ۱۶، ۵۰–۶۰: ۱۴، ۶۰–۷۰: ۱۱، >۷۰: ۹",
+        "width": 1579,
+        "height": 158,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q110",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 110 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "ضریب زاویه خط گذرا بر مبدأ مختصات و نقطهٔ برخورد دو خط به معادلات $3x - 2y = 12$ و $x + 3y = 7$، کدام است؟",
+    "options": [
+      "$-\\frac{3}{2}$",
+      "$-\\frac{3}{4}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{4}{3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 110 کنکور سراسری ۱۳۹۶: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q22",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "کدام یک از عبارت‌های زیر در مجموعهٔ اعداد حقیقی تعریف‌نشده است؟",
+    "options": [
+      "$\\sqrt[3]{-8}$",
+      "$\\sqrt[5]{-32}$",
+      "$\\sqrt[3]{0}$",
+      "$\\sqrt[4]{-16}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "ریشهٔ با فرجهٔ زوج برای اعداد منفی در مجموعهٔ اعداد حقیقی تعریف‌نشده است؛ پس ⁴√(-16) در R وجود ندارد.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q103",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 103 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در تجزیهٔ عبارت $(x - 2)(x^2 - 4x + 4) - 1$، کدام عامل ضرب، موجود است؟",
+    "options": [
+      "$x - 3$",
+      "$x - 2$",
+      "$x - 1$",
+      "$x + 3$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 103 کنکور سراسری ۱۳۹۷: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q113",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 113 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "با حروف کلمه FARHAD، چند رمز عبور $6$ حرفی می‌توان ساخت، به طوری که دو حرف $A$ در کنار هم نباشند؟",
+    "options": [
+      "$120$",
+      "$180$",
+      "$240$",
+      "$300$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 113 کنکور سراسری ۱۳۹۶: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q24",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "معادلهٔ $x^4 = 81$ در مجموعهٔ اعداد حقیقی چند ریشه دارد و کدام‌اند؟",
+    "options": [
+      "یک ریشه: $3$",
+      "دو ریشه: $3$ و $-3$",
+      "چهار ریشه",
+      "هیچ ریشه‌ای ندارد"
+    ],
+    "correctIndex": 1,
+    "explanation": "چون فرجهٔ معادله زوج (۴) و طرف دوم مثبت (۸۱) است، دو ریشهٔ حقیقی قرینهٔ هم دارد: x = ±⁴√81 = ±۳.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q117",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 117 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "اگر $\\log x = 1 + 2\\log\\sqrt{3} - \\log 60$ باشد، $\\log_2 x$ کدام است؟",
+    "options": [
+      "$-1$",
+      "$-\\frac{1}{2}$",
+      "$\\frac{1}{2}$",
+      "$1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 117 کنکور سراسری ۱۳۹۶: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q114",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 114 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "با کدام استدلال به‌طور قطعی حاصل ضرب هر دو عدد فرد متوالی یک واحد کمتر از مربع کامل است؟",
+    "options": [
+      "استقرایی",
+      "شهودی",
+      "تمثیلی",
+      "استنتاجی"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 114 کنکور سراسری ۱۳۹۶: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q106",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 106 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "در انتخاب یک نمونهٔ $12$تایی از بین $57$ نفر، عدد تصادفی $0.624$ با ماشین حساب تولید شده است. شمارهٔ انتخاب‌شده کدام است؟",
+    "options": [
+      "$34$",
+      "$35$",
+      "$36$",
+      "$37$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 106 کنکور سراسری ۱۳۹۷: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1397-q104",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 104 کنکور ۱۳۹۷",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1397,
+    "examSession": "کنکور سراسری ۱۳۹۷ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۷",
+    "text": "اگر $2x + \\frac{5}{x} = 9$ باشد، حاصل $4x^2 + \\frac{25}{x^2}$، کدام است؟",
+    "options": [
+      "$43$",
+      "$51$",
+      "$57$",
+      "$61$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 104 کنکور سراسری ۱۳۹۷: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q118",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 118 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "برای بیهوش کردن یک پرنده $20$ میلی‌گرم دارو برای هر یک کیلوگرم وزن لازم است. اگر نیم عمر دارو $3$ ساعت باشد، چند میلی‌گرم دارو برای بیهوش نگهداشتن پرنده $10$ کیلوگرمی در مدت نیم ساعت لازم است؟ ($\\log 2 = 0.3$ و $\\log 113 = 2.05$)",
+    "options": [
+      "$213$",
+      "$216$",
+      "$224$",
+      "$226$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 118 کنکور سراسری ۱۳۹۶: گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q119",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 119 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "در $25$ بار پرتاب دو سکه با هم، $6$ بار هر دو «رو» ظاهر شده‌اند. اختلاف تخمین احتمال از احتمال نظری آن، کدام است؟",
+    "options": [
+      "$0.005$",
+      "$0.01$",
+      "$0.02$",
+      "$0.04$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 119 کنکور سراسری ۱۳۹۶: گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q21",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "حاصل عبارت $\\sqrt[3]{-64} + \\sqrt[4]{16}$ کدام است؟",
+    "options": [
+      "$-6$",
+      "$2$",
+      "$-2$",
+      "$6$"
+    ],
+    "correctIndex": 2,
+    "explanation": "ریشهٔ سوم -۶۴ برابر -۴ است (زیرا (-4)³ = -64) و ریشهٔ چهارم اصلی ۱۶ برابر ۲ است. پس مجموع برابر -4 + 2 = -۲ است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q115",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 115 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "مجموع بی‌شمار جمله از دنبالهٔ اعداد $9, 6, 4, \\frac{8}{3}, \\dots$، کدام است؟",
+    "options": [
+      "$18$",
+      "$24$",
+      "$27$",
+      "$36$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 115 کنکور سراسری ۱۳۹۶: گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p09-q23",
+    "chapter": "فصل ۳: الگوهای غیرخطی",
+    "topic": "ریشهٔ nام و توان گویا",
+    "text": "برای $a > 0$، حاصل عبارت $\\sqrt{a} \\cdot \\sqrt[3]{a}$ به صورت توان گویا کدام است؟",
+    "options": [
+      "$a^{\\frac{5}{6}}$",
+      "$a^{\\frac{1}{6}}$",
+      "$a^{\\frac{2}{5}}$",
+      "$a^{\\frac{3}{2}}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "داریم √a = a^(1/2) و ³√a = a^(1/3). در ضرب پایه‌های مساوی توان‌ها جمع می‌شوند: 1/2 + 1/3 = 5/6؛ پس حاصل a^(5/6) است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۲: ریشه nاُم و توان گویا"
+    }
+  },
+  {
+    "id": "hq-konkur-1396-q120",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 120 کنکور ۱۳۹۶",
+    "topic": "ریاضی و آمار تخصصی",
+    "type": "official",
+    "examYear": 1396,
+    "examSession": "کنکور سراسری ۱۳۹۶ داخل کشور",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۳۹۶",
+    "text": "در جعبه‌ای $4$ مهره با شماره‌های $1$ تا $4$ موجود است. به تصادف یک مهره از جعبه بیرون می‌آوریم. شماره آن را یادداشت کرده و به جعبه برمی‌گردانیم. مهرهٔ دیگری بیرون کشیده شمارهٔ آن را در کنار عدد قبلی قرار می‌دهیم. با کدام احتمال عدد دو رقمی حاصل مضرب $3$ است؟",
+    "options": [
+      "$\\frac{5}{16}$",
+      "$\\frac{7}{16}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 120 کنکور سراسری ۱۳۹۶: گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]

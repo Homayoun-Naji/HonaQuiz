@@ -1,0 +1,656 @@
+[
+  {
+    "id": "hq-math-stats-12-p05-q21",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "مدل‌سازی و دنباله",
+    "text": "ارزش یک دستگاه صنعتی در زمان خرید $800$ میلیون تومان است و هر سال $60$ میلیون تومان از ارزش آن به صورت خطی کم می‌شود. ارزش این دستگاه پس از $5$ سال چند میلیون تومان خواهد بود؟",
+    "options": [
+      "$440$",
+      "$560$",
+      "$500$",
+      "$620$"
+    ],
+    "correctIndex": 2,
+    "explanation": "مدل خطی ارزش دستگاه پس از t سال برابر V(t) = 800 - 60t است. برای t = 5 داریم V(5) = 800 - 60(5) = 800 - 300 = ۵۰۰ میلیون تومان.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۱: مدل‌سازی و دنباله"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q014",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 14 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $P(x) = 200(-x^2 - 540x + 112000)$، سود حاصل از فروش تعداد $x$ کالای تولیدی یک شرکت باشد، این شرکت با فروش چند کالا، نه سود و نه ضرر می‌کند؟",
+    "options": [
+      "$800$",
+      "$700$",
+      "$160$",
+      "$140$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 14 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p05-q24",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "دنباله‌های حسابی",
+    "text": "در یک دنبالهٔ حسابی، جملهٔ اول $7$ و قدر نسبت $-3$ است. جملهٔ دوازدهم این دنباله کدام است؟",
+    "options": [
+      "$-23$",
+      "$-26$",
+      "$-29$",
+      "$40$"
+    ],
+    "correctIndex": 1,
+    "explanation": "طبق فرمول جملهٔ عمومی دنبالهٔ حسابی داریم aₙ = a₁ + (n - 1)d. پس a₁₂ = 7 + 11(-3) = 7 - 33 = -۲۶.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۲: دنباله‌های حسابی"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q020",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 20 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "تابع نمایی $f(x) = 3^{ax+b} - 5$ را در نظر بگیرید. اگر $f(5) = \\frac{1}{2}f\\left(\\frac{1}{2}\\right) = 2$ باشد، مقدار جزء صحیح $f\\left(-\\frac{1}{4}\\right)$ کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$-1$",
+      "صفر"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 20 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q006",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 6 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر توابع $f$ و $g$ به صورت زیر باشد، مجموعه بُرد تابع $\\frac{f}{f \\times g}$ کدام است؟\n$$f = \\{(1, -1), (\\sqrt{2}, -2), (\\sqrt{3}, -3), (2, 2), (\\sqrt{5}, 1)\\}$$\n$$g = \\{(3, -1), (\\sqrt{2}, -1), (-3, 4), (\\sqrt{5}, -3), (\\sqrt{3}, 2)\\}$$",
+    "options": [
+      "$\\{2, -3, -1\\}$",
+      "$\\left\\{\\frac{1}{2}, -\\frac{1}{3}, -1\\right\\}$",
+      "$\\{-3, 1, -2\\}$",
+      "$\\left\\{-\\frac{1}{2}, \\frac{1}{3}, -1\\right\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 6 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q013",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 13 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "شاخص اجاره‌بهای مسکن در سال $95$، $6$ واحد بیشتر از شاخص اجاره‌بها در سال $94$ و درصد تورم شاخص اجاره‌بها در سال $96$ نسبت به سال $94$، $44$ درصد است. اگر درصد تورم این شاخص در هر سال نسبت به سال قبل یکسان باشد، درصد تورم اجاره‌بهای مسکن در سال $95$ نسبت به سال $94$ کدام است؟",
+    "options": [
+      "$22$",
+      "$20$",
+      "$18$",
+      "$16$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 13 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p05-q25",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "دنباله‌های حسابی",
+    "text": "در یک دنبالهٔ حسابی، جملهٔ چهارم $14$ و جملهٔ دهم $38$ است. جملهٔ اول این دنباله کدام است؟",
+    "options": [
+      "$4$",
+      "$6$",
+      "$2$",
+      "$-2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "داریم a₁₀ - a₄ = (10 - 4)d = 6d. پس 6d = 38 - 14 = 24 که می‌دهد d = 4. از a₄ = a₁ + 3d داریم 14 = a₁ + 12 ⇒ a₁ = ۲.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۲: دنباله‌های حسابی"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q004",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 4 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $f(x) = \\begin{cases} |x|\\,\\operatorname{sign}(-x) & [x] \\ge 0 \\\\ 2 - \\operatorname{sign}(-x) & [x] < 0 \\end{cases}$ باشد، حاصل $f\\left(\\frac{1}{2}\\right) + f\\left(-\\frac{1}{3}\\right)$ کدام است؟",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$-\\frac{1}{4}$",
+      "$-\\frac{5}{6}$",
+      "$\\frac{10}{3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 4 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q010",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 10 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "نمودار زیر، جمعیت دانش‌آموزان $6$ شهر را برحسب هزار نفر نشان می‌دهد. در نمودار دایره‌ای آن، زاویه مربوط به جمعیت دانش‌آموزان شهر «ج»، چند درجه است؟",
+    "options": [
+      "$78.75$",
+      "$94.5$",
+      "$56.25$",
+      "$64.5$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 10 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1403/hq-konkur-1403-q010-1.webp",
+        "alt": "نمودار خطی تعداد دانش‌آموزان برحسب شهر؛ مقادیر شهرها: الف=۲۵، ب=۱۳، ج=۳۵، د=۴۲، ه=۲۰، و=۲۵",
+        "width": 698,
+        "height": 656,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q011",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 11 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "نمودار زیر توصیف‌کننده شاخص‌های (مرکزی و پراکندگی) مناسب داده‌های $\\frac{a}{2}, 6, 12, a, b$ است. اگر انحراف‌معیار این داده‌ها $\\frac{1}{4}$ میانگین باشد، انحراف‌معیار داده‌ها کدام است؟",
+    "options": [
+      "$1.2$",
+      "$1.8$",
+      "$2.4$",
+      "$3.6$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 11 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1403/hq-konkur-1403-q011-1.webp",
+        "alt": "نمودار جعبه‌ای که لبه بالای مستطیل آن برابر (۳/۲)a و انتهای سبیلک بالای آن برابر (۵/۶)b است",
+        "width": 559,
+        "height": 503,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p05-q19",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "مدل‌سازی و دنباله",
+    "text": "هزینهٔ ثابت راه‌اندازی یک کارگاه $500$ هزار تومان و هزینهٔ تولید هر واحد کالا $20$ هزار تومان است. با مدل‌سازی خطی، هزینهٔ کل تولید $15$ واحد کالا چند هزار تومان می‌شود؟",
+    "options": [
+      "$800$",
+      "$700$",
+      "$750$",
+      "$850$"
+    ],
+    "correctIndex": 0,
+    "explanation": "مدل خطی هزینه برابر C(n) = 500 + 20n است. برای n = 15 داریم: C(15) = 500 + 20(15) = 500 + 300 = ۸۰۰ هزار تومان.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۱: مدل‌سازی و دنباله"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q015",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 15 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "با ارقام $0$، $1$، $2$، $4$، $5$، $7$ چند عدد سه‌رقمی فرد بدون تکرار رقم‌ها که مضرب $5$ نباشد، می‌توان نوشت؟",
+    "options": [
+      "$48$",
+      "$40$",
+      "$36$",
+      "$32$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 15 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q009",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 9 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر یکی از داده‌های $2$، $4$، $6$ و $8$ را با یک عدد فرد که فقط کوچک‌تر از همان عدد است، جایگزین کنیم، به‌طوری که واریانس داده‌های جدید کمتر از واریانس داده‌های اولیه باشد. میانگین داده‌های جدید کدام است؟",
+    "options": [
+      "$4$",
+      "$4.25$",
+      "$4.5$",
+      "$4.75$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 9 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q007",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 7 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $\\sqrt{3}$ واسطه هندسی ریشه‌های معادله $mx^2 - 4x + m^2 - 4 = 0$ باشد، مجموع ریشه‌های این معادله کدام است؟",
+    "options": [
+      "$1$",
+      "$-1$",
+      "$4$",
+      "$-4$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 7 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q002",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 2 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $C = (A' - B) \\cup (A' - B')$ و $D = (B' - A) \\cup (B' - A')$ و $E = C \\cup D$ باشد، $E'$ کدام است؟",
+    "options": [
+      "$A' \\cup B'$",
+      "$A' \\cap B'$",
+      "$A \\cup B$",
+      "$A \\cap B$"
+    ],
+    "correctIndex": 3,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 2 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 4.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q012",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 12 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $p$ گزاره‌ای درست، $q$ گزاره‌ای نادرست و $r$ گزاره‌ای دلخواه باشد، ارزش کدام‌یک از گزاره‌های زیر هم‌ارز منطقی $r$ است؟",
+    "options": [
+      "$(\\sim q \\Rightarrow \\sim p) \\land r$",
+      "$(p \\Rightarrow (p \\land q)) \\land r$",
+      "$(q \\Rightarrow (p \\land q)) \\land r$",
+      "$(p \\Rightarrow q) \\land r$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 12 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q001",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 1 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "در شکل زیر که از کنار هم قرار گرفتن $4$ مثلث یکسان تشکیل شده است، مساحت متوازی‌الاضلاع از مساحت هر مثلث قائم‌الزاویه $3$ واحد بیشتر است. اندازه قطر مربع کدام است؟",
+    "options": [
+      "$2$",
+      "$\\sqrt{2}$",
+      "$3$",
+      "$\\sqrt{3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 1 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "images": [
+      {
+        "src": "/images/questions/konkur/1403/hq-konkur-1403-q001-1.webp",
+        "alt": "شکلی متشکل از یک مربع که با یک قطر به دو مثلث قائم‌الزاویه تقسیم شده و در سمت چپ و راست آن دو مثلث قائم‌الزاویه هم‌نهشت دیگر به گونه‌ای قرار گرفته‌اند که دو مثلث میانی یک مربع و کل شکل یا متوازی‌الاضلاع را تشکیل می‌دهند",
+        "width": 523,
+        "height": 160,
+        "placement": "question"
+      }
+    ],
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p05-q22",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "مدل‌سازی و دنباله",
+    "text": "اگر جملهٔ عمومی یک دنباله به صورت $a_n = \\frac{n^2 - 1}{n + 2}$ باشد، جملهٔ پنجم این دنباله کدام است؟",
+    "options": [
+      "$\\frac{15}{6}$",
+      "$\\frac{25}{7}$",
+      "$3$",
+      "$\\frac{24}{7}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "با قرار دادن n = 5 در جملهٔ عمومی داریم: a₅ = (5² - 1) / (5 + 2) = 24 / 7.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۱: مدل‌سازی و دنباله"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q019",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 19 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "اگر ریشه دوم جملات دوم، نهم و شانزدهم از یک دنباله حسابی، سه جمله متوالی از یک دنباله هندسی را تشکیل دهند، نسبت‌مشترک دنباله هندسی کدام است؟",
+    "options": [
+      "$1$",
+      "$2$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 19 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۳ · درس ۱: دنبالهٔ هندسی",
+      "pageNumber": 85
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q008",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 8 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "یک کیک را ابتدا بین افراد حاضر در یک مهمانی به‌طور مساوی تقسیم کردیم. سپس چهار نفر این مهمانی را ترک کردند و دوباره کیکی به همان اندازه قبل را بین نفرات باقیمانده تقسیم کردیم که $\\frac{1}{3}$ بیشتر از قبل به هر نفر رسید. اگر نصف کیک را بین نفرات ابتدایی تقسیم می‌کردیم به هر نفر چه سهمی از کیک می‌رسید؟",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{16}$",
+      "$\\frac{1}{12}$",
+      "$\\frac{1}{24}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 8 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p05-q20",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "مدل‌سازی و دنباله",
+    "text": "در یک الگوی خطی، تعداد چوب‌کبریت‌ها در شکل اول $4$، در شکل دوم $7$ و در شکل سوم $10$ است. شکل بیستم چند چوب‌کبریت دارد؟",
+    "options": [
+      "$58$",
+      "$61$",
+      "$64$",
+      "$67$"
+    ],
+    "correctIndex": 1,
+    "explanation": "الگو در هر مرحله ۳ واحد افزایش می‌یابد؛ پس جملهٔ عمومی برابر aₙ = 4 + (n - 1)×3 = 3n + 1 است. برای n = 20 داریم a₂₀ = 3(20) + 1 = ۶۱.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۱: مدل‌سازی و دنباله"
+    }
+  },
+  {
+    "id": "hq-konkur-1402-q018",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 18 کنکور ۱۴۰۲",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1402,
+    "examSession": "نوبت اول (دی ۱۴۰۱ / ۱۴۰۲)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۲",
+    "text": "مقدار $a_3 = \\frac{17}{12}$ از رابطه بازگشتی $a_{n+1} = \\frac{1}{2}\\left(a_n + \\frac{a_1}{a_n}\\right)$، تقریبی از $\\sqrt{k}$ است. اگر $k \\in \\mathbb{N}$ و $a_1 = k$ باشد، مقدار $k$ کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$5$",
+      "$7$"
+    ],
+    "correctIndex": 0,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 18 کنکور سراسری ۱۴۰۲ (نوبت اول): گزینه 1.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-math-stats-12-p05-q23",
+    "chapter": "فصل ۲: الگوهای خطی",
+    "topic": "مدل‌سازی و دنباله",
+    "text": "کدام یک از دنباله‌های زیر یک الگوی «خطی» را نشان می‌دهد؟",
+    "options": [
+      "$5 , 9 , 13 , 17 , \\dots$",
+      "$2 , 4 , 8 , 16 , \\dots$",
+      "$1 , 4 , 9 , 16 , \\dots$",
+      "$3 , 6 , 12 , 24 , \\dots$"
+    ],
+    "correctIndex": 0,
+    "explanation": "الگوی خطی یعنی اختلاف جملات متوالی ثابت باشد. در دنبالهٔ ۵، ۹، ۱۳، ۱۷، ... اختلاف هر دو جملهٔ متوالی برابر ۴ است؛ پس خطی (حسابی) است.",
+    "subject": "math-stats",
+    "grade": 12,
+    "type": "original",
+    "source": "کتاب درسی ریاضی و آمار پایه دوازدهم",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "mapped",
+      "textbookTitle": "ریاضی و آمار (۳)",
+      "textbookCode": "112212",
+      "subject": "math-stats",
+      "grade": 12,
+      "lessonTitle": "فصل ۲ · درس ۱: مدل‌سازی و دنباله"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q003",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 3 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "اگر $f = \\{(m, 3m - 1), (-1, k^2 - k), (k^2 - k, 2)\\}$ تابع ثابت باشد، حاصل‌ضرب اعضای دامنه $f$ کدام است؟",
+    "options": [
+      "$2$",
+      "$-2$",
+      "$8$",
+      "$-8$"
+    ],
+    "correctIndex": 1,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 3 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 2.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  },
+  {
+    "id": "hq-konkur-1403-q005",
+    "subject": "math-stats",
+    "grade": 12,
+    "chapter": "سوال 5 کنکور ۱۴۰۳",
+    "topic": "ریاضی و آمار کنکور",
+    "type": "official",
+    "examYear": 1403,
+    "examSession": "نوبت اول (اردیبهشت ۱۴۰۳)",
+    "source": "دفترچه رسمی سازمان سنجش آموزش کشور - کنکور سراسری ۱۴۰۳",
+    "text": "نمودار دو تابع خطی $f(x) = -mx - h$ و $g(x) = ax + h$ از نقطه $(-2, 3)$ می‌گذرند. اگر $f\\left(-\\frac{5}{4}\\right) = g(-5)$ باشد، مقدار $\\frac{m}{a}$ کدام است؟",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "correctIndex": 2,
+    "explanation": "کلید رسمی سازمان سنجش آموزش کشور برای سوال 5 کنکور سراسری ۱۴۰۳ (نوبت اول): گزینه 3.",
+    "validationStatus": "verified",
+    "textbookSource": {
+      "status": "unmapped"
+    }
+  }
+]
