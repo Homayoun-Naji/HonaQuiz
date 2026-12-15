@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, GraduationCap, Home, Menu, Search, X } from "lucide-react";
+import { BookOpen, Cloud, GraduationCap, Home, LogIn, Menu, Search, X } from "lucide-react";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
+import {
+  StudentGenderIcon,
+  getGenderAvatarBadgeClass,
+} from "@/components/StudentGenderIcon";
 
 const NAV_ITEMS = [
   { href: "/", label: "صفحه اصلی", icon: Home },
@@ -16,6 +21,10 @@ const NAV_ITEMS = [
 export function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, status, syncState, signInWithGoogle } = useStudentAccount();
+  const isAdminRoute = pathname?.startsWith("/admin") ?? false;
+  const displayName = user?.profile?.firstName || user?.name || "حساب من";
+  const avatarClass = getGenderAvatarBadgeClass(user?.profile?.gender);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -66,8 +75,28 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Symmetric spacer on mobile so logo+title stays centered */}
-        <div className="w-10 md:hidden" aria-hidden="true" />
+        {/* Symmetric mobile account shortcut (far left in RTL) */}
+        {!isAdminRoute ? (
+          user ? (
+            <Link
+              href="/profile"
+              aria-label="پروفایل دانش‌آموز"
+              className={`md:hidden w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${avatarClass}`}
+            >
+              <StudentGenderIcon gender={user.profile?.gender} className="w-4 h-4" />
+            </Link>
+          ) : (
+            <Link
+              href="/profile"
+              aria-label="ورود با حساب گوگل"
+              className="md:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
+              <LogIn className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          )
+        ) : (
+          <div className="w-10 md:hidden" aria-hidden="true" />
+        )}
 
         {/* Desktop & Tablet Navigation */}
         <nav
@@ -96,6 +125,34 @@ export function Header() {
               </Link>
             );
           })}
+
+          {!isAdminRoute && status !== "loading" && (
+            user ? (
+              <Link
+                href="/profile"
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs lg:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                  pathname?.startsWith("/profile")
+                    ? "border-[#2563EB] bg-[#EFF6FF] text-[#1E40AF]"
+                    : avatarClass
+                }`}
+              >
+                <StudentGenderIcon gender={user.profile?.gender} className="w-4 h-4 shrink-0" />
+                <span className="max-w-[110px] truncate">{displayName}</span>
+                {syncState === "syncing" && (
+                  <Cloud className="w-3.5 h-3.5 animate-pulse" aria-hidden="true" />
+                )}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void signInWithGoogle()}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white text-xs lg:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>ورود با گوگل</span>
+              </button>
+            )
+          )}
         </nav>
       </div>
 
@@ -140,6 +197,41 @@ export function Header() {
                 </Link>
               );
             })}
+
+            {!isAdminRoute && status !== "loading" && (
+              <div className="pt-2 border-t border-slate-100">
+                {user ? (
+                  <Link
+                    href="/profile"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#EFF6FF] text-[#1E40AF]"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <StudentGenderIcon
+                        gender={user.profile?.gender}
+                        className="w-4 h-4 shrink-0"
+                      />
+                      <span className="truncate">{displayName}</span>
+                    </span>
+                    <span className="text-[11px] font-medium">پروفایل و همگام‌سازی</span>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      void signInWithGoogle();
+                    }}
+                    className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#2563EB] hover:bg-[#1E40AF] text-white"
+                  >
+                    <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>ورود با حساب گوگل</span>
+                  </button>
+                )}
+              </div>
+            )}
           </nav>
         </div>
       </div>

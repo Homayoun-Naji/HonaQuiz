@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LogIn } from "lucide-react";
 import { Modal, ModalBody } from "@/components/ui/Modal";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import {
   getOrCreateVisitorToken,
   getStoredFirstName,
@@ -15,6 +17,8 @@ const SESSION_TRACKED_KEY = "honaquiz_session_visit_tracked";
 export function VisitorGate() {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/admin") ?? false;
+  const isProfileRoute = pathname?.startsWith("/profile") ?? false;
+  const { status, user, signInWithGoogle } = useStudentAccount();
   const [showPrompt, setShowPrompt] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -26,9 +30,11 @@ export function VisitorGate() {
     }
 
     const token = getOrCreateVisitorToken();
-    const existingName = getStoredFirstName();
+    const existingName = user?.profile?.firstName ?? getStoredFirstName();
 
-    if (!existingName) {
+    if (status === "loading" || status === "authenticated" || isProfileRoute) {
+      setShowPrompt(false);
+    } else if (!existingName) {
       setShowPrompt(true);
     }
 
@@ -49,7 +55,7 @@ export function VisitorGate() {
     } catch {
       // Ignore sessionStorage restrictions
     }
-  }, [isAdminRoute]);
+  }, [isAdminRoute, isProfileRoute, status, user?.profile?.firstName]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -134,6 +140,20 @@ export function VisitorGate() {
             {submitting ? "در حال ثبت..." : "شروع تمرین"}
           </button>
         </form>
+
+        <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
+          <p className="text-[11px] text-slate-500 text-center">
+            یا برای ذخیره ابری و همگام‌سازی نتایج بین دستگاه‌ها وارد شوید:
+          </p>
+          <button
+            type="button"
+            onClick={() => void signInWithGoogle()}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] font-medium py-2 px-4 text-xs transition-colors"
+          >
+            <LogIn className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+            <span>ورود با حساب گوگل</span>
+          </button>
+        </div>
       </ModalBody>
     </Modal>
   );

@@ -8,14 +8,32 @@ import { calculateModePercentage } from "./scoring.ts";
 
 export const NAME_KEY = "honaquiz_first_name";
 export const RESULTS_KEY = "honaquiz_completed_results";
+export const RESULTS_OWNER_KEY = "honaquiz_results_owner";
+export const PENDING_SYNC_KEY = "honaquiz_pending_sync_v1";
 export const VISITOR_TOKEN_KEY = "honaquiz_visitor_token";
 export const ACTIVE_EXAM_PREFIX = "honaquiz_active_exam_";
 export const EXAM_REVIEW_PREFIX = "honaquiz_exam_review_";
 export const FINALIZED_ATTEMPTS_KEY = "honaquiz_finalized_attempts";
 export const EXAM_SUBMIT_LOCK_PREFIX = "honaquiz_exam_submit_lock_";
 
+export const PROGRESS_UPDATED_EVENT = "honaquiz-progress-updated";
+export const NAME_UPDATED_EVENT = "honaquiz-name-updated";
+
 const MAX_FINALIZED_ATTEMPTS_HISTORY = 100;
 const SUBMIT_LOCK_TTL_MS = 5000;
+
+function dispatchBrowserEvent(name: string, detail?: unknown): void {
+  if (typeof window === "undefined" || typeof window.dispatchEvent !== "function") {
+    return;
+  }
+  try {
+    if (typeof CustomEvent === "function") {
+      window.dispatchEvent(new CustomEvent(name, { detail }));
+    }
+  } catch {
+    // Ignore environments without CustomEvent
+  }
+}
 
 export function getActiveExamStorageKey(packageId: string): string {
   return `${ACTIVE_EXAM_PREFIX}${packageId}`;
@@ -187,6 +205,7 @@ export function saveCompletedResult(result: CompletedPackageResult): void {
       ...(answers ? { answers } : {}),
     };
     window.localStorage.setItem(RESULTS_KEY, JSON.stringify(map));
+    dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { packageId: result.packageId });
   } catch {
     // Graceful fallback
   }
@@ -198,6 +217,309 @@ export function clearCompletedResult(packageId: string): void {
     const map = getCompletedResultsMap();
     delete map[packageId];
     window.localStorage.setItem(RESULTS_KEY, JSON.stringify(map));
+    dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { packageId });
+  } catch {
+    // Graceful fallback
+  }
+}
+
+export function getResultsOwner(): string {
+  if (typeof window === "undefined") return "guest";
+  try {
+    const val = window.localStorage.getItem(RESULTS_OWNER_KEY);
+    return val && val.trim().length > 0 ? val.trim() : "guest";
+  } catch {
+    return "guest";
+  }
+}
+
+export function setResultsOwner(owner: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(RESULTS_OWNER_KEY, owner);
+  } catch {
+    // Graceful fallback
+  }
+}
+
+export function sanitizeResultForSync(
+  result: CompletedPackageResult
+): CompletedPackageResult {
+  // Exam Mode per-question answers must never be uploaded or synced.
+  const answers =
+    result.mode === "exam" ? undefined : sanitizeCompletedAnswers(result.answers);
+  const attemptId =
+    typeof result.attemptId === "string" && result.attemptId.trim().length > 0
+      ? result.attemptId.trim()
+      : undefined;
+
+  return {
+    packageId: result.packageId,
+    ...(attemptId ? { attemptId } : {}),
+    ...(result.mode ? { mode: result.mode } : {}),
+    correctCount: result.correctCount,
+    incorrectCount: result.incorrectCount,
+    unansweredCount: result.unansweredCount,
+    percentage: result.percentage,
+    ...(typeof result.weightedPercentage === "number" &&
+    Number.isFinite(result.weightedPercentage)
+      ? { weightedPercentage: result.weightedPercentage }
+      : {}),
+    completedAt: result.completedAt,
+    ...(typeof result.durationSeconds === "number"
+      ? { durationSeconds: result.durationSeconds }
+      : {}),
+    ...(typeof result.elapsedSeconds === "number"
+      ? { elapsedSeconds: result.elapsedSeconds }
+      : {}),
+    ...(typeof result.timedOut === "boolean" ? { timedOut: result.timedOut } : {}),
+    ...(answers ? { answers } : {}),
+  };
+}
+
+export function replaceSyncedResultsMap(
+  userId: string,
+  map: Record<string, CompletedPackageResult>
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    const clean: Record<string, CompletedPackageResult> = {};
+    for (const [pkgId, entry] of Object.entries(map)) {
+      if (entry && typeof entry === "object") {
+        clean[pkgId] = sanitizeResultForSync({
+          ...entry,
+          packageId: entry.packageId || pkgId,
+        });
+      }
+    }
+    window.localStorage.setItem(RESULTS_KEY, JSON.stringify(clean));
+    window.localStorage.setItem(RESULTS_OWNER_KEY, userId);
+    dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { synced: true });
+  } catch {
+    // Graceful fallback
+  }
+}
+
+export interface PendingSyncState {
+  userId: string;
+  results: Record<string, CompletedPackageResult>;
+  resets: Record<string, string>;
+  hasPendingGuestMigration?: boolean;
+}
+
+export function readPendingSyncState(userId: string): PendingSyncState {
+  const empty: PendingSyncState = { userId, results: {}, resets: {} };
+  if (typeof window === "undefined" || !userId) return empty;
+  try {
+    const raw = window.localStorage.getItem(PENDING_SYNC_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw) as Partial<PendingSyncState> | null;
+    if (!parsed || typeof parsed !== "object" || parsed.userId !== userId) {
+      return empty;
+    }
+
+    const cleanResults: Record<string, CompletedPackageResult> = {};
+    if (parsed.results && typeof parsed.results === "object" && !Array.isArray(parsed.results)) {
+      for (const [key, item] of Object.entries(parsed.results)) {
+        if (item && typeof item === "object" && typeof item.packageId === "string") {
+          cleanResults[key] = sanitizeResultForSync(item);
+        }
+      }
+    }
+
+    const cleanResets: Record<string, string> = {};
+    if (parsed.resets && typeof parsed.resets === "object" && !Array.isArray(parsed.resets)) {
+      for (const [pkgId, ts] of Object.entries(parsed.resets)) {
+        if (typeof ts === "string" && Number.isFinite(Date.parse(ts))) {
+          cleanResets[pkgId] = ts;
+        }
+      }
+    }
+
+    return {
+      userId,
+      results: cleanResults,
+      resets: cleanResets,
+      ...(parsed.hasPendingGuestMigration ? { hasPendingGuestMigration: true } : {}),
+    };
+  } catch {
+    return empty;
+  }
+}
+
+function writePendingSyncState(state: PendingSyncState): void {
+  if (typeof window === "undefined") return;
+  try {
+    const hasPending =
+      Object.keys(state.results).length > 0 ||
+      Object.keys(state.resets).length > 0 ||
+      Boolean(state.hasPendingGuestMigration);
+    if (!hasPending) {
+      window.localStorage.removeItem(PENDING_SYNC_KEY);
+      return;
+    }
+    window.localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(state));
+  } catch {
+    // Graceful fallback
+  }
+}
+
+export function enqueuePendingSyncResult(
+  userId: string,
+  result: CompletedPackageResult
+): void {
+  if (!userId) return;
+  const state = readPendingSyncState(userId);
+  const sanitized = sanitizeResultForSync(result);
+  const key = sanitized.attemptId || `${sanitized.packageId}:${sanitized.completedAt}`;
+  state.results[key] = sanitized;
+  delete state.resets[sanitized.packageId];
+  writePendingSyncState(state);
+}
+
+export function enqueuePendingPackageReset(
+  userId: string,
+  packageId: string,
+  resetAt = new Date().toISOString()
+): void {
+  if (!userId || !packageId) return;
+  const state = readPendingSyncState(userId);
+  for (const [key, item] of Object.entries(state.results)) {
+    if (item.packageId === packageId) {
+      delete state.results[key];
+    }
+  }
+  state.resets[packageId] = resetAt;
+  writePendingSyncState(state);
+}
+
+export function clearPendingSyncItems(
+  userId: string,
+  syncedResultKeys: string[],
+  syncedResetPackages: string[],
+  clearGuestMigrationFlag = false
+): void {
+  if (!userId) return;
+  const state = readPendingSyncState(userId);
+  for (const key of syncedResultKeys) {
+    delete state.results[key];
+  }
+  for (const pkgId of syncedResetPackages) {
+    delete state.resets[pkgId];
+  }
+  if (clearGuestMigrationFlag) {
+    delete state.hasPendingGuestMigration;
+  }
+  writePendingSyncState(state);
+}
+
+function removeKeysByPrefix(
+  storage: Storage | undefined,
+  prefixes: readonly string[],
+  exactKeys: readonly string[] = []
+): void {
+  if (!storage) return;
+  try {
+    for (const exact of exactKeys) {
+      storage.removeItem(exact);
+    }
+    if (typeof storage.length === "number" && typeof storage.key === "function") {
+      const toRemove: string[] = [];
+      for (let i = 0; i < storage.length; i++) {
+        const key = storage.key(i);
+        if (key && prefixes.some((prefix) => key.startsWith(prefix))) {
+          toRemove.push(key);
+        }
+      }
+      for (const key of toRemove) {
+        storage.removeItem(key);
+      }
+    }
+  } catch {
+    // Graceful fallback
+  }
+}
+
+export function clearAllExamBrowserStorage(): void {
+  if (typeof window === "undefined") return;
+  removeKeysByPrefix(
+    window.localStorage,
+    [ACTIVE_EXAM_PREFIX, EXAM_SUBMIT_LOCK_PREFIX],
+    [FINALIZED_ATTEMPTS_KEY]
+  );
+  removeKeysByPrefix(window.sessionStorage, [EXAM_REVIEW_PREFIX]);
+}
+
+/**
+ * Claims guest local results into the authenticated user's pending sync queue
+ * and switches local ownership to `userId` immediately so sign-out cannot
+ * leak authenticated results back into the anonymous guest bucket.
+ * If another user previously owned local cache on this browser, clears it first.
+ */
+export function prepareStorageForAuthenticatedUser(userId: string): void {
+  if (typeof window === "undefined" || !userId) return;
+  try {
+    const currentOwner = getResultsOwner();
+    if (currentOwner === userId) {
+      return;
+    }
+
+    if (currentOwner !== "guest") {
+      // Previous user's cache remained on this shared browser; wipe before loading new user.
+      window.localStorage.removeItem(RESULTS_KEY);
+      window.localStorage.removeItem(NAME_KEY);
+      window.localStorage.removeItem(PENDING_SYNC_KEY);
+      clearAllExamBrowserStorage();
+      window.localStorage.setItem(RESULTS_OWNER_KEY, userId);
+      dispatchBrowserEvent(NAME_UPDATED_EVENT, "");
+      dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { switchedUser: true });
+      return;
+    }
+
+    const guestResults = Object.values(getCompletedResultsMap());
+    const pending = readPendingSyncState(userId);
+    for (const item of guestResults) {
+      const sanitized = sanitizeResultForSync(item);
+      const key = sanitized.attemptId || `${sanitized.packageId}:${sanitized.completedAt}`;
+      pending.results[key] = sanitized;
+    }
+    pending.hasPendingGuestMigration = true;
+    writePendingSyncState(pending);
+    window.localStorage.setItem(RESULTS_OWNER_KEY, userId);
+  } catch {
+    // Graceful fallback
+  }
+}
+
+export function clearUserScopedStorageOnSignOut(expectedUserId?: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    const currentOwner = getResultsOwner();
+    const isAuthenticatedOwned =
+      currentOwner !== "guest" &&
+      (!expectedUserId || currentOwner === expectedUserId);
+
+    if (isAuthenticatedOwned) {
+      window.localStorage.removeItem(RESULTS_KEY);
+      window.localStorage.removeItem(NAME_KEY);
+      window.localStorage.setItem(RESULTS_OWNER_KEY, "guest");
+      clearAllExamBrowserStorage();
+      dispatchBrowserEvent(NAME_UPDATED_EVENT, "");
+      dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { signedOut: true });
+    }
+
+    const pendingRaw = window.localStorage.getItem(PENDING_SYNC_KEY);
+    if (pendingRaw) {
+      try {
+        const parsed = JSON.parse(pendingRaw) as { userId?: string } | null;
+        const ownerToMatch = expectedUserId || (currentOwner !== "guest" ? currentOwner : null);
+        if (parsed && ownerToMatch && parsed.userId === ownerToMatch) {
+          window.localStorage.removeItem(PENDING_SYNC_KEY);
+        }
+      } catch {
+        window.localStorage.removeItem(PENDING_SYNC_KEY);
+      }
+    }
   } catch {
     // Graceful fallback
   }

@@ -43,6 +43,7 @@ import {
   filterReviewQuestionEntries,
 } from "@/lib/scoring";
 import {
+  PROGRESS_UPDATED_EVENT,
   getCompletedResult,
   isAttemptFinalized,
   readExamSessionReview,
@@ -123,6 +124,9 @@ export function QuizReviewClient({
     setActiveQuestionId(questions[0]?.id ?? null);
     setReportingQuestionId(null);
     loadAccess();
+
+    window.addEventListener(PROGRESS_UPDATED_EVENT, loadAccess);
+    return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, loadAccess);
   }, [loadAccess, questions]);
 
   const entries = useMemo(() => {

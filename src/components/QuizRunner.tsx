@@ -18,6 +18,7 @@ import type { CompletedPackageResult, Question, QuizMode } from "@/types/quiz";
 import { QuestionCardContent } from "@/components/QuestionCardContent";
 import { QuestionReportModal } from "@/components/QuestionReportModal";
 import { QuizModeSelector } from "@/components/QuizModeSelector";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { useExamSession } from "@/hooks/useExamSession";
 import {
@@ -67,6 +68,7 @@ export function QuizRunner({
   backHref,
   questions,
 }: QuizRunnerProps) {
+  const { user } = useStudentAccount();
   const [firstName, setFirstName] = useState<string | null>(null);
   const [reportingQuestionId, setReportingQuestionId] = useState<string | null>(null);
 
@@ -95,9 +97,9 @@ export function QuizRunner({
   } = useExamSession({ packageId, questions });
 
   useEffect(() => {
-    setFirstName(getStoredFirstName());
+    setFirstName(user?.profile?.firstName ?? getStoredFirstName());
     setReportingQuestionId(null);
-  }, [packageId]);
+  }, [packageId, user?.profile?.firstName]);
 
   const isExamRunning = examState.status === "in_progress";
   const isExamReview = examState.status === "submitted" && examState.view === "review";
