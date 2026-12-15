@@ -1,8 +1,52 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createClient, type Client } from "@libsql/client";
 
 let clientInstance: Client | null = null;
 let schemaInitialized = false;
 let schemaPromise: Promise<void> | null = null;
+
+const dbWriteQueues = new WeakMap<Client, Promise<void>>();
+const activeWriteLockClients = new AsyncLocalStorage<Set<Client>>();
+
+export function isLocalFileLibsqlUrl(url?: string): boolean {
+  const trimmed = (url ?? "").trim();
+  return trimmed.length === 0 || trimmed.startsWith("file:") || trimmed === ":memory:";
+}
+
+/**
+ * Serializes write transactions on a given libSQL Client within the current Node.js
+ * process so local SQLite connections do not throw SQLITE_BUSY on overlapping
+ * BEGIN IMMEDIATE transactions. Uses AsyncLocalStorage to avoid self-deadlocks
+ * on nested helper calls. Note: distributed/multi-instance coordination on remote
+ * Turso relies on Turso's server-side transaction concurrency.
+ */
+export async function withDbWriteLock<T>(
+  db: Client,
+  task: () => Promise<T>
+): Promise<T> {
+  const activeSet = activeWriteLockClients.getStore();
+  if (activeSet?.has(db)) {
+    return task();
+  }
+
+  const previous = dbWriteQueues.get(db) ?? Promise.resolve();
+  let releaseCurrent: () => void = () => {};
+  const current = new Promise<void>((resolve) => {
+    releaseCurrent = resolve;
+  });
+  const chained = previous.then(() => current);
+  dbWriteQueues.set(db, chained);
+
+  await previous;
+  const nextSet = new Set(activeSet);
+  nextSet.add(db);
+
+  try {
+    return await activeWriteLockClients.run(nextSet, task);
+  } finally {
+    releaseCurrent();
+  }
+}
 
 export function getDbClient(): Client {
   if (!clientInstance) {
@@ -48,9 +92,22 @@ async function migrateQuestionRecordsCompositePk(db: Client): Promise<void> {
   ]);
 }
 
-export async function runSchemaInit(db: Client): Promise<void> {
-  await db.execute("PRAGMA foreign_keys = ON");
-  await db.execute("PRAGMA busy_timeout = 5000");
+export interface SchemaInitOptions {
+  isLocalFile?: boolean;
+}
+
+export async function runSchemaInit(
+  db: Client,
+  options?: SchemaInitOptions
+): Promise<void> {
+  const isLocal =
+    options?.isLocalFile ?? isLocalFileLibsqlUrl(process.env.TURSO_DATABASE_URL);
+
+  if (isLocal) {
+    await db.execute("PRAGMA foreign_keys = ON");
+    await db.execute("PRAGMA busy_timeout = 5000");
+  }
+
   await db.batch([
     `CREATE TABLE IF NOT EXISTS counters (
       key TEXT PRIMARY KEY,
@@ -87,6 +144,7 @@ export async function runSchemaInit(db: Client): Promise<void> {
       reporter_name TEXT,
       reporter_token_hash TEXT,
       user_id TEXT,
+      client_report_id TEXT,
       status TEXT NOT NULL DEFAULT 'new',
       admin_note TEXT,
       created_at TEXT NOT NULL,
@@ -156,7 +214,7 @@ export async function runSchemaInit(db: Client): Promise<void> {
       last_name TEXT NOT NULL,
       gender TEXT NOT NULL CHECK (gender IN ('female', 'male')),
       grade INTEGER CHECK (grade IS NULL OR grade IN (10, 11, 12)),
-      birth_year INTEGER CHECK (birth_year IS NULL OR (birth_year >= 1330 AND birth_year <= 1399)),
+      birth_year INTEGER CHECK (birth_year IS NULL OR (birth_year >= 1330 AND birth_year <= 1450)),
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL,
       CHECK (grade IS NOT NULL OR birth_year IS NOT NULL)
@@ -196,6 +254,7 @@ export async function runSchemaInit(db: Client): Promise<void> {
       timed_out INTEGER,
       practice_answers_json TEXT,
       reset_at TEXT,
+      is_reset INTEGER NOT NULL DEFAULT 0,
       updated_at TEXT NOT NULL,
       PRIMARY KEY (user_id, package_id),
       CHECK (mode = 'practice' OR practice_answers_json IS NULL)
@@ -206,11 +265,6 @@ export async function runSchemaInit(db: Client): Promise<void> {
       migrated_at TEXT NOT NULL,
       PRIMARY KEY (user_id, visitor_token_hash)
     )`,
-    `CREATE INDEX IF NOT EXISTS idx_student_oauth_user_id ON student_oauth_accounts(user_id)`,
-    `CREATE INDEX IF NOT EXISTS idx_student_sessions_user_id ON student_sessions(user_id)`,
-    `CREATE INDEX IF NOT EXISTS idx_student_sessions_expires ON student_sessions(expires)`,
-    `CREATE INDEX IF NOT EXISTS idx_student_attempts_user_pkg ON student_completed_attempts(user_id, package_id, completed_at DESC)`,
-    `CREATE INDEX IF NOT EXISTS idx_student_progress_user_updated ON student_package_progress(user_id, updated_at DESC)`,
   ]);
 
   // Safe migrations for existing databases created before these columns/keys existed
@@ -218,7 +272,21 @@ export async function runSchemaInit(db: Client): Promise<void> {
   await ensureColumn(db, "visitor_names", "token_hash", "TEXT");
   await ensureColumn(db, "visitor_names", "last_activity_at", "TEXT");
   await ensureColumn(db, "question_reports", "user_id", "TEXT");
+  await ensureColumn(db, "question_reports", "client_report_id", "TEXT");
+  await ensureColumn(db, "student_package_progress", "is_reset", "INTEGER NOT NULL DEFAULT 0");
   await migrateQuestionRecordsCompositePk(db);
+
+  // Create indexes AFTER additive column migrations so existing DBs gain user_id first
+  await db.batch([
+    `CREATE INDEX IF NOT EXISTS idx_student_oauth_user_id ON student_oauth_accounts(user_id)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_sessions_user_id ON student_sessions(user_id)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_sessions_expires ON student_sessions(expires)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_attempts_user_pkg ON student_completed_attempts(user_id, package_id, completed_at DESC)`,
+    `CREATE INDEX IF NOT EXISTS idx_student_progress_user_updated ON student_package_progress(user_id, updated_at DESC)`,
+    `CREATE INDEX IF NOT EXISTS idx_question_reports_user_dedup ON question_reports(user_id, question_id, category, status)`,
+    `CREATE INDEX IF NOT EXISTS idx_question_reports_token_dedup ON question_reports(reporter_token_hash, question_id, category, status)`,
+    `CREATE UNIQUE INDEX IF NOT EXISTS idx_question_reports_client_id ON question_reports(client_report_id) WHERE client_report_id IS NOT NULL`,
+  ]);
 }
 
 export async function ensureSchema(): Promise<Client> {

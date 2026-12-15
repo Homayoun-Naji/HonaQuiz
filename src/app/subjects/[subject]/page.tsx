@@ -3,10 +3,15 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookMarked } from "lucide-react";
 import {
   GRADE_LABELS,
+  SUBJECTS,
   SUBJECT_GRADE_CATEGORIES,
   getSubjectBySlug,
   toPersianNumber,
 } from "@/data/curriculum";
+
+export function generateStaticParams() {
+  return SUBJECTS.map((s) => ({ subject: s.slug }));
+}
 
 export default async function SubjectDetailPage({
   params,

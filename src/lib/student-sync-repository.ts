@@ -2,30 +2,21 @@ import crypto from "node:crypto";
 import type { Client } from "@libsql/client";
 import type { CompletedPackageResult, QuizMode } from "@/types/quiz";
 import type { StudentSyncSummary } from "@/types/student";
-import { ensureSchema } from "./db.ts";
+import { getRegisteredPackageIds } from "../data/registry.ts";
+import { ensureSchema, withDbWriteLock } from "./db.ts";
 import {
   resolvePackageProgressConflict,
   validateAndNormalizeSyncPayload,
   type StoredProgressComparison,
 } from "./student-sync.ts";
 
-const dbWriteQueues = new WeakMap<Client, Promise<void>>();
+let cachedAllowedPackageIds: ReadonlySet<string> | null = null;
 
-async function withDbWriteLock<T>(db: Client, task: () => Promise<T>): Promise<T> {
-  const previous = dbWriteQueues.get(db) ?? Promise.resolve();
-  let releaseCurrent: () => void = () => {};
-  const current = new Promise<void>((resolve) => {
-    releaseCurrent = resolve;
-  });
-  const chained = previous.then(() => current);
-  dbWriteQueues.set(db, chained);
-
-  await previous;
-  try {
-    return await task();
-  } finally {
-    releaseCurrent();
+export function getCanonicalPackageIdSet(): ReadonlySet<string> {
+  if (!cachedAllowedPackageIds) {
+    cachedAllowedPackageIds = new Set(getRegisteredPackageIds());
   }
+  return cachedAllowedPackageIds;
 }
 
 function parseStoredPracticeAnswers(
@@ -56,6 +47,10 @@ function parseStoredPracticeAnswers(
 function rowToCompletedPackageResult(
   row: Record<string, unknown>
 ): CompletedPackageResult | null {
+  if (Number(row.is_reset) === 1) {
+    return null;
+  }
+
   const mode: QuizMode = row.mode === "exam" ? "exam" : "practice";
   const completedAt = String(row.completed_at);
   const resetAt = row.reset_at ? String(row.reset_at) : null;
@@ -104,9 +99,9 @@ export async function getStudentProgressMap(
     sql: `SELECT package_id, latest_attempt_id, mode, correct_count, incorrect_count,
                  unanswered_count, percentage, weighted_percentage, completed_at,
                  duration_seconds, elapsed_seconds, timed_out, practice_answers_json,
-                 reset_at
+                 reset_at, is_reset
           FROM student_package_progress
-          WHERE user_id = ?`,
+          WHERE user_id = ? AND is_reset = 0`,
     args: [userId],
   });
 
@@ -120,10 +115,15 @@ export async function getStudentProgressMap(
   return map;
 }
 
+export interface SyncRepositoryOptions {
+  allowedPackageIds?: ReadonlySet<string>;
+}
+
 export async function syncStudentProgress(
   userId: string,
   rawPayload: unknown,
-  getDb: () => Promise<Client> = ensureSchema
+  getDb: () => Promise<Client> = ensureSchema,
+  options?: SyncRepositoryOptions
 ): Promise<
   | {
       ok: true;
@@ -131,9 +131,12 @@ export async function syncStudentProgress(
       summary: StudentSyncSummary;
       syncedAt: string;
     }
-  | { ok: false; status: 400 | 401; error: string }
+  | { ok: false; status: 400 | 401 | 403; error: string }
 > {
-  const validated = validateAndNormalizeSyncPayload(rawPayload);
+  const allowedPackageIds = options?.allowedPackageIds ?? getCanonicalPackageIdSet();
+  const validated = validateAndNormalizeSyncPayload(rawPayload, {
+    allowedPackageIds,
+  });
   if (!validated.ok) {
     return { ok: false, status: 400, error: validated.error };
   }
@@ -154,12 +157,25 @@ export async function syncStudentProgress(
 
     try {
       const userCheck = await tx.execute({
-        sql: "SELECT id FROM student_accounts WHERE id = ? LIMIT 1",
+        sql: `SELECT a.id, p.user_id AS profile_user_id
+              FROM student_accounts a
+              LEFT JOIN student_profiles p ON p.user_id = a.id
+              WHERE a.id = ?
+              LIMIT 1`,
         args: [userId],
       });
       if (userCheck.rows.length === 0) {
         await tx.rollback();
         return { ok: false, status: 401, error: "حساب کاربری معتبر یافت نشد." };
+      }
+
+      if (!userCheck.rows[0].profile_user_id) {
+        await tx.rollback();
+        return {
+          ok: false,
+          status: 403,
+          error: "برای همگام‌سازی و انتقال پیشرفت، ابتدا باید پروفایل دانش‌آموزی خود را تکمیل کنید.",
+        };
       }
 
       if (validated.data.visitorToken) {
@@ -176,7 +192,7 @@ export async function syncStudentProgress(
 
       const existingRowsRes = await tx.execute({
         sql: `SELECT package_id, latest_attempt_id, mode, percentage, completed_at,
-                     practice_answers_json, reset_at
+                     practice_answers_json, reset_at, is_reset
               FROM student_package_progress
               WHERE user_id = ?`,
         args: [userId],
@@ -252,8 +268,8 @@ export async function syncStudentProgress(
                     user_id, package_id, latest_attempt_id, mode, correct_count,
                     incorrect_count, unanswered_count, percentage, weighted_percentage,
                     completed_at, duration_seconds, elapsed_seconds, timed_out,
-                    practice_answers_json, reset_at, updated_at
-                  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)
+                    practice_answers_json, reset_at, is_reset, updated_at
+                  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, ?)
                   ON CONFLICT(user_id, package_id) DO UPDATE SET
                     latest_attempt_id = excluded.latest_attempt_id,
                     mode = excluded.mode,
@@ -268,6 +284,7 @@ export async function syncStudentProgress(
                     timed_out = excluded.timed_out,
                     practice_answers_json = excluded.practice_answers_json,
                     reset_at = NULL,
+                    is_reset = 0,
                     updated_at = excluded.updated_at`,
             args: [
               userId,
@@ -308,9 +325,9 @@ export async function syncStudentProgress(
         sql: `SELECT package_id, latest_attempt_id, mode, correct_count, incorrect_count,
                      unanswered_count, percentage, weighted_percentage, completed_at,
                      duration_seconds, elapsed_seconds, timed_out, practice_answers_json,
-                     reset_at
+                     reset_at, is_reset
               FROM student_package_progress
-              WHERE user_id = ?`,
+              WHERE user_id = ? AND is_reset = 0`,
         args: [userId],
       });
 
@@ -331,7 +348,7 @@ export async function syncStudentProgress(
         syncedAt: now,
       };
     } catch (err) {
-      await tx.rollback();
+      await tx.rollback().catch(() => {});
       throw err;
     }
   });
@@ -341,11 +358,24 @@ export async function resetStudentPackageProgress(
   userId: string,
   packageId: string,
   resetAtIso = new Date().toISOString(),
-  getDb: () => Promise<Client> = ensureSchema
-): Promise<{ ok: true; resetAt: string } | { ok: false; status: 400; error: string }> {
+  getDb: () => Promise<Client> = ensureSchema,
+  options?: SyncRepositoryOptions
+): Promise<
+  | { ok: true; resetAt: string }
+  | { ok: false; status: 400 | 401 | 403; error: string }
+> {
   const cleanPkg = typeof packageId === "string" ? packageId.trim() : "";
   if (!/^[a-zA-Z0-9_-]{2,128}$/.test(cleanPkg)) {
     return { ok: false, status: 400, error: "شناسه بسته آموزشی معتبر نیست." };
+  }
+
+  const allowedPackageIds = options?.allowedPackageIds ?? getCanonicalPackageIdSet();
+  if (!allowedPackageIds.has(cleanPkg)) {
+    return {
+      ok: false,
+      status: 400,
+      error: "بسته آموزشی انتخاب‌شده در بانک سؤالات وجود ندارد.",
+    };
   }
 
   const parsedMs = Date.parse(resetAtIso);
@@ -358,6 +388,27 @@ export async function resetStudentPackageProgress(
     const tx = await db.transaction("write");
 
     try {
+      const userCheck = await tx.execute({
+        sql: `SELECT a.id, p.user_id AS profile_user_id
+              FROM student_accounts a
+              LEFT JOIN student_profiles p ON p.user_id = a.id
+              WHERE a.id = ?
+              LIMIT 1`,
+        args: [userId],
+      });
+      if (userCheck.rows.length === 0) {
+        await tx.rollback();
+        return { ok: false, status: 401, error: "حساب کاربری معتبر یافت نشد." };
+      }
+      if (!userCheck.rows[0].profile_user_id) {
+        await tx.rollback();
+        return {
+          ok: false,
+          status: 403,
+          error: "ابتدا باید پروفایل دانش‌آموزی خود را تکمیل کنید.",
+        };
+      }
+
       const existingRes = await tx.execute({
         sql: `SELECT completed_at, reset_at
               FROM student_package_progress
@@ -377,19 +428,20 @@ export async function resetStudentPackageProgress(
 
         await tx.execute({
           sql: `UPDATE student_package_progress
-                SET reset_at = ?, practice_answers_json = NULL, updated_at = ?
+                SET reset_at = ?, is_reset = 1, practice_answers_json = NULL, updated_at = ?
                 WHERE user_id = ? AND package_id = ?`,
           args: [effectiveResetAt, safeResetAt, userId, cleanPkg],
         });
       } else {
-        // Insert a tombstone row so stale offline devices cannot resurrect a cleared package.
+        // Explicit tombstone row (is_reset = 1) so stale offline devices cannot
+        // resurrect a cleared package and analytics queries can exclude tombstones.
         await tx.execute({
           sql: `INSERT INTO student_package_progress (
                   user_id, package_id, latest_attempt_id, mode, correct_count,
                   incorrect_count, unanswered_count, percentage, weighted_percentage,
                   completed_at, duration_seconds, elapsed_seconds, timed_out,
-                  practice_answers_json, reset_at, updated_at
-                ) VALUES (?, ?, ?, 'practice', 0, 0, 0, 0, NULL, ?, NULL, NULL, NULL, NULL, ?, ?)`,
+                  practice_answers_json, reset_at, is_reset, updated_at
+                ) VALUES (?, ?, ?, 'practice', 0, 0, 0, 0, NULL, ?, NULL, NULL, NULL, NULL, ?, 1, ?)`,
           args: [userId, cleanPkg, `reset-${cleanPkg}`, safeResetAt, safeResetAt, safeResetAt],
         });
       }
@@ -397,7 +449,7 @@ export async function resetStudentPackageProgress(
       await tx.commit();
       return { ok: true, resetAt: safeResetAt };
     } catch (err) {
-      await tx.rollback();
+      await tx.rollback().catch(() => {});
       throw err;
     }
   });

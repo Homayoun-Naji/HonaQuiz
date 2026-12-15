@@ -31,11 +31,16 @@ function mapAuthErrorFa(errorCode: string | null): string | null {
   if (!errorCode) return null;
   switch (errorCode) {
     case "OAuthAccountNotLinked":
-      return "این ایمیل قبلاً با شناسه گوگل دیگری ثبت شده است و برای حفظ امنیت حساب، امکان اتصال خودکار وجود ندارد.";
+      return "این ایمیل یا حساب گوگل با نشست دیگری تداخل دارد یا قبلاً با شناسه دیگری ثبت شده است. لطفاً ابتدا خارج شوید و دوباره با حساب مورد نظر وارد شوید.";
     case "AccessDenied":
-      return "ورود تایید نشد یا ایمیل گوگل شما دارای تاییدیه معتبر نیست.";
+      return "دسترسی ورود تایید نشد یا ایمیل حساب گوگل شما دارای تاییدیه معتبر نیست.";
     case "Configuration":
-      return "تنظیمات احراز هویت گوگل روی سرور هنوز کامل نشده است.";
+      return "پیکربندی احراز هویت گوگل روی سرور کامل نیست یا در ثبت حساب خطا رخ داده است.";
+    case "OAuthCallbackError":
+    case "OAuthSignin":
+      return "برقراری ارتباط با سرویس ورود گوگل ناموفق بود. لطفاً دوباره تلاش کنید.";
+    case "SessionRequired":
+      return "برای دسترسی به این بخش لازم است با حساب گوگل وارد شوید.";
     default:
       return "ورود با حساب گوگل با خطا مواجه شد. لطفاً دوباره تلاش کنید.";
   }
@@ -162,15 +167,35 @@ export function StudentProfilePageClient() {
           بازگشت به صفحه اصلی
         </Link>
 
-        <button
-          type="button"
-          onClick={() => void signOutStudent()}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-colors"
-        >
-          <LogOut className="w-4 h-4" aria-hidden="true" />
-          خروج از حساب
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void signInWithGoogle("/profile")}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-[#EFF6FF] hover:bg-blue-100 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E40AF] transition-colors"
+          >
+            <RefreshCw className="w-4 h-4" aria-hidden="true" />
+            تغییر حساب گوگل
+          </button>
+          <button
+            type="button"
+            onClick={() => void signOutStudent()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-colors"
+          >
+            <LogOut className="w-4 h-4" aria-hidden="true" />
+            خروج از حساب
+          </button>
+        </div>
       </div>
+
+      {authErrorMessage && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-[#DC2626]"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{authErrorMessage}</span>
+        </div>
+      )}
 
       {/* Header Summary Card */}
       <div className="card-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
@@ -195,7 +220,7 @@ export function StudentProfilePageClient() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            disabled={syncState === "syncing"}
+            disabled={syncState === "syncing" || !user.profileCompleted}
             onClick={() => void syncNow()}
             className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-[#EFF6FF] hover:bg-blue-100 disabled:opacity-60 px-3.5 py-2 text-xs font-semibold text-[#1E40AF] transition-colors"
           >
@@ -223,18 +248,22 @@ export function StudentProfilePageClient() {
           </h2>
           <span
             className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-              syncState === "error"
-                ? "bg-red-50 text-[#DC2626] border border-red-200"
-                : syncState === "syncing"
-                  ? "bg-amber-50 text-amber-800 border border-amber-200"
-                  : "bg-emerald-50 text-[#16A34A] border border-emerald-200"
+              !user.profileCompleted
+                ? "bg-amber-50 text-amber-800 border border-amber-200"
+                : syncState === "error"
+                  ? "bg-red-50 text-[#DC2626] border border-red-200"
+                  : syncState === "syncing"
+                    ? "bg-amber-50 text-amber-800 border border-amber-200"
+                    : "bg-emerald-50 text-[#16A34A] border border-emerald-200"
             }`}
           >
-            {syncState === "error"
-              ? "نیاز به تلاش مجدد"
-              : syncState === "syncing"
-                ? "در حال همگام‌سازی"
-                : "همگام با حساب گوگل"}
+            {!user.profileCompleted
+              ? "در انتظار تکمیل پروفایل"
+              : syncState === "error"
+                ? "نیاز به تلاش مجدد"
+                : syncState === "syncing"
+                  ? "در حال همگام‌سازی"
+                  : "همگام با حساب گوگل"}
           </span>
         </div>
 

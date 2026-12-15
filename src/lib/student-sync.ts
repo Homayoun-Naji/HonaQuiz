@@ -112,8 +112,13 @@ function validatePracticeAnswers(raw: unknown): {
   return { ok: true, answers: clean };
 }
 
+export interface SyncValidationOptions {
+  allowedPackageIds?: ReadonlySet<string>;
+}
+
 export function validateAndNormalizeSyncPayload(
-  raw: unknown
+  raw: unknown,
+  options?: SyncValidationOptions
 ): SyncPayloadValidationResult {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return { ok: false, error: "بدنه درخواست همگام‌سازی معتبر نیست." };
@@ -157,6 +162,9 @@ export function validateAndNormalizeSyncPayload(
     const packageId = typeof item.packageId === "string" ? item.packageId.trim() : "";
     if (!PACKAGE_ID_PATTERN.test(packageId)) {
       return { ok: false, error: "شناسه بسته آموزشی معتبر نیست." };
+    }
+    if (options?.allowedPackageIds && !options.allowedPackageIds.has(packageId)) {
+      return { ok: false, error: "بسته آموزشی انتخاب‌شده در بانک سؤالات وجود ندارد." };
     }
 
     let mode: QuizMode = "practice";

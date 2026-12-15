@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { AlertCircle, CheckCircle2, Flag } from "lucide-react";
+import { useRef, useState } from "react";
+import { AlertCircle, CheckCircle2, Clock, Flag } from "lucide-react";
 import { Modal, ModalBody, ModalHeader } from "@/components/ui/Modal";
 import { REPORT_CATEGORIES, type ReportCategory } from "@/lib/reports";
+import {
+  createClientRequestId,
+  enqueueOfflineReport,
+} from "@/lib/offline-outbox";
 import { getOrCreateVisitorToken, getStoredFirstName } from "@/lib/storage";
 
 interface QuestionReportModalProps {
@@ -23,6 +27,8 @@ export function QuestionReportModal({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [queuedOffline, setQueuedOffline] = useState(false);
+  const clientReportIdRef = useRef<string>(createClientRequestId());
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,18 +46,28 @@ export function QuestionReportModal({
     }
 
     setSubmitting(true);
+    const payload = {
+      clientReportId: clientReportIdRef.current,
+      questionId,
+      packageId,
+      category,
+      description: category === "other" ? description.trim() : undefined,
+      reporterName: getStoredFirstName() ?? undefined,
+      visitorToken: getOrCreateVisitorToken() || undefined,
+    };
+
     try {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        await enqueueOfflineReport(payload);
+        setQueuedOffline(true);
+        setSubmitted(true);
+        return;
+      }
+
       const res = await fetch("/api/reports", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          questionId,
-          packageId,
-          category,
-          description: category === "other" ? description.trim() : undefined,
-          reporterName: getStoredFirstName() ?? undefined,
-          visitorToken: getOrCreateVisitorToken() || undefined,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = (await res.json().catch(() => ({}))) as {
@@ -59,14 +75,24 @@ export function QuestionReportModal({
         error?: string;
       };
 
+      if (res.status >= 500) {
+        await enqueueOfflineReport(payload);
+        setQueuedOffline(true);
+        setSubmitted(true);
+        return;
+      }
+
       if (!res.ok || !data.ok) {
         setSubmitError(data.error || "ثبت گزارش با خطا مواجه شد.");
         return;
       }
 
+      setQueuedOffline(false);
       setSubmitted(true);
     } catch {
-      setSubmitError("خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
+      await enqueueOfflineReport(payload);
+      setQueuedOffline(true);
+      setSubmitted(true);
     } finally {
       setSubmitting(false);
     }
@@ -95,15 +121,29 @@ export function QuestionReportModal({
       <ModalBody>
         {submitted ? (
           <div className="space-y-4 text-center py-2">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#16A34A] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto ${
+                queuedOffline
+                  ? "bg-amber-50 text-amber-700"
+                  : "bg-emerald-50 text-[#16A34A]"
+              }`}
+            >
+              {queuedOffline ? (
+                <Clock className="w-6 h-6" aria-hidden="true" />
+              ) : (
+                <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+              )}
             </div>
             <div className="space-y-1">
               <p className="text-sm font-bold text-[#0F172A]">
-                گزارش شما با موفقیت ثبت شد
+                {queuedOffline
+                  ? "گزارش شما در صف آفلاین ذخیره شد"
+                  : "گزارش شما با موفقیت ثبت شد"}
               </p>
               <p className="text-xs text-slate-600 leading-relaxed">
-                ممنون از دقت شما! تیم مدیریت گزارش را بررسی خواهد کرد.
+                {queuedOffline
+                  ? "به محض برقراری اتصال اینترنت، این گزارش به‌صورت خودکار و بدون نیاز به اقدام مجدد ارسال خواهد شد."
+                  : "ممنون از دقت شما! تیم مدیریت گزارش را بررسی خواهد کرد."}
               </p>
             </div>
             <button

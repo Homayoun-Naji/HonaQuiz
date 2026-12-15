@@ -32,7 +32,11 @@ import {
   getExamDurationBounds,
 } from "@/lib/quiz-session";
 import { calculateDetailedQuizScore } from "@/lib/scoring";
-import { getStoredFirstName } from "@/lib/storage";
+import {
+  NAME_UPDATED_EVENT,
+  getStoredFirstName,
+  isForeignAuthenticatedStorage,
+} from "@/lib/storage";
 import {
   formatOfficialExamBadge,
   SUBJECTS,
@@ -68,7 +72,7 @@ export function QuizRunner({
   backHref,
   questions,
 }: QuizRunnerProps) {
-  const { user } = useStudentAccount();
+  const { user, effectiveStorageOwnerId, authStorageReady } = useStudentAccount();
   const [firstName, setFirstName] = useState<string | null>(null);
   const [reportingQuestionId, setReportingQuestionId] = useState<string | null>(null);
 
@@ -97,9 +101,29 @@ export function QuizRunner({
   } = useExamSession({ packageId, questions });
 
   useEffect(() => {
-    setFirstName(user?.profile?.firstName ?? getStoredFirstName());
     setReportingQuestionId(null);
-  }, [packageId, user?.profile?.firstName]);
+  }, [packageId]);
+
+  useEffect(() => {
+    if (!authStorageReady || isForeignAuthenticatedStorage(effectiveStorageOwnerId)) {
+      setFirstName(null);
+      return;
+    }
+
+    setFirstName(user?.profile?.firstName ?? getStoredFirstName());
+
+    function handleNameUpdate(e: Event) {
+      const custom = e as CustomEvent<string>;
+      const detailName =
+        typeof custom.detail === "string" ? custom.detail.trim() : "";
+      setFirstName(
+        user?.profile?.firstName ?? (detailName || getStoredFirstName())
+      );
+    }
+
+    window.addEventListener(NAME_UPDATED_EVENT, handleNameUpdate);
+    return () => window.removeEventListener(NAME_UPDATED_EVENT, handleNameUpdate);
+  }, [authStorageReady, effectiveStorageOwnerId, user?.profile?.firstName]);
 
   const isExamRunning = examState.status === "in_progress";
   const isExamReview = examState.status === "submitted" && examState.view === "review";
@@ -203,6 +227,7 @@ export function QuizRunner({
     const defaultDuration = getExamDurationBounds(questions.length).defaultSeconds;
     return (
       <QuizModeSelector
+        packageId={packageId}
         packageTitle={packageTitle}
         categoryTitle={categoryTitle}
         backHref={backHref}

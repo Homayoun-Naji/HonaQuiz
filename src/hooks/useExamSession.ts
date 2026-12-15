@@ -47,6 +47,7 @@ import {
   getActiveExamStorageKey,
   getCompletedResult,
   isAttemptFinalized,
+  isForeignAuthenticatedStorage,
   markAttemptFinalized,
   readExamSessionReview,
   readStoredActiveExamSession,
@@ -82,9 +83,16 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
   const practiceStateRef = useRef<PracticeSessionState>(practiceState);
   practiceStateRef.current = practiceState;
 
-  const { user } = useStudentAccount();
-  const userIdRef = useRef<string | null>(user?.id ?? null);
-  userIdRef.current = user?.id ?? null;
+  const { user, effectiveStorageOwnerId, authStorageReady } = useStudentAccount();
+  const userIdRef = useRef<string | null>(effectiveStorageOwnerId);
+  userIdRef.current = effectiveStorageOwnerId;
+  const profileCompletedRef = useRef<boolean>(
+    Boolean(user?.profileCompleted || (!user && effectiveStorageOwnerId))
+  );
+  profileCompletedRef.current = Boolean(
+    user?.profileCompleted || (!user && effectiveStorageOwnerId)
+  );
+  const previousUserIdRef = useRef<string | null>(effectiveStorageOwnerId);
 
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -103,12 +111,17 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
       clearActiveExamSession,
       getCompletedResult,
       saveCompletedResult: (res) => {
-        if (userIdRef.current) {
+        if (userIdRef.current && profileCompletedRef.current) {
           enqueuePendingSyncResult(userIdRef.current, res);
         }
         saveCompletedResult(res);
       },
-      clearCompletedResult,
+      clearCompletedResult: (pkgId) => {
+        if (userIdRef.current && profileCompletedRef.current) {
+          enqueuePendingPackageReset(userIdRef.current, pkgId);
+        }
+        clearCompletedResult(pkgId);
+      },
       readExamSessionReview,
       saveExamSessionReview,
       clearExamSessionReview,
@@ -144,6 +157,14 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
   );
 
   const applyRecoveredLifecycle = useCallback(() => {
+    if (isForeignAuthenticatedStorage(userIdRef.current)) {
+      examStateRef.current = { status: "not_started" };
+      setExamState({ status: "not_started" });
+      practiceStateRef.current = { status: "inactive" };
+      setPracticeState({ status: "inactive" });
+      return;
+    }
+
     const recovered = recoverInitialQuizLifecycle(
       {
         packageId,
@@ -168,16 +189,37 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
     }
   }, [deps, packageId, questions]);
 
-  // Initial recovery per package + cloud sync refresh when idle/completed
+  // Initial recovery per package (gated on authStorageReady) + cloud sync / account-change refresh
   useEffect(() => {
+    if (!authStorageReady) {
+      setHydrated(false);
+      return;
+    }
+
     setConfirmSubmitOpen(false);
     setIsSubmitting(false);
     applyRecoveredLifecycle();
     setHydrated(true);
 
     function handleProgressSynced(e: Event) {
-      const custom = e as CustomEvent<{ synced?: boolean; signedOut?: boolean }>;
-      if (!custom.detail?.synced && !custom.detail?.signedOut) return;
+      const custom = e as CustomEvent<{
+        synced?: boolean;
+        signedOut?: boolean;
+        switchedUser?: boolean;
+      }>;
+
+      if (custom.detail?.signedOut || custom.detail?.switchedUser) {
+        setConfirmSubmitOpen(false);
+        setIsSubmitting(false);
+        examStateRef.current = { status: "not_started" };
+        setExamState({ status: "not_started" });
+        practiceStateRef.current = { status: "inactive" };
+        setPracticeState({ status: "inactive" });
+        applyRecoveredLifecycle();
+        return;
+      }
+
+      if (!custom.detail?.synced) return;
       const curExam = examStateRef.current.status;
       const curPractice = practiceStateRef.current.status;
       if (
@@ -192,7 +234,25 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
 
     window.addEventListener(PROGRESS_UPDATED_EVENT, handleProgressSynced);
     return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, handleProgressSynced);
-  }, [applyRecoveredLifecycle]);
+  }, [applyRecoveredLifecycle, authStorageReady]);
+
+  // Reset in-memory quiz state whenever authenticated account identity changes (e.g., User A -> User B or Sign Out)
+  useEffect(() => {
+    const currentUserId = effectiveStorageOwnerId;
+    const prevUserId = previousUserIdRef.current;
+    previousUserIdRef.current = currentUserId;
+
+    if (!authStorageReady) return;
+    if (prevUserId && prevUserId !== currentUserId) {
+      setConfirmSubmitOpen(false);
+      setIsSubmitting(false);
+      examStateRef.current = { status: "not_started" };
+      setExamState({ status: "not_started" });
+      practiceStateRef.current = { status: "inactive" };
+      setPracticeState({ status: "inactive" });
+      applyRecoveredLifecycle();
+    }
+  }, [applyRecoveredLifecycle, authStorageReady, effectiveStorageOwnerId]);
 
   const finalizeExam = useCallback(
     (timedOut: boolean) => {
@@ -634,7 +694,7 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
       selectedAnswers: current.selectedAnswers,
       subjects: SUBJECTS,
     });
-    if (userIdRef.current) {
+    if (userIdRef.current && profileCompletedRef.current) {
       enqueuePendingSyncResult(userIdRef.current, result);
     }
     saveCompletedResult(result);
@@ -663,7 +723,7 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
   const restartToModeSelector = useCallback(() => {
     setConfirmSubmitOpen(false);
     setIsSubmitting(false);
-    if (userIdRef.current) {
+    if (userIdRef.current && profileCompletedRef.current) {
       enqueuePendingPackageReset(userIdRef.current, packageId);
     }
     clearCompletedResult(packageId);

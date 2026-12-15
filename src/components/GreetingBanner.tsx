@@ -3,24 +3,37 @@
 import { useEffect, useState } from "react";
 import { useStudentAccount } from "@/components/StudentAuthProvider";
 import { StudentGenderIcon } from "@/components/StudentGenderIcon";
-import { NAME_UPDATED_EVENT, getStoredFirstName } from "@/lib/storage";
+import {
+  NAME_UPDATED_EVENT,
+  getStoredFirstName,
+  isForeignAuthenticatedStorage,
+} from "@/lib/storage";
 import { getStudentGenderCopy } from "@/lib/student-profile";
 
 export function GreetingBanner() {
-  const { user } = useStudentAccount();
+  const { user, authStorageReady } = useStudentAccount();
   const [storedFirstName, setStoredFirstName] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!authStorageReady || isForeignAuthenticatedStorage(user?.id ?? null)) {
+      setStoredFirstName(null);
+      return;
+    }
+
     setStoredFirstName(getStoredFirstName());
     function handleUpdate(e: Event) {
       const custom = e as CustomEvent<string>;
-      setStoredFirstName(custom.detail || getStoredFirstName());
+      const nextName =
+        typeof custom.detail === "string" ? custom.detail.trim() : "";
+      setStoredFirstName(nextName || getStoredFirstName());
     }
     window.addEventListener(NAME_UPDATED_EVENT, handleUpdate);
     return () => window.removeEventListener(NAME_UPDATED_EVENT, handleUpdate);
-  }, []);
+  }, [authStorageReady, user?.id]);
 
-  const firstName = user?.profile?.firstName || storedFirstName;
+  const firstName = authStorageReady
+    ? (user?.profile?.firstName || storedFirstName)
+    : null;
   const genderCopy = getStudentGenderCopy(user?.profile?.gender);
 
   return (
@@ -33,7 +46,7 @@ export function GreetingBanner() {
         )}
         <span>
           {firstName
-            ? `سلام ${firstName} ${user?.profile ? `${genderCopy.welcomeSuffix}!` : "!"} آماده‌ای امروز چند تست چالشی بزنیم؟`
+            ? `سلام ${firstName}${user?.profile ? ` ${genderCopy.welcomeSuffix}` : ""}! آماده‌ای امروز چند تست چالشی بزنیم؟`
             : "سلام! آماده‌ای امروز چند تست چالشی بزنیم؟"}
         </span>
       </div>

@@ -372,8 +372,16 @@ export function enqueuePendingSyncResult(
   const state = readPendingSyncState(userId);
   const sanitized = sanitizeResultForSync(result);
   const key = sanitized.attemptId || `${sanitized.packageId}:${sanitized.completedAt}`;
+  const existingResetAt = state.resets[sanitized.packageId];
+  if (existingResetAt) {
+    const resetMs = Date.parse(existingResetAt);
+    const resultMs = Date.parse(sanitized.completedAt);
+    if (Number.isFinite(resetMs) && Number.isFinite(resultMs) && resultMs <= resetMs) {
+      return;
+    }
+    delete state.resets[sanitized.packageId];
+  }
   state.results[key] = sanitized;
-  delete state.resets[sanitized.packageId];
   writePendingSyncState(state);
 }
 
@@ -384,13 +392,57 @@ export function enqueuePendingPackageReset(
 ): void {
   if (!userId || !packageId) return;
   const state = readPendingSyncState(userId);
+  const resetMs = Date.parse(resetAt);
+  let effectiveResetAt = Number.isFinite(resetMs)
+    ? new Date(resetMs).toISOString()
+    : new Date().toISOString();
+
   for (const [key, item] of Object.entries(state.results)) {
     if (item.packageId === packageId) {
+      const itemMs = Date.parse(item.completedAt);
+      if (Number.isFinite(itemMs) && itemMs >= Date.parse(effectiveResetAt)) {
+        effectiveResetAt = new Date(itemMs + 1).toISOString();
+      }
       delete state.results[key];
     }
   }
-  state.resets[packageId] = resetAt;
+  state.resets[packageId] = effectiveResetAt;
   writePendingSyncState(state);
+}
+
+export function applyPendingSyncOverlay(
+  userId: string,
+  serverResultsMap: Record<string, CompletedPackageResult>
+): Record<string, CompletedPackageResult> {
+  const pending = readPendingSyncState(userId);
+  const merged: Record<string, CompletedPackageResult> = { ...serverResultsMap };
+
+  for (const [pkgId, resetAt] of Object.entries(pending.resets)) {
+    const current = merged[pkgId];
+    if (!current) continue;
+    const resetMs = Date.parse(resetAt);
+    const currentMs = Date.parse(current.completedAt);
+    if (Number.isFinite(resetMs) && (!Number.isFinite(currentMs) || currentMs <= resetMs)) {
+      delete merged[pkgId];
+    }
+  }
+
+  for (const item of Object.values(pending.results)) {
+    const existingResetAt = pending.resets[item.packageId];
+    if (existingResetAt) {
+      const resetMs = Date.parse(existingResetAt);
+      const itemMs = Date.parse(item.completedAt);
+      if (Number.isFinite(resetMs) && Number.isFinite(itemMs) && itemMs <= resetMs) {
+        continue;
+      }
+    }
+    const existing = merged[item.packageId];
+    if (!existing || Date.parse(item.completedAt) >= Date.parse(existing.completedAt)) {
+      merged[item.packageId] = item;
+    }
+  }
+
+  return merged;
 }
 
 export function clearPendingSyncItems(
@@ -450,29 +502,45 @@ export function clearAllExamBrowserStorage(): void {
   removeKeysByPrefix(window.sessionStorage, [EXAM_REVIEW_PREFIX]);
 }
 
+export function isForeignAuthenticatedStorage(
+  authenticatedUserId: string | null
+): boolean {
+  const currentOwner = getResultsOwner();
+  if (currentOwner === "guest") return false;
+  if (authenticatedUserId && currentOwner === authenticatedUserId) return false;
+  return true;
+}
+
 /**
  * Claims guest local results into the authenticated user's pending sync queue
- * and switches local ownership to `userId` immediately so sign-out cannot
- * leak authenticated results back into the anonymous guest bucket.
- * If another user previously owned local cache on this browser, clears it first.
+ * ONLY once profile setup is completed, and switches local ownership to `userId`
+ * immediately so sign-out cannot leak authenticated results back into the guest bucket.
+ * If another user previously owned local cache on this browser, wipes it first.
  */
-export function prepareStorageForAuthenticatedUser(userId: string): void {
+export function prepareStorageForAuthenticatedUser(
+  userId: string,
+  profileCompleted = true
+): void {
   if (typeof window === "undefined" || !userId) return;
   try {
     const currentOwner = getResultsOwner();
-    if (currentOwner === userId) {
-      return;
-    }
 
-    if (currentOwner !== "guest") {
+    if (currentOwner !== "guest" && currentOwner !== userId) {
       // Previous user's cache remained on this shared browser; wipe before loading new user.
       window.localStorage.removeItem(RESULTS_KEY);
       window.localStorage.removeItem(NAME_KEY);
       window.localStorage.removeItem(PENDING_SYNC_KEY);
       clearAllExamBrowserStorage();
-      window.localStorage.setItem(RESULTS_OWNER_KEY, userId);
+      window.localStorage.setItem(RESULTS_OWNER_KEY, profileCompleted ? userId : "guest");
       dispatchBrowserEvent(NAME_UPDATED_EVENT, "");
       dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { switchedUser: true });
+      if (!profileCompleted) return;
+    } else if (currentOwner === userId) {
+      return;
+    }
+
+    if (!profileCompleted) {
+      // Preserve guest local progress untouched until the student completes their profile.
       return;
     }
 
@@ -491,18 +559,26 @@ export function prepareStorageForAuthenticatedUser(userId: string): void {
   }
 }
 
-export function clearUserScopedStorageOnSignOut(expectedUserId?: string): void {
+export function clearUserScopedStorageOnSignOut(
+  expectedUserId?: string,
+  options?: { forceClearExamStorage?: boolean }
+): void {
   if (typeof window === "undefined") return;
   try {
     const currentOwner = getResultsOwner();
     const isAuthenticatedOwned =
       currentOwner !== "guest" &&
       (!expectedUserId || currentOwner === expectedUserId);
+    const shouldClearExam =
+      isAuthenticatedOwned || Boolean(options?.forceClearExamStorage);
 
     if (isAuthenticatedOwned) {
       window.localStorage.removeItem(RESULTS_KEY);
       window.localStorage.removeItem(NAME_KEY);
       window.localStorage.setItem(RESULTS_OWNER_KEY, "guest");
+    }
+
+    if (shouldClearExam) {
       clearAllExamBrowserStorage();
       dispatchBrowserEvent(NAME_UPDATED_EVENT, "");
       dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { signedOut: true });

@@ -7,18 +7,20 @@ import { LogIn } from "lucide-react";
 import { Modal, ModalBody } from "@/components/ui/Modal";
 import { useStudentAccount } from "@/components/StudentAuthProvider";
 import {
+  NAME_UPDATED_EVENT,
   getOrCreateVisitorToken,
   getStoredFirstName,
   setStoredFirstName,
 } from "@/lib/storage";
 
 const SESSION_TRACKED_KEY = "honaquiz_session_visit_tracked";
+const SESSION_AUTH_NAME_SYNCED_KEY = "honaquiz_session_auth_name_synced";
 
 export function VisitorGate() {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const isProfileRoute = pathname?.startsWith("/profile") ?? false;
-  const { status, user, signInWithGoogle } = useStudentAccount();
+  const { status, user, authStorageReady, signInWithGoogle } = useStudentAccount();
   const [showPrompt, setShowPrompt] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -29,12 +31,20 @@ export function VisitorGate() {
       return;
     }
 
-    const token = getOrCreateVisitorToken();
-    const existingName = user?.profile?.firstName ?? getStoredFirstName();
-
-    if (status === "loading" || status === "authenticated" || isProfileRoute) {
+    if (status === "loading" || !authStorageReady) {
       setShowPrompt(false);
-    } else if (!existingName) {
+      return;
+    }
+
+    const token = getOrCreateVisitorToken();
+    const existingName =
+      status === "authenticated"
+        ? (user?.profile?.firstName ?? null)
+        : getStoredFirstName();
+
+    if (status === "authenticated" || isProfileRoute || existingName) {
+      setShowPrompt(false);
+    } else {
       setShowPrompt(true);
     }
 
@@ -42,20 +52,51 @@ export function VisitorGate() {
       const alreadyTracked = window.sessionStorage.getItem(SESSION_TRACKED_KEY);
       if (!alreadyTracked) {
         window.sessionStorage.setItem(SESSION_TRACKED_KEY, "1");
-        void fetch("/api/visit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            visitorToken: token,
-            firstName: existingName ?? undefined,
-            countVisit: true,
-          }),
-        });
+        if (status === "authenticated" && user?.id && user.profile?.firstName) {
+          window.sessionStorage.setItem(
+            SESSION_AUTH_NAME_SYNCED_KEY,
+            `${user.id}:${user.profile.firstName}`
+          );
+        }
+        if (typeof navigator === "undefined" || navigator.onLine !== false) {
+          void fetch("/api/visit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              visitorToken: token,
+              firstName: existingName ?? undefined,
+              countVisit: true,
+            }),
+          }).catch(() => undefined);
+        }
+      } else if (status === "authenticated" && user?.id && user.profile?.firstName) {
+        const nameSignature = `${user.id}:${user.profile.firstName}`;
+        if (window.sessionStorage.getItem(SESSION_AUTH_NAME_SYNCED_KEY) !== nameSignature) {
+          window.sessionStorage.setItem(SESSION_AUTH_NAME_SYNCED_KEY, nameSignature);
+          if (typeof navigator === "undefined" || navigator.onLine !== false) {
+            void fetch("/api/visit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                visitorToken: token,
+                firstName: user.profile.firstName,
+                countVisit: false,
+              }),
+            }).catch(() => undefined);
+          }
+        }
       }
     } catch {
       // Ignore sessionStorage restrictions
     }
-  }, [isAdminRoute, isProfileRoute, status, user?.profile?.firstName]);
+  }, [
+    authStorageReady,
+    isAdminRoute,
+    isProfileRoute,
+    status,
+    user?.id,
+    user?.profile?.firstName,
+  ]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -81,7 +122,7 @@ export function VisitorGate() {
     } finally {
       setSubmitting(false);
       setShowPrompt(false);
-      window.dispatchEvent(new CustomEvent("honaquiz-name-updated", { detail: clean }));
+      window.dispatchEvent(new CustomEvent(NAME_UPDATED_EVENT, { detail: clean }));
     }
   }
 

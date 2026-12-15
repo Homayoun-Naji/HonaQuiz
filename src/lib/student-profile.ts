@@ -2,9 +2,37 @@ import type { Grade } from "@/types/quiz";
 import type { StudentGender, StudentProfileInput } from "@/types/student";
 
 export const MIN_JALALI_BIRTH_YEAR = 1330;
-export const MAX_JALALI_BIRTH_YEAR = 1399;
+export const MIN_STUDENT_AGE_YEARS = 10;
 export const MAX_FIRST_NAME_LENGTH = 50;
 export const MAX_LAST_NAME_LENGTH = 60;
+
+export function getCurrentJalaliYear(now: Date = new Date()): number {
+  try {
+    const formatted = new Intl.DateTimeFormat("en-u-ca-persian", {
+      year: "numeric",
+    }).format(now);
+    const digits = formatted.replace(/[^\d]/g, "");
+    const parsed = Number(digits);
+    if (Number.isInteger(parsed) && parsed >= 1400 && parsed <= 1500) {
+      return parsed;
+    }
+  } catch {
+    // Fallback below if ICU Persian calendar is unavailable
+  }
+  // Approximate Jalali year from Gregorian year when Intl persian calendar fails
+  return now.getUTCFullYear() - 621;
+}
+
+export function getBirthYearBounds(now: Date = new Date()): {
+  minYear: number;
+  maxYear: number;
+} {
+  const currentJalali = getCurrentJalaliYear(now);
+  return {
+    minYear: MIN_JALALI_BIRTH_YEAR,
+    maxYear: Math.max(MIN_JALALI_BIRTH_YEAR + 1, currentJalali - MIN_STUDENT_AGE_YEARS),
+  };
+}
 
 export const VALID_STUDENT_GENDERS: readonly StudentGender[] = ["female", "male"];
 export const VALID_STUDENT_GRADES: readonly Grade[] = [10, 11, 12];
@@ -124,7 +152,10 @@ export function parseOptionalGrade(raw: unknown): {
   return { ok: true, value: num as Grade };
 }
 
-export function parseOptionalBirthYear(raw: unknown): {
+export function parseOptionalBirthYear(
+  raw: unknown,
+  now: Date = new Date()
+): {
   ok: true;
   value: number | null;
 } | {
@@ -134,6 +165,8 @@ export function parseOptionalBirthYear(raw: unknown): {
   if (raw === undefined || raw === null || raw === "") {
     return { ok: true, value: null };
   }
+
+  const { minYear, maxYear } = getBirthYearBounds(now);
 
   if (typeof raw === "string") {
     const normalized = normalizeDigitsToAscii(raw.trim());
@@ -147,10 +180,10 @@ export function parseOptionalBirthYear(raw: unknown): {
     }
 
     const parsed = Number(normalized);
-    if (parsed < MIN_JALALI_BIRTH_YEAR || parsed > MAX_JALALI_BIRTH_YEAR) {
+    if (parsed < minYear || parsed > maxYear) {
       return {
         ok: false,
-        error: `سال تولد شمسی باید بین ${MIN_JALALI_BIRTH_YEAR} تا ${MAX_JALALI_BIRTH_YEAR} باشد.`,
+        error: `سال تولد شمسی باید بین ${minYear} تا ${maxYear} باشد.`,
       };
     }
 
@@ -158,14 +191,10 @@ export function parseOptionalBirthYear(raw: unknown): {
   }
 
   if (typeof raw === "number") {
-    if (
-      !Number.isInteger(raw) ||
-      raw < MIN_JALALI_BIRTH_YEAR ||
-      raw > MAX_JALALI_BIRTH_YEAR
-    ) {
+    if (!Number.isInteger(raw) || raw < minYear || raw > maxYear) {
       return {
         ok: false,
-        error: `سال تولد شمسی باید عددی چهاررقمی بین ${MIN_JALALI_BIRTH_YEAR} تا ${MAX_JALALI_BIRTH_YEAR} باشد.`,
+        error: `سال تولد شمسی باید عددی چهاررقمی بین ${minYear} تا ${maxYear} باشد.`,
       };
     }
     return { ok: true, value: raw };
@@ -177,7 +206,10 @@ export function parseOptionalBirthYear(raw: unknown): {
   };
 }
 
-export function validateStudentProfileInput(raw: unknown): ProfileValidationResult {
+export function validateStudentProfileInput(
+  raw: unknown,
+  now: Date = new Date()
+): ProfileValidationResult {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return {
       ok: false,
@@ -223,7 +255,7 @@ export function validateStudentProfileInput(raw: unknown): ProfileValidationResu
     fieldErrors.grade = gradeParsed.error;
   }
 
-  const birthYearParsed = parseOptionalBirthYear(body.birthYear);
+  const birthYearParsed = parseOptionalBirthYear(body.birthYear, now);
   if (!birthYearParsed.ok) {
     fieldErrors.birthYear = birthYearParsed.error;
   }
@@ -266,6 +298,8 @@ export function validateStudentProfileInput(raw: unknown): ProfileValidationResu
 
 /**
  * Gender is used exclusively for profile icon selection and natural Persian wording.
+ * Note: "عزیز" is intentionally used for both female and male students as it is
+ * the natural, respectful, gender-appropriate Persian greeting across high school students.
  */
 export function getStudentGenderCopy(gender?: StudentGender | null): {
   labelFa: string;

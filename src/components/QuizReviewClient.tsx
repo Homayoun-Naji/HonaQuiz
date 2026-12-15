@@ -19,6 +19,7 @@ import type {
 } from "@/types/quiz";
 import { QuestionCardContent } from "@/components/QuestionCardContent";
 import { QuestionReportModal } from "@/components/QuestionReportModal";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import {
   formatOfficialExamBadge,
   SUBJECTS,
@@ -46,6 +47,7 @@ import {
   PROGRESS_UPDATED_EVENT,
   getCompletedResult,
   isAttemptFinalized,
+  isForeignAuthenticatedStorage,
   readExamSessionReview,
   readStoredActiveExamSession,
 } from "@/lib/storage";
@@ -98,6 +100,7 @@ export function QuizReviewClient({
   backHref,
   questions,
 }: QuizReviewClientProps) {
+  const { effectiveStorageOwnerId, authStorageReady } = useStudentAccount();
   const [hydrated, setHydrated] = useState(false);
   const [accessState, setAccessState] = useState<ReviewPageAccessState | null>(null);
   const [activeFilter, setActiveFilter] = useState<ReviewFilter>("all");
@@ -105,6 +108,10 @@ export function QuizReviewClient({
   const [reportingQuestionId, setReportingQuestionId] = useState<string | null>(null);
 
   const loadAccess = useCallback(() => {
+    if (!authStorageReady || isForeignAuthenticatedStorage(effectiveStorageOwnerId)) {
+      setHydrated(false);
+      return;
+    }
     const resolved = resolveReviewPageAccess(
       { packageId, questions },
       {
@@ -117,7 +124,7 @@ export function QuizReviewClient({
     );
     setAccessState(resolved);
     setHydrated(true);
-  }, [packageId, questions]);
+  }, [authStorageReady, effectiveStorageOwnerId, packageId, questions]);
 
   useEffect(() => {
     setActiveFilter("all");

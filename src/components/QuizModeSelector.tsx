@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { toPersianNumber } from "@/data/curriculum";
+import { PackageOfflineBadge } from "@/components/PackageOfflineBadge";
 import {
   clampExamDurationSeconds,
   formatDurationFa,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/quiz-session";
 
 interface QuizModeSelectorProps {
+  packageId?: string;
   packageTitle: string;
   categoryTitle: string;
   backHref: string;
@@ -33,6 +35,7 @@ interface QuizModeSelectorProps {
 }
 
 export function QuizModeSelector({
+  packageId,
   packageTitle,
   categoryTitle,
   backHref,
@@ -70,8 +73,11 @@ export function QuizModeSelector({
             {packageTitle}
           </h1>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-xl bg-[#EFF6FF] border border-blue-200 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1E40AF]">
-          <span>{toPersianNumber(questionCount)} سؤال چهارگزینه‌ای</span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {packageId && <PackageOfflineBadge packageId={packageId} />}
+          <div className="inline-flex items-center gap-2 rounded-xl bg-[#EFF6FF] border border-blue-200 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1E40AF]">
+            <span>{toPersianNumber(questionCount)} سؤال چهارگزینه‌ای</span>
+          </div>
         </div>
       </div>
 

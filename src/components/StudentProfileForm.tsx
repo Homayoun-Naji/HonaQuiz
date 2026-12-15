@@ -7,9 +7,8 @@ import type { StudentGender, StudentProfile } from "@/types/student";
 import { Dropdown, type DropdownOption } from "@/components/ui/Dropdown";
 import {
   MAX_FIRST_NAME_LENGTH,
-  MAX_JALALI_BIRTH_YEAR,
   MAX_LAST_NAME_LENGTH,
-  MIN_JALALI_BIRTH_YEAR,
+  getBirthYearBounds,
   splitGoogleDisplayName,
   validateStudentProfileInput,
 } from "@/lib/student-profile";
@@ -46,6 +45,8 @@ export function StudentProfileForm({
   onSaved,
   secondaryAction,
 }: StudentProfileFormProps) {
+  const { minYear: minBirthYear, maxYear: maxBirthYear } = getBirthYearBounds();
+
   const prefill = splitGoogleDisplayName(
     googleName,
     googleGivenName,
@@ -319,8 +320,8 @@ export function StudentProfileForm({
               }`}
             />
             <p className="text-[10px] text-slate-500 mt-1">
-              فقط سال ۴ رقمی ({toPersianNumber(MIN_JALALI_BIRTH_YEAR)} تا{" "}
-              {toPersianNumber(MAX_JALALI_BIRTH_YEAR)})
+              فقط سال ۴ رقمی ({toPersianNumber(minBirthYear)} تا{" "}
+              {toPersianNumber(maxBirthYear)})
             </p>
             {fieldErrors.birthYear && (
               <p className="text-[11px] text-[#DC2626] mt-1">{fieldErrors.birthYear}</p>

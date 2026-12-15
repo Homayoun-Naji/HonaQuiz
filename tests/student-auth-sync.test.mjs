@@ -486,6 +486,11 @@ test("Exam Mode per-question answers are strictly prohibited in sync payloads, r
       name: "Student",
       image: null,
     });
+    await upsertStudentProfile(
+      user.id,
+      { firstName: "دانش‌آموز", lastName: "یک", gender: "female", grade: 12, birthYear: null },
+      getDb
+    );
 
     await assert.rejects(
       db.execute({
@@ -544,6 +549,16 @@ test("Guest migration, idempotent sync, conflict resolution, resets, concurrency
       name: "B",
       image: null,
     });
+    await upsertStudentProfile(
+      userA.id,
+      { firstName: "الف", lastName: "اول", gender: "male", grade: 11, birthYear: null },
+      getDb
+    );
+    await upsertStudentProfile(
+      userB.id,
+      { firstName: "ب", lastName: "دوم", gender: "female", grade: 12, birthYear: null },
+      getDb
+    );
 
     // Legacy guest result without attemptId gets deterministic stable ID
     const legacyResult = {
@@ -874,7 +889,11 @@ test("Client storage handles pending sync retries and clears user-scoped + exam 
   });
 });
 
-test("Student API routes strictly enforce session authorization and ignore client-supplied identity", () => {
+test("Student API routes delegate to authorized handlers and ignore client-supplied identity", () => {
+  const handlersSrc = fs.readFileSync(
+    path.join(ROOT, "src", "lib", "student-api-handlers.ts"),
+    "utf-8"
+  );
   const profileRoute = fs.readFileSync(
     path.join(ROOT, "src", "app", "api", "student", "profile", "route.ts"),
     "utf-8"
@@ -888,11 +907,13 @@ test("Student API routes strictly enforce session authorization and ignore clien
     "utf-8"
   );
 
-  for (const src of [profileRoute, syncRoute, resetRoute]) {
-    assert.ok(src.includes("requireStudentSession()"));
-    assert.ok(src.includes("authResult.user.id"));
-  }
+  assert.ok(profileRoute.includes("handleStudentProfileGet"));
+  assert.ok(profileRoute.includes("handleStudentProfilePut"));
+  assert.ok(syncRoute.includes("handleStudentSyncGet"));
+  assert.ok(syncRoute.includes("handleStudentSyncPost"));
+  assert.ok(resetRoute.includes("handleStudentProgressResetPost"));
 
-  assert.ok(profileRoute.includes("_ignoredEmail"));
-  assert.ok(profileRoute.includes("_ignoredUserId"));
+  assert.ok(handlersSrc.includes("authenticateStudent(deps)"));
+  assert.ok(handlersSrc.includes("_ignoredEmail"));
+  assert.ok(handlersSrc.includes("_ignoredUserId"));
 });

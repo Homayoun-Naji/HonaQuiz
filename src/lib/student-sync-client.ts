@@ -1,6 +1,7 @@
 import type { CompletedPackageResult } from "@/types/quiz";
 import type { StudentSyncResponse } from "@/types/student";
 import {
+  applyPendingSyncOverlay,
   clearPendingSyncItems,
   enqueuePendingPackageReset,
   enqueuePendingSyncResult,
@@ -9,7 +10,7 @@ import {
   readPendingSyncState,
   replaceSyncedResultsMap,
   sanitizeResultForSync,
-} from "./storage";
+} from "./storage.ts";
 
 const inFlightSyncByUser = new Map<string, Promise<SyncAttemptOutcome>>();
 
@@ -25,7 +26,7 @@ export type SyncAttemptOutcome =
     };
 
 async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
-  prepareStorageForAuthenticatedUser(userId);
+  prepareStorageForAuthenticatedUser(userId, true);
 
   const pending = readPendingSyncState(userId);
   const syncedResetPackages: string[] = [];
@@ -85,14 +86,8 @@ async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
     clearPendingSyncItems(userId, pendingKeys, [], isGuestMigration);
   }
 
-  // Re-apply any newly completed local items that arrived while sync was in-flight.
-  const postSyncPending = readPendingSyncState(userId);
-  const mergedDisplayMap: Record<string, CompletedPackageResult> = {
-    ...data.resultsMap,
-  };
-  for (const item of Object.values(postSyncPending.results)) {
-    mergedDisplayMap[item.packageId] = item;
-  }
+  // Re-apply any newly completed local items OR newer local resets that arrived while sync was in-flight.
+  const mergedDisplayMap = applyPendingSyncOverlay(userId, data.resultsMap);
 
   replaceSyncedResultsMap(userId, mergedDisplayMap);
 

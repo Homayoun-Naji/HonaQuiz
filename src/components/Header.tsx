@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Cloud, GraduationCap, Home, LogIn, Menu, Search, X } from "lucide-react";
+import { BookOpen, Cloud, DownloadCloud, GraduationCap, Home, LogIn, Menu, Search, X } from "lucide-react";
+import { usePwa } from "@/components/PwaProvider";
 import { useStudentAccount } from "@/components/StudentAuthProvider";
 import {
   StudentGenderIcon,
@@ -16,12 +17,16 @@ const NAV_ITEMS = [
   { href: "/subjects", label: "دروس تخصصی", icon: BookOpen },
   { href: "/konkur", label: "سراسری ۱۰ سال اخیر", icon: GraduationCap },
   { href: "/explore", label: "جستجوی سوالات", icon: Search },
+  { href: "/offline", label: "مطالعه آفلاین", icon: DownloadCloud },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, status, syncState, signInWithGoogle } = useStudentAccount();
+  const { downloadedPackages, outboxItems } = usePwa();
+  const offlineCount = Object.keys(downloadedPackages).length;
+  const pendingOutboxCount = outboxItems.length;
   const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const displayName = user?.profile?.firstName || user?.name || "حساب من";
   const avatarClass = getGenderAvatarBadgeClass(user?.profile?.gender);
@@ -122,6 +127,11 @@ export function Header() {
               >
                 <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
+                {item.href === "/offline" && (offlineCount > 0 || pendingOutboxCount > 0) && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-[#16A34A]">
+                    {offlineCount}
+                  </span>
+                )}
               </Link>
             );
           })}
