@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { ensureSchema } from "@/lib/db";
 import { getQuestionById } from "@/lib/question-bank";
 import { isValidReportCategory } from "@/lib/reports";
+import { auth } from "@/lib/student-auth";
 
 interface ReportRequestBody {
   questionId?: string;
@@ -62,18 +63,38 @@ export async function POST(request: Request) {
 
     const db = await ensureSchema();
     const now = new Date().toISOString();
+    let authenticatedUserId: string | null = null;
+    let sessionFirstName: string | null = null;
+    try {
+      const session = await auth();
+      if (session?.user?.id) {
+        authenticatedUserId = session.user.id;
+        sessionFirstName = session.user.profile?.firstName ?? null;
+      }
+    } catch {
+      // Allow anonymous reporting even if student OAuth env vars are not configured
+    }
+    const effectiveReporterName = reporterName || sessionFirstName || "";
+
     const tokenHash =
       rawToken.length >= 8
         ? crypto.createHash("sha256").update(rawToken).digest("hex")
         : null;
 
-    if (tokenHash) {
-      const duplicateCheck = await db.execute({
-        sql: `SELECT id FROM question_reports
-              WHERE question_id = ? AND category = ? AND reporter_token_hash = ? AND status = 'new'
-              LIMIT 1`,
-        args: [questionId, category, tokenHash],
-      });
+    if (tokenHash || authenticatedUserId) {
+      const duplicateCheck = authenticatedUserId
+        ? await db.execute({
+            sql: `SELECT id FROM question_reports
+                  WHERE question_id = ? AND category = ? AND user_id = ? AND status = 'new'
+                  LIMIT 1`,
+            args: [questionId, category, authenticatedUserId],
+          })
+        : await db.execute({
+            sql: `SELECT id FROM question_reports
+                  WHERE question_id = ? AND category = ? AND reporter_token_hash = ? AND status = 'new'
+                  LIMIT 1`,
+            args: [questionId, category, tokenHash],
+          });
       if (duplicateCheck.rows.length > 0) {
         return NextResponse.json(
           { ok: false, error: "شما قبلاً این مورد را برای این سؤال گزارش کرده‌اید." },
@@ -84,8 +105,8 @@ export async function POST(request: Request) {
 
     const insertRes = await db.execute({
       sql: `INSERT INTO question_reports
-            (question_id, package_id, subject, grade, category, description, reporter_name, reporter_token_hash, status, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`,
+            (question_id, package_id, subject, grade, category, description, reporter_name, reporter_token_hash, user_id, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`,
       args: [
         question.id,
         packageId,
@@ -93,8 +114,9 @@ export async function POST(request: Request) {
         question.grade,
         category,
         description || null,
-        reporterName || null,
+        effectiveReporterName || null,
         tokenHash,
+        authenticatedUserId,
         now,
       ],
     });
