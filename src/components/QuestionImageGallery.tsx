@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { Maximize2 } from "lucide-react";
+import { useState } from "react";
+import { ImageOff, Maximize2, RotateCcw } from "lucide-react";
 import { QuestionImageViewer } from "@/components/QuestionImageViewer";
 import type { QuestionImage, QuestionImagePlacement } from "@/types/quiz";
 
@@ -30,6 +30,8 @@ function DynamicQuestionImage({
     width: number;
     height: number;
   } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const hasMetadataDims = image.width > 0 && image.height > 0;
   const effectiveWidth = hasMetadataDims
@@ -42,6 +44,38 @@ function DynamicQuestionImage({
     effectiveWidth > 0 && effectiveHeight > 0
       ? `${effectiveWidth} / ${effectiveHeight}`
       : undefined;
+
+  const imageSrc =
+    retryNonce > 0
+      ? `${image.src}${image.src.includes("?") ? "&" : "?"}retry=${retryNonce}`
+      : image.src;
+
+  if (failed) {
+    return (
+      <figure
+        className={`rounded-xl border ${borderClassName} bg-slate-50 p-4 flex flex-col items-center justify-center gap-2 text-center`}
+      >
+        <ImageOff className="w-6 h-6 text-slate-400" aria-hidden="true" />
+        <p className="text-xs font-medium text-slate-700">
+          بارگذاری تصویر این سؤال در حال حاضر ناموفق بود.
+        </p>
+        {image.alt && (
+          <p className="text-[11px] text-slate-500 max-w-md">{image.alt}</p>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setFailed(false);
+            setRetryNonce((prev) => prev + 1);
+          }}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+          تلاش مجدد
+        </button>
+      </figure>
+    );
+  }
 
   return (
     <figure
@@ -63,12 +97,13 @@ function DynamicQuestionImage({
           }
         >
           <Image
-            src={image.src}
+            key={`${image.src}-${retryNonce}`}
+            src={imageSrc}
             alt={image.alt}
             width={effectiveWidth}
             height={effectiveHeight}
             sizes={sizes}
-            unoptimized={image.src.startsWith("/api/")}
+            unoptimized={image.src.startsWith("/api/") || retryNonce > 0}
             style={aspectRatio ? { aspectRatio } : undefined}
             onLoad={(e) => {
               if (hasMetadataDims) return;
@@ -79,6 +114,9 @@ function DynamicQuestionImage({
                   height: target.naturalHeight,
                 });
               }
+            }}
+            onError={() => {
+              setFailed(true);
             }}
             className="block w-full h-auto object-contain rounded-lg"
           />
@@ -106,11 +144,15 @@ export function QuestionImageGallery({
   placement,
   borderClassName = "border-slate-200",
 }: QuestionImageGalleryProps) {
-  const [activeImage, setActiveImage] = useState<QuestionImage | null>(null);
-
-  useEffect(() => {
-    setActiveImage(null);
-  }, [questionId]);
+  const [activeImageState, setActiveImageState] = useState<{
+    questionId: string;
+    image: QuestionImage;
+  } | null>(null);
+  const activeImage =
+    activeImageState?.questionId === questionId ? activeImageState.image : null;
+  const setActiveImage = (img: QuestionImage | null) => {
+    setActiveImageState(img ? { questionId, image: img } : null);
+  };
 
   if (!images || images.length === 0) return null;
 

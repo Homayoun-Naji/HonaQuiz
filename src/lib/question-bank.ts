@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { ensureSchema } from "@/lib/db";
+import { classifyUnexpectedError } from "@/lib/app-errors";
+import { logError, logWarn } from "@/lib/logger";
 import {
   resolveKonkurPackageMeta,
   SUBJECTS,
@@ -63,7 +65,9 @@ export type ImportArchiveResult =
       ok: false;
       error: string;
       errors: string[];
-      status: 400 | 500;
+      status: 400 | 500 | 503 | 504;
+      operationStatus?: "failed" | "rolled_back";
+      backupId?: string;
     };
 
 const VALID_SUBJECTS = new Set<string>(SUBJECTS.map((s) => s.slug));
@@ -91,7 +95,7 @@ async function loadBaseByPackage(): Promise<Map<string, Question[]>> {
   return cachedBaseByPackage;
 }
 
-async function loadAllBaseQuestions(): Promise<ManagedQuestion[]> {
+export async function loadAllBaseQuestions(): Promise<ManagedQuestion[]> {
   if (cachedBaseQuestions) return cachedBaseQuestions;
 
   const baseByPackage = await loadBaseByPackage();
@@ -105,6 +109,13 @@ async function loadAllBaseQuestions(): Promise<ManagedQuestion[]> {
 
   cachedBaseQuestions = all;
   return cachedBaseQuestions;
+}
+
+export function mergeBaseQuestionsWithRecords(
+  base: ManagedQuestion[],
+  records: QuestionRecordRow[]
+): ManagedQuestion[] {
+  return applyRecords(base, records);
 }
 
 function applyRecords(
@@ -142,7 +153,15 @@ function applyRecords(
           isCustomOrEdited: true,
         });
         seenKeys.add(key);
-      } catch {
+      } catch (parseErr) {
+        logWarn("question-bank", "apply_records_corrupt_override", {
+          errorCode: "DB_SCHEMA_ERROR",
+          category: "database",
+          retryable: false,
+          resourceId: `${rec.packageId}::${rec.id}`,
+          error: parseErr,
+          message: "Corrupted data_json in question_records; falling back to base question.",
+        });
         result.push(q);
         seenKeys.add(key);
       }
@@ -160,8 +179,15 @@ function applyRecords(
           packageId: rec.packageId,
           isCustomOrEdited: true,
         });
-      } catch {
-        // Ignore malformed record
+      } catch (parseErr) {
+        logWarn("question-bank", "apply_records_corrupt_custom", {
+          errorCode: "DB_SCHEMA_ERROR",
+          category: "database",
+          retryable: false,
+          resourceId: `${rec.packageId}::${rec.id}`,
+          error: parseErr,
+          message: "Corrupted custom question data_json in question_records; skipping record.",
+        });
       }
     }
   }
@@ -451,6 +477,7 @@ export async function importQuestionBankArchive(
     };
   }
 
+  let createdBackupId: string | undefined;
   try {
     const baseByPackage = await loadBaseByPackage();
     const diff = computeOverrideDiff(baseByPackage, validation.archive);
@@ -460,6 +487,7 @@ export async function importQuestionBankArchive(
       publicDir,
       reason: "pre-import",
     });
+    createdBackupId = backup.id;
 
     const applied = await repository.replaceAllQuestionRecordsAtomic(diff.records);
 
@@ -471,13 +499,33 @@ export async function importQuestionBankArchive(
       backup,
     };
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "خطا در ذخیره‌سازی اتمی بانک سوالات.";
+    const classified = classifyUnexpectedError(err, {
+      fallbackMessage: createdBackupId
+        ? "جایگزینی بانک سوالات ناموفق بود و تمام تغییرات پایگاه داده به وضعیت قبلی بازگردانده شد."
+        : "ایجاد نسخه پشتیبان پیش از درون‌ریزی ناموفق بود و هیچ تغییری در بانک سوالات اعمال نشد.",
+      resourceId: createdBackupId,
+      operationStatus: "rolled_back",
+    });
+    logError("question-bank", "import_archive", {
+      errorCode: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      operationStatus: "rolled_back",
+      resourceId: createdBackupId,
+      error: err,
+    });
+    const safeStatus: 500 | 503 | 504 =
+      classified.status === 503 || classified.status === 504 ? classified.status : 500;
+    const safeMsg = createdBackupId
+      ? `${classified.userMessage} (پشتیبان تأییدشده: ${createdBackupId})`
+      : classified.userMessage;
     return {
       ok: false,
-      error: message,
-      errors: [message],
-      status: 500,
+      error: safeMsg,
+      errors: [safeMsg],
+      status: safeStatus,
+      operationStatus: "rolled_back",
+      ...(createdBackupId ? { backupId: createdBackupId } : {}),
     };
   }
 }

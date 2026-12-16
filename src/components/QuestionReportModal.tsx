@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { AlertCircle, CheckCircle2, Flag } from "lucide-react";
+import { useRef, useState } from "react";
+import { AlertCircle, CheckCircle2, Clock, Flag } from "lucide-react";
 import { Modal, ModalBody, ModalHeader } from "@/components/ui/Modal";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import { REPORT_CATEGORIES, type ReportCategory } from "@/lib/reports";
+import {
+  createClientRequestId,
+  enqueueOfflineReport,
+} from "@/lib/offline-outbox";
 import { getOrCreateVisitorToken, getStoredFirstName } from "@/lib/storage";
+import { fetchWithTimeout, parseApiErrorResponse } from "@/lib/client-api";
 
 interface QuestionReportModalProps {
   questionId: string;
@@ -17,12 +23,15 @@ export function QuestionReportModal({
   packageId,
   onClose,
 }: QuestionReportModalProps) {
+  const { effectiveStorageOwnerId } = useStudentAccount();
   const [category, setCategory] = useState<ReportCategory | null>(null);
   const [description, setDescription] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [queuedOffline, setQueuedOffline] = useState(false);
+  const clientReportIdRef = useRef<string>(createClientRequestId());
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,33 +49,77 @@ export function QuestionReportModal({
     }
 
     setSubmitting(true);
+    const payload = {
+      clientReportId: clientReportIdRef.current,
+      questionId,
+      packageId,
+      category,
+      description: category === "other" ? description.trim() : undefined,
+      reporterName: getStoredFirstName() ?? undefined,
+      visitorToken: getOrCreateVisitorToken() || undefined,
+    };
+
+    const outboxOwnerId = effectiveStorageOwnerId ?? "guest";
+
+    async function queueOfflineSafely(fallbackMessage?: string): Promise<boolean> {
+      try {
+        await enqueueOfflineReport(payload, outboxOwnerId);
+        setQueuedOffline(true);
+        setSubmitted(true);
+        return true;
+      } catch (queueError) {
+        const msg =
+          queueError instanceof Error && queueError.message
+            ? queueError.message
+            : fallbackMessage ||
+              "امکان ارسال آنلاین گزارش یا ذخیره در صف آفلاین این مرورگر وجود ندارد.";
+        setSubmitError(msg);
+        return false;
+      }
+    }
+
     try {
-      const res = await fetch("/api/reports", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          questionId,
-          packageId,
-          category,
-          description: category === "other" ? description.trim() : undefined,
-          reporterName: getStoredFirstName() ?? undefined,
-          visitorToken: getOrCreateVisitorToken() || undefined,
-        }),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-      };
-
-      if (!res.ok || !data.ok) {
-        setSubmitError(data.error || "ثبت گزارش با خطا مواجه شد.");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        await queueOfflineSafely();
         return;
       }
 
+      const res = await fetchWithTimeout("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        timeoutMs: 15_000,
+      });
+
+      if (res.status >= 500) {
+        await queueOfflineSafely(
+          "سرور موقتاً در دسترس نیست و ذخیره گزارش در صف آفلاین مرورگر نیز ناموفق بود."
+        );
+        return;
+      }
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(
+          res,
+          "ثبت گزارش با خطا مواجه شد."
+        );
+        setSubmitError(parsed.message);
+        return;
+      }
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+      };
+
+      if (!data.ok) {
+        setSubmitError("پاسخ سرور برای ثبت گزارش معتبر نبود. لطفاً دوباره تلاش کنید.");
+        return;
+      }
+
+      setQueuedOffline(false);
       setSubmitted(true);
     } catch {
-      setSubmitError("خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
+      await queueOfflineSafely();
     } finally {
       setSubmitting(false);
     }
@@ -95,15 +148,29 @@ export function QuestionReportModal({
       <ModalBody>
         {submitted ? (
           <div className="space-y-4 text-center py-2">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#16A34A] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto ${
+                queuedOffline
+                  ? "bg-amber-50 text-amber-700"
+                  : "bg-emerald-50 text-[#16A34A]"
+              }`}
+            >
+              {queuedOffline ? (
+                <Clock className="w-6 h-6" aria-hidden="true" />
+              ) : (
+                <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+              )}
             </div>
             <div className="space-y-1">
               <p className="text-sm font-bold text-[#0F172A]">
-                گزارش شما با موفقیت ثبت شد
+                {queuedOffline
+                  ? "گزارش شما در صف آفلاین ذخیره شد"
+                  : "گزارش شما با موفقیت ثبت شد"}
               </p>
               <p className="text-xs text-slate-600 leading-relaxed">
-                ممنون از دقت شما! تیم مدیریت گزارش را بررسی خواهد کرد.
+                {queuedOffline
+                  ? "به محض برقراری اتصال اینترنت، این گزارش به‌صورت خودکار و بدون نیاز به اقدام مجدد ارسال خواهد شد."
+                  : "ممنون از دقت شما! تیم مدیریت گزارش را بررسی خواهد کرد."}
               </p>
             </div>
             <button

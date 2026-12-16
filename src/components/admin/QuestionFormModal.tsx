@@ -18,8 +18,15 @@ import {
   toPersianNumber,
 } from "@/data/curriculum";
 import { QuestionCardContent } from "@/components/QuestionCardContent";
+import { AdminDiagnosticAlert } from "@/components/admin/AdminDiagnosticAlert";
 import { Dropdown, type DropdownOption } from "@/components/ui/Dropdown";
 import { Modal, ModalBody, ModalHeader } from "@/components/ui/Modal";
+import {
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+  type AdminDiagnosticInfo,
+} from "@/lib/client-api";
 import {
   validateLatexExpressions,
   type LatexValidationIssue,
@@ -62,12 +69,21 @@ export interface QuestionFormState {
   textbookPageNumber: string;
 }
 
+const MAX_IMAGE_UPLOAD_BYTES = 4 * 1024 * 1024;
+const ALLOWED_IMAGE_MIME_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+]);
+
 interface QuestionFormModalProps {
   mode: "create" | "edit" | null;
   form: QuestionFormState;
   packages: string[];
   saving: boolean;
   error: string | null;
+  errorDiagnostic?: AdminDiagnosticInfo | null;
+  onAuthError?: (message: string) => void;
   onChange: (next: QuestionFormState) => void;
   onSubmit: (e: React.FormEvent) => void;
   onClose: () => void;
@@ -128,6 +144,8 @@ export function QuestionFormModal({
   packages,
   saving,
   error,
+  errorDiagnostic = null,
+  onAuthError,
   onChange,
   onSubmit,
   onClose,
@@ -135,6 +153,8 @@ export function QuestionFormModal({
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
   const [uploadingTarget, setUploadingTarget] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
+  const [imageErrorDiagnostic, setImageErrorDiagnostic] =
+    useState<AdminDiagnosticInfo | null>(null);
   const [localValidationError, setLocalValidationError] = useState<string | null>(null);
   const [newImagePlacement, setNewImagePlacement] =
     useState<QuestionImagePlacement>("question");
@@ -265,21 +285,49 @@ export function QuestionFormModal({
     file: File
   ): Promise<{ src: string; width: number; height: number } | null> {
     setImageError(null);
+    setImageErrorDiagnostic(null);
+
+    if (file.size === 0) {
+      setImageError("فایل تصویر انتخاب‌شده خالی است.");
+      return null;
+    }
+
+    if (file.size > MAX_IMAGE_UPLOAD_BYTES) {
+      setImageError("حجم فایل تصویر نباید از ۴ مگابایت بیشتر باشد.");
+      return null;
+    }
+
+    if (file.type && !ALLOWED_IMAGE_MIME_TYPES.has(file.type.toLowerCase())) {
+      setImageError("فرمت تصویر پشتیبانی نمی‌شود. لطفاً PNG، JPG یا WebP انتخاب کنید.");
+      return null;
+    }
+
     const body = new FormData();
     body.append("file", file);
 
-    const res = await fetch("/api/admin/question-images", {
+    const res = await fetchWithTimeout("/api/admin/question-images", {
       method: "POST",
       body,
+      timeoutMs: 25_000,
     });
-    const data = (await res.json().catch(() => ({}))) as {
-      ok?: boolean;
-      error?: string;
-      image?: { src: string; width: number; height: number };
-    };
 
-    if (!res.ok || !data.ok || !data.image) {
-      setImageError(data.error || "بارگذاری تصویر ناموفق بود.");
+    if (!res.ok) {
+      const parsed = await parseApiErrorResponse(res, "بارگذاری تصویر ناموفق بود.");
+      if (parsed.isAuthError) {
+        onAuthError?.(parsed.message);
+      }
+      setImageError(parsed.message);
+      setImageErrorDiagnostic(parsed.diagnostic ?? null);
+      return null;
+    }
+
+    const data = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      image?: { src: string; width: number; height: number };
+    } | null;
+
+    if (!data?.ok || !data.image) {
+      setImageError("پاسخ سرور در بارگذاری تصویر معتبر نبود.");
       return null;
     }
 
@@ -308,8 +356,14 @@ export function QuestionFormModal({
         },
       ];
       onChange({ ...form, images: nextImages });
-    } catch {
-      setImageError("خطا در ارتباط با سرور هنگام بارگذاری تصویر.");
+    } catch (err) {
+      setImageError(
+        describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور هنگام بارگذاری تصویر."
+        ).message
+      );
+      setImageErrorDiagnostic(null);
     } finally {
       setUploadingTarget(null);
     }
@@ -340,8 +394,14 @@ export function QuestionFormModal({
         height: uploaded.height,
       };
       onChange({ ...form, images: current });
-    } catch {
-      setImageError("خطا در ارتباط با سرور هنگام جایگزینی تصویر.");
+    } catch (err) {
+      setImageError(
+        describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور هنگام جایگزینی تصویر."
+        ).message
+      );
+      setImageErrorDiagnostic(null);
     } finally {
       setUploadingTarget(null);
     }
@@ -973,9 +1033,15 @@ export function QuestionFormModal({
                 </div>
 
                 {imageError && (
-                  <p className="text-xs text-[#DC2626] bg-red-50 border border-red-200 rounded-xl p-2.5">
-                    {imageError}
-                  </p>
+                  <AdminDiagnosticAlert
+                    message={imageError}
+                    diagnostic={imageErrorDiagnostic}
+                    onDismiss={() => {
+                      setImageError(null);
+                      setImageErrorDiagnostic(null);
+                    }}
+                    compact
+                  />
                 )}
 
                 {!form.images || form.images.length === 0 ? (
@@ -1165,9 +1231,11 @@ export function QuestionFormModal({
           </div>
 
           {displayedError && (
-            <p className="text-xs text-[#DC2626] bg-red-50 border border-red-200 rounded-xl p-3">
-              {displayedError}
-            </p>
+            <AdminDiagnosticAlert
+              message={displayedError}
+              diagnostic={localValidationError ? null : errorDiagnostic}
+              compact
+            />
           )}
 
           <div className="flex items-center gap-2.5 pt-2 border-t border-slate-100">

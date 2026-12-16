@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import katex from "katex";
 import {
   resolveQuizArrowNavigation,
@@ -90,17 +89,17 @@ test("Percentage formula calculates (correct / 25) * 100 with no negative markin
   assert.equal(calc(13), 52);
 });
 
-test("Admin scrypt password hashing and HMAC session signing round-trip", () => {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync("MySecurePass123", salt, 64).toString("hex");
-  const verify = crypto.scryptSync("MySecurePass123", salt, 64);
-  assert.ok(crypto.timingSafeEqual(verify, Buffer.from(hash, "hex")));
-
-  const secret = "test-secret";
-  const payload = Buffer.from(JSON.stringify({ phone: "09010644801" })).toString("base64url");
-  const sig = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
-  const expectedSig = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
-  assert.equal(sig, expectedSig);
+test("Admin authorization uses Google OAuth + DB admin_accounts without passwords", () => {
+  const authSrc = fs.readFileSync(path.join(ROOT, "src", "lib", "auth.ts"), "utf-8");
+  const repoSrc = fs.readFileSync(
+    path.join(ROOT, "src", "lib", "admin-auth-repository.ts"),
+    "utf-8"
+  );
+  assert.ok(repoSrc.includes("admin_accounts"));
+  assert.ok(authSrc.includes("requireAdminSession"));
+  assert.ok(authSrc.includes("requireSuperAdminSession"));
+  assert.ok(!authSrc.includes("ADMIN_INITIAL_PASSWORD"));
+  assert.ok(!authSrc.includes("scryptSync"));
 });
 
 test("Question records use composite (package_id, id) key and schema init is deduplicated", () => {

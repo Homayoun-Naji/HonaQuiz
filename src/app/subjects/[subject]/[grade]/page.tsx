@@ -2,11 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import {
+  SUBJECT_GRADE_CATEGORIES,
   getCategory,
   getPackagesForCategory,
   getSubjectBySlug,
   toPersianNumber,
 } from "@/data/curriculum";
+
+export function generateStaticParams() {
+  return SUBJECT_GRADE_CATEGORIES.map((cat) => ({
+    subject: cat.subject,
+    grade: String(cat.grade),
+  }));
+}
 import type { Grade, SubjectSlug } from "@/types/quiz";
 import { PackageGrid } from "@/components/PackageGrid";
 

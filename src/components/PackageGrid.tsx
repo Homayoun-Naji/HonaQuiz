@@ -2,9 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Circle, Lock, PlayCircle } from "lucide-react";
+import { CheckCircle2, Circle, Cloud, Lock, LogIn, PlayCircle } from "lucide-react";
 import type { CompletedPackageResult, PackageSummary } from "@/types/quiz";
-import { getCompletedResultsMap } from "@/lib/storage";
+import { PackageOfflineBadge } from "@/components/PackageOfflineBadge";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
+import {
+  PROGRESS_UPDATED_EVENT,
+  getCompletedResultsMap,
+  isForeignAuthenticatedStorage,
+} from "@/lib/storage";
 import { formatSignedPercentageFa } from "@/lib/quiz-session";
 import { toPersianNumber } from "@/data/curriculum";
 
@@ -13,17 +19,59 @@ interface PackageGridProps {
 }
 
 export function PackageGrid({ packages }: PackageGridProps) {
+  const { user, effectiveStorageOwnerId, status, authStorageReady, syncState, signInWithGoogle } =
+    useStudentAccount();
   const [resultsMap, setResultsMap] = useState<Record<string, CompletedPackageResult>>({});
 
   useEffect(() => {
-    setResultsMap(getCompletedResultsMap());
-  }, []);
+    function loadResults() {
+      if (!authStorageReady || isForeignAuthenticatedStorage(effectiveStorageOwnerId)) {
+        setResultsMap({});
+        return;
+      }
+      setResultsMap(getCompletedResultsMap());
+    }
+    loadResults();
+    window.addEventListener(PROGRESS_UPDATED_EVENT, loadResults);
+    return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, loadResults);
+  }, [authStorageReady, effectiveStorageOwnerId]);
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl bg-[#EFF6FF] border border-blue-200 px-4 py-3 text-xs sm:text-sm text-[#1E40AF]">
-        اطلاعات آزمون‌های شما فقط در همین مرورگر ذخیره می‌شود و بین دستگاه‌های مختلف همگام‌سازی نمی‌شود.
-      </div>
+      {user ? (
+        <div className="rounded-xl bg-emerald-50/80 border border-emerald-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-emerald-900">
+          <span className="inline-flex items-center gap-2">
+            <Cloud className="w-4 h-4 text-[#16A34A] shrink-0" aria-hidden="true" />
+            <span>
+              {syncState === "syncing"
+                ? "در حال همگام‌سازی پیشرفت شما با حساب گوگل..."
+                : "پیشرفت شما با حساب گوگل همگام‌سازی می‌شود و در همه دستگاه‌ها در دسترس است."}
+            </span>
+          </span>
+          <Link
+            href="/profile"
+            className="text-xs font-semibold text-[#1E40AF] hover:underline shrink-0"
+          >
+            مدیریت حساب
+          </Link>
+        </div>
+      ) : (
+        <div className="rounded-xl bg-[#EFF6FF] border border-blue-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#1E40AF]">
+          <span>
+            در حالت مهمان، اطلاعات آزمون‌ها فقط در همین مرورگر ذخیره می‌شود. برای ذخیره ابری و همگام‌سازی بین دستگاه‌ها با گوگل وارد شوید.
+          </span>
+          {status !== "loading" && (
+            <button
+              type="button"
+              onClick={() => void signInWithGoogle()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white font-semibold px-3 py-1.5 text-xs transition-colors shrink-0"
+            >
+              <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>ورود با گوگل</span>
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {packages.map((pkg) => {
@@ -91,11 +139,15 @@ export function PackageGrid({ packages }: PackageGridProps) {
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold text-[#2563EB]">
-                <span>
-                  {completed ? "مشاهده نتیجه و شروع دوباره" : "شروع آزمون"}
-                </span>
-                <PlayCircle className="w-4 h-4" aria-hidden="true" />
+              <div className="space-y-3">
+                <PackageOfflineBadge packageId={pkg.id} />
+
+                <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold text-[#2563EB]">
+                  <span>
+                    {completed ? "مشاهده نتیجه و شروع دوباره" : "شروع آزمون"}
+                  </span>
+                  <PlayCircle className="w-4 h-4" aria-hidden="true" />
+                </div>
               </div>
             </Link>
           );

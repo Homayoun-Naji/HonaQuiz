@@ -1,16 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ExternalLink, Flag } from "lucide-react";
 import { toPersianNumber } from "@/data/curriculum";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/ui/Modal";
 import { REPORT_CATEGORY_LABELS, type ReportStatus } from "@/lib/reports";
 import type { AdminReportRow } from "@/components/admin/AdminReportsTab";
 import { RichMathText } from "@/components/math/RichMathText";
+import { AdminDiagnosticAlert } from "@/components/admin/AdminDiagnosticAlert";
+import type { AdminDiagnosticInfo } from "@/lib/client-api";
 
 interface ReportDetailModalProps {
   report: AdminReportRow | null;
   updating: boolean;
+  updateError?: string | null;
+  updateDiagnostic?: AdminDiagnosticInfo | null;
+  onDismissError?: () => void;
   onClose: () => void;
   onUpdateStatus: (
     reportId: number,
@@ -38,15 +43,14 @@ function formatDateFa(iso: string | null): string {
 export function ReportDetailModal({
   report,
   updating,
+  updateError = null,
+  updateDiagnostic = null,
+  onDismissError,
   onClose,
   onUpdateStatus,
   onGoToQuestion,
 }: ReportDetailModalProps) {
-  const [adminNote, setAdminNote] = useState("");
-
-  useEffect(() => {
-    setAdminNote(report?.adminNote || "");
-  }, [report]);
+  const [adminNote, setAdminNote] = useState(report?.adminNote || "");
 
   return (
     <Modal
@@ -111,6 +115,15 @@ export function ReportDetailModal({
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
+
+            {updateError && (
+              <AdminDiagnosticAlert
+                message={updateError}
+                diagnostic={updateDiagnostic}
+                onDismiss={onDismissError}
+                compact
+              />
+            )}
           </ModalBody>
 
           <ModalFooter>

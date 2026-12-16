@@ -31,18 +31,24 @@ import {
   getExamDurationBounds,
   sanitizeRecoveredExamSession,
 } from "@/lib/quiz-session";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import { SUBJECTS } from "@/data/curriculum";
 import {
   ACTIVE_EXAM_PREFIX,
   FINALIZED_ATTEMPTS_KEY,
+  PROGRESS_UPDATED_EVENT,
   RESULTS_KEY,
+  STORAGE_WARNING_EVENT,
   acquireExamSubmitLock,
   clearActiveExamSession,
   clearCompletedResult,
   clearExamSessionReview,
+  enqueuePendingPackageReset,
+  enqueuePendingSyncResult,
   getActiveExamStorageKey,
   getCompletedResult,
   isAttemptFinalized,
+  isForeignAuthenticatedStorage,
   markAttemptFinalized,
   readExamSessionReview,
   readStoredActiveExamSession,
@@ -50,6 +56,7 @@ import {
   saveActiveExamSession,
   saveCompletedResult,
   saveExamSessionReview,
+  type StorageWarningDetail,
 } from "@/lib/storage";
 
 const EXAM_BROADCAST_CHANNEL = "honaquiz_exam_sync_v1";
@@ -70,21 +77,54 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
   const [hydrated, setHydrated] = useState(false);
   const [examState, setExamState] = useState<ExamSessionState>({ status: "not_started" });
   const examStateRef = useRef<ExamSessionState>(examState);
-  examStateRef.current = examState;
 
   const [practiceState, setPracticeState] = useState<PracticeSessionState>({
     status: "inactive",
   });
   const practiceStateRef = useRef<PracticeSessionState>(practiceState);
-  practiceStateRef.current = practiceState;
+
+  const { user, effectiveStorageOwnerId, authStorageReady } = useStudentAccount();
+  const userIdRef = useRef<string | null>(effectiveStorageOwnerId);
+  const profileCompleted = Boolean(
+    user?.profileCompleted || (!user && effectiveStorageOwnerId)
+  );
+  const profileCompletedRef = useRef<boolean>(profileCompleted);
+  const previousUserIdRef = useRef<string | null>(effectiveStorageOwnerId);
+
+  useEffect(() => {
+    examStateRef.current = examState;
+  }, [examState]);
+
+  useEffect(() => {
+    practiceStateRef.current = practiceState;
+  }, [practiceState]);
+
+  useEffect(() => {
+    userIdRef.current = effectiveStorageOwnerId;
+    profileCompletedRef.current = profileCompleted;
+  }, [effectiveStorageOwnerId, profileCompleted]);
 
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [storageWarning, setStorageWarning] = useState<string | null>(null);
+  const [examSyncWarning, setExamSyncWarning] = useState<string | null>(null);
 
-  const tabIdRef = useRef<string>("");
-  if (!tabIdRef.current) {
-    tabIdRef.current = createTabId();
-  }
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleStorageWarning = (event: Event) => {
+      const detail = (event as CustomEvent<StorageWarningDetail>).detail;
+      if (detail?.message) {
+        setStorageWarning(detail.message);
+      }
+    };
+    window.addEventListener(STORAGE_WARNING_EVENT, handleStorageWarning);
+    return () => {
+      window.removeEventListener(STORAGE_WARNING_EVENT, handleStorageWarning);
+    };
+  }, []);
+
+  const [tabId] = useState<string>(createTabId);
+  const tabIdRef = useRef<string>(tabId);
 
   const channelRef = useRef<BroadcastChannel | null>(null);
 
@@ -94,8 +134,18 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
       saveActiveExamSession,
       clearActiveExamSession,
       getCompletedResult,
-      saveCompletedResult,
-      clearCompletedResult,
+      saveCompletedResult: (res) => {
+        if (userIdRef.current && profileCompletedRef.current) {
+          enqueuePendingSyncResult(userIdRef.current, res);
+        }
+        saveCompletedResult(res);
+      },
+      clearCompletedResult: (pkgId) => {
+        if (userIdRef.current && profileCompletedRef.current) {
+          enqueuePendingPackageReset(userIdRef.current, pkgId);
+        }
+        clearCompletedResult(pkgId);
+      },
       readExamSessionReview,
       saveExamSessionReview,
       clearExamSessionReview,
@@ -131,6 +181,14 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
   );
 
   const applyRecoveredLifecycle = useCallback(() => {
+    if (isForeignAuthenticatedStorage(userIdRef.current)) {
+      examStateRef.current = { status: "not_started" };
+      setExamState({ status: "not_started" });
+      practiceStateRef.current = { status: "inactive" };
+      setPracticeState({ status: "inactive" });
+      return;
+    }
+
     const recovered = recoverInitialQuizLifecycle(
       {
         packageId,
@@ -155,13 +213,82 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
     }
   }, [deps, packageId, questions]);
 
-  // Initial recovery per package
+  // Initial recovery per package (gated on authStorageReady) + cloud sync / account-change refresh
   useEffect(() => {
-    setConfirmSubmitOpen(false);
-    setIsSubmitting(false);
-    applyRecoveredLifecycle();
-    setHydrated(true);
-  }, [applyRecoveredLifecycle]);
+    const initTimer = window.setTimeout(() => {
+      if (!authStorageReady) {
+        setHydrated(false);
+        return;
+      }
+
+      setConfirmSubmitOpen(false);
+      setIsSubmitting(false);
+      applyRecoveredLifecycle();
+      setHydrated(true);
+    }, 0);
+
+    if (!authStorageReady) {
+      return () => window.clearTimeout(initTimer);
+    }
+
+    function handleProgressSynced(e: Event) {
+      const custom = e as CustomEvent<{
+        synced?: boolean;
+        signedOut?: boolean;
+        switchedUser?: boolean;
+      }>;
+
+      if (custom.detail?.signedOut || custom.detail?.switchedUser) {
+        setConfirmSubmitOpen(false);
+        setIsSubmitting(false);
+        examStateRef.current = { status: "not_started" };
+        setExamState({ status: "not_started" });
+        practiceStateRef.current = { status: "inactive" };
+        setPracticeState({ status: "inactive" });
+        applyRecoveredLifecycle();
+        return;
+      }
+
+      if (!custom.detail?.synced) return;
+      const curExam = examStateRef.current.status;
+      const curPractice = practiceStateRef.current.status;
+      if (
+        curExam !== "in_progress" &&
+        curExam !== "configuring" &&
+        curExam !== "submitted" &&
+        curPractice !== "in_progress"
+      ) {
+        applyRecoveredLifecycle();
+      }
+    }
+
+    window.addEventListener(PROGRESS_UPDATED_EVENT, handleProgressSynced);
+    return () => {
+      window.clearTimeout(initTimer);
+      window.removeEventListener(PROGRESS_UPDATED_EVENT, handleProgressSynced);
+    };
+  }, [applyRecoveredLifecycle, authStorageReady]);
+
+  // Reset in-memory quiz state whenever authenticated account identity changes (e.g., User A -> User B or Sign Out)
+  useEffect(() => {
+    const currentUserId = effectiveStorageOwnerId;
+    const prevUserId = previousUserIdRef.current;
+    previousUserIdRef.current = currentUserId;
+
+    if (!authStorageReady) return;
+    if (prevUserId && prevUserId !== currentUserId) {
+      const resetTimer = window.setTimeout(() => {
+        setConfirmSubmitOpen(false);
+        setIsSubmitting(false);
+        examStateRef.current = { status: "not_started" };
+        setExamState({ status: "not_started" });
+        practiceStateRef.current = { status: "inactive" };
+        setPracticeState({ status: "inactive" });
+        applyRecoveredLifecycle();
+      }, 0);
+      return () => window.clearTimeout(resetTimer);
+    }
+  }, [applyRecoveredLifecycle, authStorageReady, effectiveStorageOwnerId]);
 
   const finalizeExam = useCallback(
     (timedOut: boolean) => {
@@ -169,6 +296,7 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
       if (current.status !== "in_progress") return;
 
       setIsSubmitting(true);
+      setExamSyncWarning(null);
       const outcome = finalizeExamAttemptOnce(
         {
           packageId,
@@ -182,12 +310,26 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
       );
 
       if (outcome.lockedByOtherTab) {
-        // Another tab holds the mutex; sync from storage on next tick
-        window.setTimeout(() => {
+        let attemptsLeft = 6;
+        const waitForOtherTab = () => {
           applyRecoveredLifecycle();
+          if (examStateRef.current.status !== "in_progress") {
+            setIsSubmitting(false);
+            setConfirmSubmitOpen(false);
+            return;
+          }
+          attemptsLeft -= 1;
+          if (attemptsLeft > 0) {
+            window.setTimeout(waitForOtherTab, 120);
+            return;
+          }
           setIsSubmitting(false);
           setConfirmSubmitOpen(false);
-        }, 50);
+          setExamSyncWarning(
+            "ثبت نهایی این آزمون هم‌زمان در تب دیگری قفل شده است. لطفاً چند لحظه صبر کرده و در صورت ثبت نشدن نتیجه، دوباره روی دکمه ثبت نهایی بزنید یا صفحه را بازآوری کنید."
+          );
+        };
+        window.setTimeout(waitForOtherTab, 80);
         return;
       }
 
@@ -603,6 +745,9 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
       selectedAnswers: current.selectedAnswers,
       subjects: SUBJECTS,
     });
+    if (userIdRef.current && profileCompletedRef.current) {
+      enqueuePendingSyncResult(userIdRef.current, result);
+    }
     saveCompletedResult(result);
     const next: PracticeSessionState = {
       status: "completed",
@@ -629,6 +774,9 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
   const restartToModeSelector = useCallback(() => {
     setConfirmSubmitOpen(false);
     setIsSubmitting(false);
+    if (userIdRef.current && profileCompletedRef.current) {
+      enqueuePendingPackageReset(userIdRef.current, packageId);
+    }
     clearCompletedResult(packageId);
     clearActiveExamSession(packageId);
     clearExamSessionReview(packageId);
@@ -646,6 +794,10 @@ export function useExamSession({ packageId, questions }: UseExamSessionParams) {
     confirmSubmitOpen,
     setConfirmSubmitOpen,
     isSubmitting,
+    storageWarning,
+    dismissStorageWarning: () => setStorageWarning(null),
+    examSyncWarning,
+    dismissExamSyncWarning: () => setExamSyncWarning(null),
     openExamConfig,
     closeExamConfig,
     setExamConfigDuration,

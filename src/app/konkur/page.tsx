@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, GraduationCap, Lock, PlayCircle } from "lucide-react";
+import { KonkurOfflineAction } from "@/components/KonkurOfflineAction";
 import { KONKUR_10_YEARS, toPersianNumber } from "@/data/curriculum";
 
 export default function Konkur10YearsPage() {
@@ -79,47 +80,52 @@ export default function Konkur10YearsPage() {
                       {exam.sessionList.map((session) => {
                         const isSecond = session.sessionCode === "s2";
                         return (
-                          <Link
-                            key={session.packageId}
-                            href={`/quiz/${session.packageId}`}
-                            className={`group flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
-                              isSecond
-                                ? "border-indigo-200 bg-indigo-50/60 text-indigo-800 hover:bg-indigo-100/80 hover:border-indigo-300"
-                                : "border-blue-200 bg-blue-50/70 text-[#1E40AF] hover:bg-blue-100 hover:border-blue-300"
-                            }`}
-                          >
-                            <div className="flex flex-col gap-0.5 text-right">
-                              <span className="flex items-center gap-1.5">
-                                <span>{session.shortLabel}</span>
-                                <span className="text-[11px] font-normal opacity-80">
-                                  ({session.badgeText})
+                          <div key={session.packageId} className="space-y-1.5">
+                            <Link
+                              href={`/quiz/${session.packageId}`}
+                              className={`group flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
+                                isSecond
+                                  ? "border-indigo-200 bg-indigo-50/60 text-indigo-800 hover:bg-indigo-100/80 hover:border-indigo-300"
+                                  : "border-blue-200 bg-blue-50/70 text-[#1E40AF] hover:bg-blue-100 hover:border-blue-300"
+                              }`}
+                            >
+                              <div className="flex flex-col gap-0.5 text-right">
+                                <span className="flex items-center gap-1.5">
+                                  <span>{session.shortLabel}</span>
+                                  <span className="text-[11px] font-normal opacity-80">
+                                    ({session.badgeText})
+                                  </span>
                                 </span>
-                              </span>
-                              {session.note && (
-                                <span className="text-[10px] font-normal opacity-75">
-                                  {session.note}
+                                {session.note && (
+                                  <span className="text-[10px] font-normal opacity-75">
+                                    {session.note}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="inline-flex items-center gap-1.5 shrink-0">
+                                <span className="rounded-md bg-white/80 px-2 py-0.5 text-[11px] font-medium">
+                                  {toPersianNumber(session.questionCount)} سوال
                                 </span>
-                              )}
-                            </div>
-                            <span className="inline-flex items-center gap-1.5 shrink-0">
-                              <span className="rounded-md bg-white/80 px-2 py-0.5 text-[11px] font-medium">
-                                {toPersianNumber(session.questionCount)} سوال
+                                <PlayCircle className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
                               </span>
-                              <PlayCircle className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-                            </span>
-                          </Link>
+                            </Link>
+                            <KonkurOfflineAction packageId={session.packageId} />
+                          </div>
                         );
                       })}
                     </div>
                   </div>
                 ) : (
-                  <Link
-                    href={`/quiz/${exam.id}`}
-                    className="group pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2563EB] hover:text-[#1E40AF]"
-                  >
-                    <span>شروع آزمون رسمی</span>
-                    <PlayCircle className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-                  </Link>
+                  <div className="pt-3 border-t border-slate-100 space-y-2">
+                    <Link
+                      href={`/quiz/${exam.id}`}
+                      className="group flex items-center justify-between text-xs font-semibold text-[#2563EB] hover:text-[#1E40AF]"
+                    >
+                      <span>شروع آزمون رسمی</span>
+                      <PlayCircle className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
+                    </Link>
+                    <KonkurOfflineAction packageId={exam.id} />
+                  </div>
                 )}
               </div>
             );

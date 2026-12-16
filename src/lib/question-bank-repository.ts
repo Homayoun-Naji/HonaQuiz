@@ -1,5 +1,6 @@
 import type { Client, Transaction } from "@libsql/client";
 import type { Question } from "../types/quiz";
+import { withDbWriteLock } from "./db.ts";
 import type { QuestionRecordDiff } from "./question-bank-archive";
 
 export interface QuestionRecordRow {
@@ -90,32 +91,36 @@ export class LibsqlQuestionBankRepository implements QuestionBankRepository {
 
   async upsertQuestionRecord(packageId: string, question: Question): Promise<void> {
     const db = await this.getDb();
-    await db.execute({
-      sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
-            VALUES (?, ?, 'upsert', ?, ?)
-            ON CONFLICT(package_id, id) DO UPDATE SET
-              action = 'upsert',
-              data_json = excluded.data_json,
-              updated_at = excluded.updated_at`,
-      args: [
-        question.id,
-        packageId,
-        JSON.stringify(question),
-        new Date().toISOString(),
-      ],
+    await withDbWriteLock(db, async () => {
+      await db.execute({
+        sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
+              VALUES (?, ?, 'upsert', ?, ?)
+              ON CONFLICT(package_id, id) DO UPDATE SET
+                action = 'upsert',
+                data_json = excluded.data_json,
+                updated_at = excluded.updated_at`,
+        args: [
+          question.id,
+          packageId,
+          JSON.stringify(question),
+          new Date().toISOString(),
+        ],
+      });
     });
   }
 
   async deleteQuestionRecord(id: string, packageId: string): Promise<void> {
     const db = await this.getDb();
-    await db.execute({
-      sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
-            VALUES (?, ?, 'delete', NULL, ?)
-            ON CONFLICT(package_id, id) DO UPDATE SET
-              action = 'delete',
-              data_json = NULL,
-              updated_at = excluded.updated_at`,
-      args: [id, packageId, new Date().toISOString()],
+    await withDbWriteLock(db, async () => {
+      await db.execute({
+        sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
+              VALUES (?, ?, 'delete', NULL, ?)
+              ON CONFLICT(package_id, id) DO UPDATE SET
+                action = 'delete',
+                data_json = NULL,
+                updated_at = excluded.updated_at`,
+        args: [id, packageId, new Date().toISOString()],
+      });
     });
   }
 
@@ -124,63 +129,67 @@ export class LibsqlQuestionBankRepository implements QuestionBankRepository {
     options?: AtomicReplaceOptions
   ): Promise<{ upserts: number; deletes: number }> {
     const db = await this.getDb();
-    const tx: Transaction = await db.transaction("write");
-    const now = new Date().toISOString();
-    let upserts = 0;
-    let deletes = 0;
+    return withDbWriteLock(db, async () => {
+      const tx: Transaction = await db.transaction("write");
+      const now = new Date().toISOString();
+      let upserts = 0;
+      let deletes = 0;
 
-    try {
-      await tx.execute("DELETE FROM question_records");
+      try {
+        await tx.execute("DELETE FROM question_records");
 
-      for (const diff of diffs) {
-        if (diff.action === "delete") {
-          await tx.execute({
-            sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
-                  VALUES (?, ?, 'delete', NULL, ?)`,
-            args: [diff.id, diff.packageId, now],
-          });
-          deletes++;
-        } else {
-          if (!diff.question) {
-            throw new Error(`Missing question payload for upsert ${diff.packageId}::${diff.id}`);
+        for (const diff of diffs) {
+          if (diff.action === "delete") {
+            await tx.execute({
+              sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
+                    VALUES (?, ?, 'delete', NULL, ?)`,
+              args: [diff.id, diff.packageId, now],
+            });
+            deletes++;
+          } else {
+            if (!diff.question) {
+              throw new Error(`Missing question payload for upsert ${diff.packageId}::${diff.id}`);
+            }
+            await tx.execute({
+              sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
+                    VALUES (?, ?, 'upsert', ?, ?)`,
+              args: [diff.id, diff.packageId, JSON.stringify(diff.question), now],
+            });
+            upserts++;
           }
-          await tx.execute({
-            sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
-                  VALUES (?, ?, 'upsert', ?, ?)`,
-            args: [diff.id, diff.packageId, JSON.stringify(diff.question), now],
-          });
-          upserts++;
         }
-      }
 
-      if (options?.beforeCommit) {
-        await options.beforeCommit();
-      }
+        if (options?.beforeCommit) {
+          await options.beforeCommit();
+        }
 
-      await tx.commit();
-      return { upserts, deletes };
-    } catch (err) {
-      await tx.rollback().catch(() => {});
-      throw err;
-    }
+        await tx.commit();
+        return { upserts, deletes };
+      } catch (err) {
+        await tx.rollback().catch(() => {});
+        throw err;
+      }
+    });
   }
 
   async saveBackup(backup: QuestionBankBackupData): Promise<void> {
     const db = await this.getDb();
-    await db.execute({
-      sql: `INSERT INTO question_bank_backups
-            (id, created_at, reason, package_count, question_count, checksum_sha256, compressed_bytes, archive_gz)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        backup.id,
-        backup.createdAt,
-        backup.reason,
-        backup.packageCount,
-        backup.questionCount,
-        backup.checksumSha256,
-        backup.compressedBytes,
-        Buffer.from(backup.archiveGz),
-      ],
+    await withDbWriteLock(db, async () => {
+      await db.execute({
+        sql: `INSERT INTO question_bank_backups
+              (id, created_at, reason, package_count, question_count, checksum_sha256, compressed_bytes, archive_gz)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          backup.id,
+          backup.createdAt,
+          backup.reason,
+          backup.packageCount,
+          backup.questionCount,
+          backup.checksumSha256,
+          backup.compressedBytes,
+          Buffer.from(backup.archiveGz),
+        ],
+      });
     });
   }
 

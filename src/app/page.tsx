@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, BookOpen, CheckCircle2, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, GraduationCap, Search, Sparkles } from "lucide-react";
 import { SUBJECTS, GRADE_LABELS, toPersianNumber } from "@/data/curriculum";
 import { GreetingBanner } from "@/components/GreetingBanner";
 
@@ -34,6 +34,13 @@ export default function HomePage() {
             >
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               سراسری ۱۰ سال اخیر
+            </Link>
+            <Link
+              href="/explore"
+              className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold px-5 py-3 text-sm transition-colors"
+            >
+              <Search className="w-4 h-4" aria-hidden="true" />
+              جستجو در بانک سوالات
             </Link>
           </div>
         </div>

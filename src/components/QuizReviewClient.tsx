@@ -19,6 +19,7 @@ import type {
 } from "@/types/quiz";
 import { QuestionCardContent } from "@/components/QuestionCardContent";
 import { QuestionReportModal } from "@/components/QuestionReportModal";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import {
   formatOfficialExamBadge,
   SUBJECTS,
@@ -43,8 +44,10 @@ import {
   filterReviewQuestionEntries,
 } from "@/lib/scoring";
 import {
+  PROGRESS_UPDATED_EVENT,
   getCompletedResult,
   isAttemptFinalized,
+  isForeignAuthenticatedStorage,
   readExamSessionReview,
   readStoredActiveExamSession,
 } from "@/lib/storage";
@@ -97,13 +100,28 @@ export function QuizReviewClient({
   backHref,
   questions,
 }: QuizReviewClientProps) {
+  const { effectiveStorageOwnerId, authStorageReady } = useStudentAccount();
   const [hydrated, setHydrated] = useState(false);
   const [accessState, setAccessState] = useState<ReviewPageAccessState | null>(null);
   const [activeFilter, setActiveFilter] = useState<ReviewFilter>("all");
-  const [activeQuestionId, setActiveQuestionId] = useState<string | null>(null);
+  const [activeQuestionId, setActiveQuestionId] = useState<string | null>(
+    questions[0]?.id ?? null
+  );
   const [reportingQuestionId, setReportingQuestionId] = useState<string | null>(null);
+  const [trackedPackageId, setTrackedPackageId] = useState(packageId);
+
+  if (trackedPackageId !== packageId) {
+    setTrackedPackageId(packageId);
+    setActiveFilter("all");
+    setActiveQuestionId(questions[0]?.id ?? null);
+    setReportingQuestionId(null);
+  }
 
   const loadAccess = useCallback(() => {
+    if (!authStorageReady || isForeignAuthenticatedStorage(effectiveStorageOwnerId)) {
+      setHydrated(false);
+      return;
+    }
     const resolved = resolveReviewPageAccess(
       { packageId, questions },
       {
@@ -116,14 +134,16 @@ export function QuizReviewClient({
     );
     setAccessState(resolved);
     setHydrated(true);
-  }, [packageId, questions]);
+  }, [authStorageReady, effectiveStorageOwnerId, packageId, questions]);
 
   useEffect(() => {
-    setActiveFilter("all");
-    setActiveQuestionId(questions[0]?.id ?? null);
-    setReportingQuestionId(null);
-    loadAccess();
-  }, [loadAccess, questions]);
+    const timer = window.setTimeout(loadAccess, 0);
+    window.addEventListener(PROGRESS_UPDATED_EVENT, loadAccess);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(PROGRESS_UPDATED_EVENT, loadAccess);
+    };
+  }, [loadAccess]);
 
   const entries = useMemo(() => {
     if (!accessState || accessState.status !== "available") return [];
@@ -162,7 +182,9 @@ export function QuizReviewClient({
     activeFilteredIndex >= 0 ? filteredEntries[activeFilteredIndex] : null;
 
   const activeFilteredIndexRef = useRef(activeFilteredIndex);
-  activeFilteredIndexRef.current = activeFilteredIndex;
+  useEffect(() => {
+    activeFilteredIndexRef.current = activeFilteredIndex;
+  }, [activeFilteredIndex]);
 
   const handleFilterChange = useCallback(
     (nextFilter: ReviewFilter) => {
@@ -433,7 +455,7 @@ export function QuizReviewClient({
             </div>
             <h1 className="text-lg sm:text-2xl font-extrabold text-[#0F172A] flex items-center gap-2">
               <Eye className="w-5 h-5 text-[#2563EB] shrink-0" aria-hidden="true" />
-              <span>مرور سؤالات — {packageTitle}</span>
+              <span>مرور پاسخ‌ها — {packageTitle}</span>
             </h1>
           </div>
 
@@ -500,7 +522,7 @@ export function QuizReviewClient({
 
         {accessState.isSessionScoped && (
           <p className="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
-            در حالت آزمون، مرور پاسخ‌ها و پاسخنامه تشریحی فقط در همین نشست فعال مرورگر در دسترس است و پس از بستن نشست پاک می‌شود.
+            در حالت آزمون، مرور پاسخ‌ها فقط در همین نشست فعال مرورگر در دسترس است و پس از بستن نشست پاک می‌شود.
           </p>
         )}
 

@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
+import { handleAdminRouteError, jsonNoStore } from "@/lib/admin-api-handlers";
+import { buildAdminErrorPayload } from "@/lib/app-errors";
 import { requireAdminSession } from "@/lib/auth";
+import { verifySameOriginMutationRequest } from "@/lib/request-security";
 import { getRegisteredPackageIds } from "@/data/registry";
 import {
   getAllQuestionsWithOverrides,
@@ -7,10 +10,30 @@ import {
   validateQuestionPayload,
 } from "@/lib/question-bank";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: Request) {
-  const auth = await requireAdminSession();
+  const operation = "admin.questions.list";
+  let auth;
+  try {
+    auth = await requireAdminSession();
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation: `${operation}.auth`,
+      subsystem: "auth",
+      fallbackMessage: "خطا در بررسی دسترسی مدیر.",
+    });
+  }
   if (!auth.ok) {
-    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: auth.error,
+        status: auth.status,
+        operation,
+        code: auth.status === 401 ? "AUTH_REQUIRED" : "FORBIDDEN",
+      }),
+      auth.status
+    );
   }
 
   try {
@@ -46,35 +69,86 @@ export async function GET(request: Request) {
     const start = (safePage - 1) * limit;
     const questions = filtered.slice(start, start + limit);
 
-    return NextResponse.json({
-      ok: true,
-      questions,
-      total,
-      page: safePage,
-      totalPages,
-      packages: getRegisteredPackageIds(),
-    });
-  } catch {
     return NextResponse.json(
-      { ok: false, error: "خطا در دریافت بانک سوالات." },
-      { status: 500 }
+      {
+        ok: true,
+        questions,
+        total,
+        page: safePage,
+        totalPages,
+        packages: getRegisteredPackageIds(),
+      },
+      { headers: { "Cache-Control": "no-store" } }
     );
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation,
+      subsystem: "question-bank",
+      fallbackMessage: "خطا در دریافت بانک سوالات.",
+    });
   }
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdminSession();
+  const operation = "admin.questions.create";
+  const originCheck = verifySameOriginMutationRequest(request);
+  if (!originCheck.ok) {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: originCheck.error,
+        status: originCheck.status,
+        operation,
+        code: "ORIGIN_FORBIDDEN",
+      }),
+      originCheck.status
+    );
+  }
+
+  let auth;
+  try {
+    auth = await requireAdminSession();
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation: `${operation}.auth`,
+      subsystem: "auth",
+      fallbackMessage: "خطا در بررسی دسترسی مدیر.",
+    });
+  }
   if (!auth.ok) {
-    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: auth.error,
+        status: auth.status,
+        operation,
+        code: auth.status === 401 ? "AUTH_REQUIRED" : "FORBIDDEN",
+      }),
+      auth.status
+    );
   }
 
   try {
-    const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "ساختار درخواست نامعتبر است.",
+          status: 400,
+          operation,
+          code: "INVALID_JSON_BODY",
+        }),
+        400
+      );
+    }
+
     const validation = validateQuestionPayload(body, false);
     if (!validation.ok) {
-      return NextResponse.json(
-        { ok: false, error: validation.error },
-        { status: 400 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: validation.error,
+          status: 400,
+          operation,
+        }),
+        400
       );
     }
 
@@ -85,10 +159,12 @@ export async function POST(request: Request) {
       { ok: true, question: { ...question, packageId, isCustomOrEdited: true } },
       { status: 201 }
     );
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "خطا در ایجاد سؤال جدید." },
-      { status: 500 }
-    );
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation,
+      subsystem: "question-bank",
+      fallbackMessage: "خطا در ایجاد سؤال جدید.",
+      operationStatus: "rolled_back",
+    });
   }
 }
