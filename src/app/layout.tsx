@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   description:
     "پلتفرم تمرین تست‌های تخصصی کنکور سراسری علوم انسانی با طراحی استاندارد، پاسخنامه تشریحی و بدون نیاز به ثبت‌نام.",
   applicationName: "HonaQuiz | هُنا کوئیز",
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    siteName: "HonaQuiz | هُنا کوئیز",
+    title: "HonaQuiz | هُنا کوئیز — بانک تست تخصصی کنکور علوم انسانی",
+    description:
+      "پلتفرم تمرین تست‌های تخصصی کنکور سراسری علوم انسانی با طراحی استاندارد، پاسخنامه تشریحی و بدون نیاز به ثبت‌نام.",
+  },
   appleWebApp: {
     capable: true,
     title: "هُنا کوئیز",

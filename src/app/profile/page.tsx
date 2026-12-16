@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { StudentProfilePageClient } from "@/components/StudentProfilePageClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "پروفایل کاربری | هُنا کوئیز",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function StudentProfilePage() {
   return (

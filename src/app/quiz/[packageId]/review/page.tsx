@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveQuizPackageMetadata } from "@/data/curriculum";
 import { getPackageQuestionsWithOverrides } from "@/lib/question-bank";
 import { QuizReviewClient } from "@/components/QuizReviewClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "مرور پاسخنامه آزمون | هُنا کوئیز",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function QuizReviewPage({
   params,
