@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Cloud, DownloadCloud, GraduationCap, Home, LogIn, Menu, Search, X } from "lucide-react";
+import { BookOpen, Cloud, DownloadCloud, GraduationCap, Heart, Home, LogIn, Menu, Search, X } from "lucide-react";
 import { usePwa } from "@/components/PwaProvider";
 import { useStudentAccount } from "@/components/StudentAuthProvider";
 import {
@@ -56,7 +56,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-[40px_1fr_40px] md:flex items-center md:justify-between gap-2 md:gap-3">
+      <div className={`max-w-6xl mx-auto px-4 sm:px-6 h-16 grid ${isAdminRoute ? "grid-cols-[40px_1fr_40px]" : "grid-cols-[40px_1fr_auto]"} md:flex items-center md:justify-between gap-2 md:gap-3`}>
         {/* Mobile Menu Toggle (far right in RTL) */}
         <button
           type="button"
@@ -90,25 +90,37 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Symmetric mobile account shortcut (far left in RTL) */}
+        {/* Symmetric mobile account shortcut + support heart (far left in RTL) */}
         {!isAdminRoute ? (
-          user ? (
-            <Link
-              href="/profile"
-              aria-label="پروفایل دانش‌آموز"
-              className={`md:hidden w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${avatarClass}`}
+          <div className="md:hidden flex items-center gap-1.5 shrink-0">
+            <a
+              href="https://daramet.com/Homayoun"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="حمایت از هُنا کوئیز"
+              title="حمایت از هُنا کوئیز"
+              className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-rose-500 hover:text-rose-600 flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
-              <StudentGenderIcon gender={user.profile?.gender} className="w-4 h-4" />
-            </Link>
-          ) : (
-            <Link
-              href="/profile"
-              aria-label="ورود با حساب گوگل"
-              className="md:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
-            >
-              <LogIn className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          )
+              <Heart className="w-4 h-4" aria-hidden="true" />
+            </a>
+            {user ? (
+              <Link
+                href="/profile"
+                aria-label="پروفایل دانش‌آموز"
+                className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${avatarClass}`}
+              >
+                <StudentGenderIcon gender={user.profile?.gender} className="w-4 h-4" />
+              </Link>
+            ) : (
+              <Link
+                href="/profile"
+                aria-label="ورود با حساب گوگل"
+                className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                <LogIn className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         ) : (
           <div className="w-10 md:hidden" aria-hidden="true" />
         )}
@@ -172,6 +184,19 @@ export function Header() {
                 <span>ورود با گوگل</span>
               </button>
             )
+          )}
+
+          {!isAdminRoute && (
+            <a
+              href="https://daramet.com/Homayoun"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="حمایت از هُنا کوئیز"
+              title="حمایت از هُنا کوئیز"
+              className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-rose-500 hover:text-rose-600 flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
+              <Heart className="w-4 h-4" aria-hidden="true" />
+            </a>
           )}
         </nav>
       </div>
