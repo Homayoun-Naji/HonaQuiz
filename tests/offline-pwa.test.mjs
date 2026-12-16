@@ -5,7 +5,12 @@ import os from "node:os";
 import path from "node:path";
 import { createClient } from "@libsql/client";
 import manifest from "../src/app/manifest.ts";
+import robots from "../src/app/robots.ts";
 import { runSchemaInit } from "../src/lib/db.ts";
+import {
+  collectBuildStaticAssets,
+  readNextBuildId,
+} from "../src/lib/offline-app-shell.ts";
 import { handleCreateReportPost } from "../src/lib/student-api-handlers.ts";
 import {
   collectOrphanedImageUrls,
@@ -311,7 +316,7 @@ test("Report API deduplicates retried offline outbox submissions by clientReport
   }
 });
 
-test("StudentAuthProvider preserves authenticated local storage when offline", () => {
+test("StudentAuthProvider preserves authenticated local storage when offline and clears stale owner on unauthenticated reconnect", () => {
   const providerSrc = fs.readFileSync(
     path.join(ROOT, "src", "components", "StudentAuthProvider.tsx"),
     "utf-8"
@@ -319,4 +324,76 @@ test("StudentAuthProvider preserves authenticated local storage when offline", (
   assert.ok(providerSrc.includes("navigator.onLine === false"));
   assert.ok(providerSrc.includes("offlinePreservedOwnerId"));
   assert.ok(providerSrc.includes("effectiveStorageOwnerId"));
+  assert.ok(providerSrc.includes("const nextSession = await update()"));
+  assert.ok(providerSrc.includes("setReconcileNonce"));
+});
+
+test("collectBuildStaticAssets supports Next 16 build-manifest.json, Turbopack CSS chunks, and prerendered offline HTML", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "honaquiz-next-build-"));
+  try {
+    fs.writeFileSync(path.join(tmpDir, "BUILD_ID"), "build-16-test\n");
+    fs.mkdirSync(path.join(tmpDir, "static", "chunks"), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, "static", "media"), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, "server", "app", "offline"), { recursive: true });
+
+    fs.writeFileSync(path.join(tmpDir, "static", "chunks", "app-style.css"), "body{}");
+    fs.writeFileSync(path.join(tmpDir, "static", "media", "KaTeX_Main.woff2"), "font");
+    fs.writeFileSync(
+      path.join(tmpDir, "build-manifest.json"),
+      JSON.stringify({
+        polyfillFiles: ["static/chunks/polyfills.js"],
+        rootMainFiles: ["static/chunks/main-app.js"],
+        pagesChunkGroupBootstrapParams: {
+          "/offline/page": {
+            otherChunks: ["static/chunks/offline-page.js"],
+          },
+          "/offline/quiz/page": {
+            otherChunks: ["static/chunks/offline-quiz.js"],
+          },
+        },
+      })
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "server", "app", "offline.html"),
+      '<link rel="stylesheet" href="/_next/static/chunks/app-style.css"/><script src="/_next/static/chunks/offline-runtime.js"></script>'
+    );
+
+    assert.equal(readNextBuildId(tmpDir), "build-16-test");
+    const assets = collectBuildStaticAssets(tmpDir);
+    assert.ok(assets.includes("/_next/static/chunks/polyfills.js"));
+    assert.ok(assets.includes("/_next/static/chunks/main-app.js"));
+    assert.ok(assets.includes("/_next/static/chunks/offline-page.js"));
+    assert.ok(assets.includes("/_next/static/chunks/offline-quiz.js"));
+    assert.ok(assets.includes("/_next/static/chunks/offline-runtime.js"));
+    assert.ok(assets.includes("/_next/static/chunks/app-style.css"));
+    assert.ok(assets.includes("/_next/static/media/KaTeX_Main.woff2"));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("sw.js discovers Next static chunks and CSS fonts from cached HTML as serverless fallback", () => {
+  const swSrc = fs.readFileSync(path.join(ROOT, "public", "sw.js"), "utf-8");
+  assert.ok(swSrc.includes("precacheShellHtmlDependencies"));
+  assert.ok(swSrc.includes("extractNextStaticAssetsFromHtml"));
+  assert.ok(swSrc.includes("extractCssReferencedStaticAssets"));
+});
+
+test("robots.ts disallows private admin, profile, API, and session-only routes", () => {
+  const config = robots();
+  const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
+  const disallow = rules.flatMap((r) =>
+    Array.isArray(r.disallow) ? r.disallow : r.disallow ? [r.disallow] : []
+  );
+  for (const required of ["/admin", "/profile", "/api/", "/offline/quiz", "/quiz/*/review"]) {
+    assert.ok(disallow.includes(required), `Expected robots disallow to include ${required}`);
+  }
+});
+
+test("QuestionFormModal image allowlist matches server image formats (no unsupported GIF)", () => {
+  const modalSrc = fs.readFileSync(
+    path.join(ROOT, "src", "components", "admin", "QuestionFormModal.tsx"),
+    "utf-8"
+  );
+  assert.equal(modalSrc.includes("image/gif"), false);
 });

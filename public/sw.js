@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 // HonaQuiz Offline-First Service Worker
 // Manages versioned app-shell, static asset, and explicitly downloaded package image caches.
 // Never caches private/authenticated endpoints (/api/auth, /api/student, /api/admin, /profile, /admin).
@@ -70,20 +69,127 @@ function isNextRscRequest(request, url) {
   );
 }
 
-async function cacheUrlsBestEffort(cacheName, urls) {
-  const cache = await caches.open(cacheName);
-  await Promise.all(
-    urls.map(async (rawUrl) => {
-      try {
-        const res = await fetch(new Request(rawUrl, { cache: "reload" }));
-        if (res && res.ok) {
-          await cache.put(rawUrl, res);
-        }
-      } catch {
-        // Ignore transient single-asset errors during install; package downloads verify strictly
+function extractNextStaticAssetsFromHtml(html) {
+  if (!html || typeof html !== "string") return [];
+  const seen = new Set();
+  const urls = [];
+  const regex = /(?:src|href)=["'](\/_next\/static\/[^"'?#\s]+(?:\?[^"'\s]*)?)["']/g;
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const cleanUrl = (match[1] || "").split("?")[0];
+    if (cleanUrl && !seen.has(cleanUrl)) {
+      seen.add(cleanUrl);
+      urls.push(cleanUrl);
+    }
+  }
+  return urls;
+}
+
+function extractCssReferencedStaticAssets(cssText, cssPathname) {
+  if (!cssText || typeof cssText !== "string") return [];
+  const seen = new Set();
+  const urls = [];
+  const regex = /url\(\s*['"]?([^'")]+)['"]?\s*\)/g;
+  const baseUrl = `https://honaquiz.local${cssPathname.startsWith("/") ? cssPathname : `/${cssPathname}`}`;
+  let match;
+  while ((match = regex.exec(cssText)) !== null) {
+    const rawRef = (match[1] || "").trim();
+    if (!rawRef || rawRef.startsWith("data:") || rawRef.startsWith("blob:")) {
+      continue;
+    }
+    try {
+      const resolved = new URL(rawRef, baseUrl);
+      if (
+        resolved.origin === "https://honaquiz.local" &&
+        resolved.pathname.startsWith("/_next/static/") &&
+        !seen.has(resolved.pathname)
+      ) {
+        seen.add(resolved.pathname);
+        urls.push(resolved.pathname);
       }
-    })
-  );
+    } catch {
+      // Ignore malformed CSS url() values
+    }
+  }
+  return urls;
+}
+
+async function cacheUrlsBestEffort(cacheName, urls) {
+  try {
+    const cache = await caches.open(cacheName);
+    await Promise.all(
+      urls.map(async (rawUrl) => {
+        try {
+          if (cacheName === STATIC_CACHE) {
+            const existing = await cache.match(rawUrl);
+            if (existing) return;
+          }
+          const res = await fetch(new Request(rawUrl, { cache: "reload" }));
+          if (res && res.ok) {
+            await cache.put(rawUrl, res);
+          }
+        } catch {
+          // Ignore transient single-asset or quota errors during install; package downloads verify strictly
+        }
+      })
+    );
+  } catch {
+    // Ignore CacheStorage open failure in restricted/private environments
+  }
+}
+
+async function precacheShellHtmlDependencies() {
+  try {
+    const shellCache = await caches.open(SHELL_CACHE);
+    const staticCache = await caches.open(STATIC_CACHE);
+    const htmlRoutes = ["/offline", "/offline/quiz", "/"];
+    const discoveredStatic = new Set();
+
+    await Promise.all(
+      htmlRoutes.map(async (route) => {
+        try {
+          const cachedHtml = await shellCache.match(route);
+          if (!cachedHtml) return;
+          const html = await cachedHtml.text();
+          for (const assetUrl of extractNextStaticAssetsFromHtml(html)) {
+            discoveredStatic.add(assetUrl);
+          }
+        } catch {
+          // Ignore single route inspection errors
+        }
+      })
+    );
+
+    if (discoveredStatic.size > 0) {
+      await cacheUrlsBestEffort(STATIC_CACHE, Array.from(discoveredStatic));
+    }
+
+    // Extract font/media URLs referenced by cached CSS bundles (works even on Vercel Serverless)
+    const cachedStaticRequests = await staticCache.keys();
+    const discoveredCssAssets = new Set();
+    await Promise.all(
+      cachedStaticRequests.map(async (req) => {
+        try {
+          const url = new URL(req.url);
+          if (!url.pathname.endsWith(".css")) return;
+          const res = await staticCache.match(req);
+          if (!res) return;
+          const cssText = await res.text();
+          for (const assetUrl of extractCssReferencedStaticAssets(cssText, url.pathname)) {
+            discoveredCssAssets.add(assetUrl);
+          }
+        } catch {
+          // Ignore individual stylesheet parse errors
+        }
+      })
+    );
+
+    if (discoveredCssAssets.size > 0) {
+      await cacheUrlsBestEffort(STATIC_CACHE, Array.from(discoveredCssAssets));
+    }
+  } catch {
+    // Fallback asset discovery is strictly best-effort
+  }
 }
 
 async function precacheAppShell() {
@@ -103,6 +209,8 @@ async function precacheAppShell() {
   } catch {
     // App shell manifest fetch is best-effort during SW install
   }
+
+  await precacheShellHtmlDependencies();
 }
 
 self.addEventListener("install", (event) => {
@@ -134,17 +242,21 @@ self.addEventListener("message", (event) => {
 });
 
 async function handleStaticAsset(request, url) {
-  const cache = await caches.open(STATIC_CACHE);
-  const cached = await cache.match(url.pathname);
-  if (cached) {
-    return cached;
-  }
+  try {
+    const cache = await caches.open(STATIC_CACHE);
+    const cached = await cache.match(url.pathname);
+    if (cached) {
+      return cached;
+    }
 
-  const networkRes = await fetch(request);
-  if (networkRes && networkRes.ok && networkRes.type === "basic") {
-    await cache.put(url.pathname, networkRes.clone());
+    const networkRes = await fetch(request);
+    if (networkRes && networkRes.ok && networkRes.type === "basic") {
+      await cache.put(url.pathname, networkRes.clone()).catch(() => {});
+    }
+    return networkRes;
+  } catch {
+    return Response.error();
   }
-  return networkRes;
 }
 
 async function handleCoreIconOrManifest(request, url) {
@@ -189,12 +301,16 @@ async function handleNextImageRequest(request, url) {
 }
 
 async function handleDownloadedImageAsset(request, url) {
-  const imageCache = await caches.open(IMAGE_CACHE);
-  const cached = await imageCache.match(url.pathname);
-  if (cached) {
-    return cached;
+  try {
+    const imageCache = await caches.open(IMAGE_CACHE);
+    const cached = await imageCache.match(url.pathname);
+    if (cached) {
+      return cached;
+    }
+    return await fetch(request);
+  } catch {
+    return Response.error();
   }
-  return fetch(request);
 }
 
 async function handleNavigationRequest(request, url) {

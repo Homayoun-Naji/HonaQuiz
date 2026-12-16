@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -27,6 +27,8 @@ import { usePwa } from "@/components/PwaProvider";
 import { useStudentAccount } from "@/components/StudentAuthProvider";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { Dropdown, type DropdownOption } from "@/components/ui/Dropdown";
+import { Pagination } from "@/components/ui/Pagination";
+import { paginateArray } from "@/lib/pagination";
 import {
   GRADE_LABELS,
   KONKUR_10_YEARS,
@@ -37,7 +39,7 @@ import {
 } from "@/data/curriculum";
 import { formatBytesFa } from "@/lib/offline-package-helpers";
 import {
-  checkAvailablePackageUpdates,
+  checkAvailablePackageUpdatesWithStatus,
   getOfflineStorageEstimate,
   verifyOfflinePackageIntegrity,
 } from "@/lib/offline-package-manager";
@@ -121,14 +123,19 @@ export function OfflineManagerClient() {
     cancelPackageDownload,
     removeDownloadedPackage,
     flushOutboxNow,
+    retryOutboxItem,
+    dismissOutboxItem,
   } = usePwa();
 
-  const { user, syncState, syncNow } = useStudentAccount();
+  const { user, syncState, syncError, syncNow } = useStudentAccount();
 
   const catalog = useMemo(() => buildCatalogItems(), []);
   const [activeTab, setActiveTab] = useState<"practice" | "konkur">("practice");
   const [selectedSubject, setSelectedSubject] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [catalogPage, setCatalogPage] = useState<number>(1);
+  const [downloadedPage, setDownloadedPage] = useState<number>(1);
+  const catalogSectionRef = useRef<HTMLElement | null>(null);
   const [storageEstimate, setStorageEstimate] =
     useState<OfflineStorageEstimate | null>(null);
   const [updatesAvailable, setUpdatesAvailable] = useState<
@@ -141,6 +148,10 @@ export function OfflineManagerClient() {
   >({});
   const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
   const [installNotice, setInstallNotice] = useState<string | null>(null);
+  const [actionFeedback, setActionFeedback] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const downloadedList = useMemo(
     () =>
@@ -153,35 +164,65 @@ export function OfflineManagerClient() {
   const [pendingAccountSyncCount, setPendingAccountSyncCount] = useState(0);
 
   useEffect(() => {
-    if (!user?.id) {
-      setPendingAccountSyncCount(0);
-      return;
-    }
-    const state = readPendingSyncState(user.id);
-    setPendingAccountSyncCount(
-      Object.keys(state.results).length +
-        Object.keys(state.resets).length +
-        (state.hasPendingGuestMigration ? 1 : 0)
-    );
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      if (!user?.id) {
+        setPendingAccountSyncCount(0);
+        return;
+      }
+      const state = readPendingSyncState(user.id);
+      setPendingAccountSyncCount(
+        Object.keys(state.results).length +
+          Object.keys(state.resets).length +
+          (state.hasPendingGuestMigration ? 1 : 0)
+      );
+    });
+    return () => {
+      active = false;
+    };
   }, [user?.id, syncState]);
 
-  const refreshStorage = useCallback(async () => {
-    const est = await getOfflineStorageEstimate();
-    setStorageEstimate(est);
-  }, []);
-
   useEffect(() => {
-    void refreshStorage();
-  }, [downloadedList.length, refreshStorage]);
+    let active = true;
+    void getOfflineStorageEstimate().then((est) => {
+      if (active) {
+        setStorageEstimate(est);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [downloadedList.length]);
 
   const handleCheckUpdates = useCallback(async () => {
     if (!isOnline || downloadedList.length === 0) return;
     setCheckingUpdates(true);
+    setActionFeedback(null);
     try {
-      const updates = await checkAvailablePackageUpdates(
+      const result = await checkAvailablePackageUpdatesWithStatus(
         downloadedList.map((p) => p.packageId)
       );
-      setUpdatesAvailable(updates);
+      setUpdatesAvailable(result.updates);
+      const updateCount = Object.keys(result.updates).length;
+      if (result.error) {
+        setActionFeedback({ type: "error", text: result.error });
+      } else if (updateCount > 0) {
+        setActionFeedback({
+          type: "success",
+          text: `برای ${toPersianNumber(updateCount)} بسته نسخه جدیدتر یافت شد.`,
+        });
+      } else {
+        setActionFeedback({
+          type: "success",
+          text: "همه بسته‌های دانلودشده به‌روز هستند.",
+        });
+      }
+    } catch {
+      setActionFeedback({
+        type: "error",
+        text: "بررسی به‌روزرسانی بسته‌ها با خطا مواجه شد. لطفاً دوباره تلاش کنید.",
+      });
     } finally {
       setCheckingUpdates(false);
     }
@@ -190,6 +231,7 @@ export function OfflineManagerClient() {
   const handleVerifyIntegrity = useCallback(async () => {
     if (downloadedList.length === 0) return;
     setVerifyingIntegrity(true);
+    setActionFeedback(null);
     try {
       const entries = await Promise.all(
         downloadedList.map(async (pkg) => {
@@ -198,6 +240,23 @@ export function OfflineManagerClient() {
         })
       );
       setIntegrityResults(Object.fromEntries(entries));
+      const failedCount = entries.filter(([, r]) => !r.ok).length;
+      if (failedCount > 0) {
+        setActionFeedback({
+          type: "error",
+          text: `${toPersianNumber(failedCount)} بسته دارای فایل ناقص است و نیاز به دانلود مجدد دارد.`,
+        });
+      } else {
+        setActionFeedback({
+          type: "success",
+          text: "سلامت تمام بسته‌های دانلودشده تایید شد.",
+        });
+      }
+    } catch {
+      setActionFeedback({
+        type: "error",
+        text: "بررسی سلامت فایل‌های آفلاین با خطا مواجه شد.",
+      });
     } finally {
       setVerifyingIntegrity(false);
     }
@@ -216,6 +275,16 @@ export function OfflineManagerClient() {
       return true;
     });
   }, [activeTab, catalog, searchQuery, selectedSubject]);
+
+  const paginatedCatalog = useMemo(
+    () => paginateArray(filteredCatalog, catalogPage, 12),
+    [filteredCatalog, catalogPage]
+  );
+
+  const paginatedDownloaded = useMemo(
+    () => paginateArray(downloadedList, downloadedPage, 12),
+    [downloadedList, downloadedPage]
+  );
 
   const storageSupported =
     capabilities.indexedDbSupported && capabilities.cacheStorageSupported;
@@ -316,6 +385,26 @@ export function OfflineManagerClient() {
         </div>
       )}
 
+      {actionFeedback && (
+        <div
+          role={actionFeedback.type === "error" ? "alert" : "status"}
+          className={`flex items-center justify-between gap-2 rounded-2xl border p-4 text-xs sm:text-sm ${
+            actionFeedback.type === "error"
+              ? "bg-red-50 border-red-200 text-[#DC2626]"
+              : "bg-emerald-50 border-emerald-200 text-emerald-900"
+          }`}
+        >
+          <span>{actionFeedback.text}</span>
+          <button
+            type="button"
+            onClick={() => setActionFeedback(null)}
+            className="text-xs font-semibold underline shrink-0"
+          >
+            بستن
+          </button>
+        </div>
+      )}
+
       {/* Storage & Status Summary */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="card-surface p-5 space-y-1.5">
@@ -366,7 +455,7 @@ export function OfflineManagerClient() {
       </section>
 
       {/* Outbox & Sync Queue Status */}
-      {(outboxItems.length > 0 || pendingAccountSyncCount > 0) && (
+      {(outboxItems.length > 0 || pendingAccountSyncCount > 0 || syncError) && (
         <section className="card-surface p-5 space-y-3 border-amber-200 bg-amber-50/40">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
@@ -375,10 +464,12 @@ export function OfflineManagerClient() {
                 <span>صف انتظار همگام‌سازی پس از اتصال</span>
               </h2>
               <p className="text-xs text-slate-600">
-                {outboxItems.length > 0 &&
-                  `${toPersianNumber(outboxItems.length)} گزارش خطای سؤال در صف ارسال خودکار است. `}
+                {outboxItems.filter((i) => !i.permanentlyFailed).length > 0 &&
+                  `${toPersianNumber(outboxItems.filter((i) => !i.permanentlyFailed).length)} گزارش خطای سؤال در صف ارسال خودکار است (به‌صورت محلی ذخیره شده، هنوز به سرور ارسال نشده). `}
+                {outboxItems.filter((i) => i.permanentlyFailed).length > 0 &&
+                  `${toPersianNumber(outboxItems.filter((i) => i.permanentlyFailed).length)} گزارش با خطای دائمی متوقف شده است. `}
                 {pendingAccountSyncCount > 0 &&
-                  `${toPersianNumber(pendingAccountSyncCount)} تغییر پیشرفت حساب دانش‌آموز در انتظار همگام‌سازی است.`}
+                  `${toPersianNumber(pendingAccountSyncCount)} تغییر پیشرفت حساب دانش‌آموز در این مرورگر ذخیره شده و منتظر همگام‌سازی با سرور است.`}
               </p>
             </div>
             <button
@@ -396,6 +487,60 @@ export function OfflineManagerClient() {
               <span>{isOnline ? "ارسال و همگام‌سازی اکنون" : "در انتظار اتصال اینترنت"}</span>
             </button>
           </div>
+
+          {syncError && (
+            <div
+              role="alert"
+              className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-[#DC2626]"
+            >
+              {syncError}
+            </div>
+          )}
+
+          {outboxItems.some((item) => item.lastError || item.permanentlyFailed) && (
+            <div className="space-y-2 pt-1">
+              {outboxItems
+                .filter((item) => item.lastError || item.permanentlyFailed)
+                .map((item) => (
+                  <div
+                    key={item.id}
+                    className={`rounded-xl border px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${
+                      item.permanentlyFailed
+                        ? "bg-red-50 border-red-200 text-[#DC2626]"
+                        : "bg-white border-amber-200 text-slate-700"
+                    }`}
+                  >
+                    <div className="space-y-0.5 min-w-0">
+                      <p className="font-semibold">
+                        گزارش سؤال{" "}
+                        <code dir="ltr" className="font-mono">
+                          {item.payload.questionId}
+                        </code>{" "}
+                        — {item.permanentlyFailed ? "ارسال متوقف‌شده" : `تلاش ${toPersianNumber(item.retryCount)}`}
+                      </p>
+                      {item.lastError && <p className="text-[11px]">{item.lastError}</p>}
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        disabled={!isOnline}
+                        onClick={() => void retryOutboxItem(item.id)}
+                        className="rounded-lg border border-blue-200 bg-[#EFF6FF] hover:bg-blue-100 disabled:opacity-50 px-2.5 py-1 text-[11px] font-semibold text-[#1E40AF]"
+                      >
+                        تلاش مجدد
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void dismissOutboxItem(item.id)}
+                        className="rounded-lg border border-slate-200 bg-white hover:bg-red-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:text-[#DC2626]"
+                      >
+                        حذف از صف
+                      </button>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -451,8 +596,9 @@ export function OfflineManagerClient() {
             </p>
           </div>
         ) : (
+          <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {downloadedList.map((pkg) => {
+            {paginatedDownloaded.items.map((pkg) => {
               const hasUpdate = Boolean(updatesAvailable[pkg.packageId]);
               const integrity = integrityResults[pkg.packageId];
               const isUpdating = Boolean(activeDownloads[pkg.packageId]);
@@ -552,18 +698,36 @@ export function OfflineManagerClient() {
               );
             })}
           </div>
+          <Pagination
+            variant="card"
+            currentPage={paginatedDownloaded.page}
+            totalPages={paginatedDownloaded.totalPages}
+            ariaLabel="صفحه‌بندی بسته‌های دانلودشده"
+            onPageChange={setDownloadedPage}
+          />
+          </div>
         )}
       </section>
 
       {/* Selective Package Browser */}
-      <section className="space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-            انتخاب و دانلود بسته‌های جدید
-          </h2>
-          <p className="text-xs text-slate-500">
-            فقط بسته‌هایی که انتخاب می‌کنید دانلود می‌شوند و هیچ بسته‌ای به‌صورت خودکار در پس‌زمینه دانلود نمی‌شود.
-          </p>
+      <section ref={catalogSectionRef} className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+              انتخاب و دانلود بسته‌های جدید
+            </h2>
+            <p className="text-xs text-slate-500">
+              فقط بسته‌هایی که انتخاب می‌کنید دانلود می‌شوند و هیچ بسته‌ای به‌صورت خودکار در پس‌زمینه دانلود نمی‌شود.
+            </p>
+          </div>
+          {filteredCatalog.length > 0 && (
+            <span className="text-xs font-medium text-slate-500">
+              {toPersianNumber(filteredCatalog.length)} بسته موجود
+              {paginatedCatalog.totalPages > 1
+                ? ` · صفحه ${toPersianNumber(paginatedCatalog.page)} از ${toPersianNumber(paginatedCatalog.totalPages)}`
+                : ""}
+            </span>
+          )}
         </div>
 
         <div className="card-surface p-4 sm:p-5 space-y-4">
@@ -571,7 +735,10 @@ export function OfflineManagerClient() {
             <div className="inline-flex rounded-xl bg-slate-100 p-1">
               <button
                 type="button"
-                onClick={() => setActiveTab("practice")}
+                onClick={() => {
+                  setActiveTab("practice");
+                  setCatalogPage(1);
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   activeTab === "practice"
                     ? "bg-white text-[#1E40AF] shadow-sm"
@@ -583,7 +750,10 @@ export function OfflineManagerClient() {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveTab("konkur")}
+                onClick={() => {
+                  setActiveTab("konkur");
+                  setCatalogPage(1);
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   activeTab === "konkur"
                     ? "bg-white text-[#1E40AF] shadow-sm"
@@ -600,7 +770,10 @@ export function OfflineManagerClient() {
                 <div className="w-48">
                   <Dropdown
                     value={selectedSubject}
-                    onChange={setSelectedSubject}
+                    onChange={(val) => {
+                      setSelectedSubject(val);
+                      setCatalogPage(1);
+                    }}
                     options={SUBJECT_FILTER_OPTIONS}
                     ariaLabel="فیلتر بر اساس درس"
                   />
@@ -615,11 +788,27 @@ export function OfflineManagerClient() {
                 <input
                   type="search"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCatalogPage(1);
+                  }}
                   placeholder="جستجوی بسته یا سال..."
                   aria-label="جستجوی بسته"
-                  className="w-full rounded-xl border border-slate-200 bg-white pr-9 pl-3 py-2 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="search-input-custom-clear w-full rounded-xl border border-slate-200 bg-white pr-9 pl-9 py-2 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setCatalogPage(1);
+                    }}
+                    aria-label="پاک کردن جستجوی بسته"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -629,8 +818,9 @@ export function OfflineManagerClient() {
               بسته‌ای مطابق فیلتر انتخابی یافت نشد.
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {filteredCatalog.map((item) => {
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {paginatedCatalog.items.map((item) => {
                 const stored = downloadedPackages[item.packageId];
                 const progress = activeDownloads[item.packageId];
                 const error = downloadErrors[item.packageId];
@@ -727,6 +917,21 @@ export function OfflineManagerClient() {
                   </div>
                 );
               })}
+              </div>
+
+              <Pagination
+                variant="inline"
+                currentPage={paginatedCatalog.page}
+                totalPages={paginatedCatalog.totalPages}
+                ariaLabel="صفحه‌بندی بسته‌های قابل دانلود"
+                onPageChange={(nextPage) => {
+                  setCatalogPage(nextPage);
+                  catalogSectionRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+              />
             </div>
           )}
         </div>
@@ -737,8 +942,13 @@ export function OfflineManagerClient() {
         onClose={() => setConfirmRemoveId(null)}
         onConfirm={() => {
           if (confirmRemoveId) {
-            void removeDownloadedPackage(confirmRemoveId);
+            const targetId = confirmRemoveId;
             setConfirmRemoveId(null);
+            void removeDownloadedPackage(targetId).then((res) => {
+              if (!res.ok && res.error) {
+                setActionFeedback({ type: "error", text: res.error });
+              }
+            });
           }
         }}
         title="حذف بسته از حافظه آفلاین"

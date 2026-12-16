@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { resolveQuizPackageMetadata } from "@/data/curriculum";
 import { hasPackageQuestions } from "@/data/registry";
+import {
+  buildPublicErrorPayload,
+  classifyUnexpectedError,
+  createRequestId,
+} from "@/lib/app-errors";
+import { logError } from "@/lib/logger";
 import { getPackageQuestionsWithOverrides } from "@/lib/question-bank";
 import {
   collectPackageImageUrls,
@@ -15,13 +21,18 @@ export async function GET(
   request: Request,
   context: { params: Promise<{ packageId: string }> }
 ) {
+  let cleanId = "";
   try {
     const { packageId } = await context.params;
-    const cleanId = typeof packageId === "string" ? packageId.trim() : "";
+    cleanId = typeof packageId === "string" ? packageId.trim() : "";
 
     if (!cleanId || !hasPackageQuestions(cleanId)) {
       return NextResponse.json(
-        { ok: false, error: "بسته آموزشی مورد نظر یافت نشد." },
+        buildPublicErrorPayload({
+          error: "بسته آموزشی مورد نظر یافت نشد.",
+          status: 404,
+          code: "NOT_FOUND",
+        }),
         { status: 404, headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -29,7 +40,11 @@ export async function GET(
     const questions = await getPackageQuestionsWithOverrides(cleanId);
     if (!questions || questions.length === 0) {
       return NextResponse.json(
-        { ok: false, error: "سؤال‌های این بسته هنوز آماده نیست." },
+        buildPublicErrorPayload({
+          error: "سؤال‌های این بسته هنوز آماده نیست.",
+          status: 404,
+          code: "NOT_FOUND",
+        }),
         { status: 404, headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -80,10 +95,30 @@ export async function GET(
     return NextResponse.json(payload, {
       headers: { "Cache-Control": "no-store" },
     });
-  } catch {
+  } catch (err) {
+    const requestId = createRequestId();
+    const classified = classifyUnexpectedError(err, {
+      fallbackMessage: "خطا در آماده‌سازی بسته آفلاین. لطفاً دوباره تلاش کنید.",
+      resourceId: cleanId || undefined,
+    });
+    logError("offline", "get_offline_package", {
+      requestId,
+      errorCode: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      resourceId: cleanId || undefined,
+      error: err,
+    });
     return NextResponse.json(
-      { ok: false, error: "خطا در آماده‌سازی بسته آفلاین." },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      buildPublicErrorPayload({
+        error: classified.userMessage,
+        status: classified.status,
+        code: classified.code,
+        category: classified.category,
+        retryable: classified.retryable,
+        requestId,
+      }),
+      { status: classified.status, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

@@ -1,4 +1,10 @@
 import {
+  ClientRequestTimeoutError,
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+} from "./client-api";
+import {
   OFFLINE_CACHE_NAMES,
   OFFLINE_CORE_ICON_URLS,
   OFFLINE_CORE_SHELL_ROUTES,
@@ -119,10 +125,13 @@ async function fetchAndCacheExactUrl(
 
   let res: Response;
   try {
-    res = await fetch(url, { cache: "no-store", signal });
+    res = await fetchWithTimeout(url, { cache: "no-store", signal, timeoutMs: 20_000 });
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
       throw err;
+    }
+    if (err instanceof ClientRequestTimeoutError) {
+      throw new Error(`مهلت دریافت فایل (${url}) به پایان رسید. لطفاً اتصال اینترنت را بررسی کنید.`);
     }
     throw new Error(`خطا در دریافت فایل مورد نیاز (${url}). لطفاً اتصال اینترنت را بررسی کنید.`);
   }
@@ -199,9 +208,10 @@ export async function ensureOfflineAppShellCached(
     let manifestAssets: string[] = [...OFFLINE_CORE_ICON_URLS];
     let coreRoutes: string[] = [...OFFLINE_CORE_SHELL_ROUTES];
 
-    const manifestRes = await fetch("/api/offline/app-shell", {
+    const manifestRes = await fetchWithTimeout("/api/offline/app-shell", {
       cache: "no-store",
       signal,
+      timeoutMs: 15_000,
     });
     if (manifestRes.ok) {
       const manifest = (await manifestRes.json()) as Partial<OfflineAppShellManifest>;
@@ -224,7 +234,11 @@ export async function ensureOfflineAppShellCached(
       if (signal?.aborted) {
         throw new DOMException("Aborted", "AbortError");
       }
-      const routeRes = await fetch(routeUrl, { cache: "no-store", signal });
+      const routeRes = await fetchWithTimeout(routeUrl, {
+        cache: "no-store",
+        signal,
+        timeoutMs: 20_000,
+      });
       if (!routeRes.ok) {
         if (routeUrl === "/offline/quiz" || routeUrl === "/offline") {
           throw new Error(`پوسته آفلاین برنامه در دسترس نیست (${routeUrl}).`);
@@ -357,18 +371,20 @@ export async function downloadPackageForOffline(
     }
 
     reportProgress("package", 1, 3);
-    const pkgRes = await fetch(`/api/offline/packages/${encodeURIComponent(packageId)}`, {
+    const pkgRes = await fetchWithTimeout(`/api/offline/packages/${encodeURIComponent(packageId)}`, {
       cache: "no-store",
       signal,
+      timeoutMs: 25_000,
     });
 
     if (!pkgRes.ok) {
-      const errBody = (await pkgRes.json().catch(() => null)) as {
-        error?: string;
-      } | null;
+      const parsedErr = await parseApiErrorResponse(
+        pkgRes,
+        "دریافت اطلاعات بسته از سرور ناموفق بود."
+      );
       return {
         ok: false,
-        error: errBody?.error || "دریافت اطلاعات بسته از سرور ناموفق بود.",
+        error: parsedErr.message,
       };
     }
 
@@ -516,10 +532,18 @@ export async function downloadPackageForOffline(
       return { ok: false, error: err.message };
     }
 
+    if (err instanceof ClientRequestTimeoutError) {
+      return { ok: false, error: err.message };
+    }
+
+    const described = describeClientFetchException(
+      err,
+      "ارتباط با سرور هنگام دانلود بسته قطع شد. دانلود کامل نشد و نسخه ناقصی ذخیره نگردید."
+    );
     const message =
       err instanceof Error && err.message && /[\u0600-\u06FF]/.test(err.message)
         ? err.message
-        : "ارتباط با سرور هنگام دانلود بسته قطع شد. دانلود کامل نشد و نسخه ناقصی ذخیره نگردید.";
+        : described.message;
     return { ok: false, error: message };
   }
 }
@@ -596,39 +620,75 @@ export async function removeOfflinePackage(packageId: string): Promise<void> {
   dispatchOfflinePackagesUpdated({ packageId, action: "removed" });
 }
 
-export async function checkAvailablePackageUpdates(
+export interface CheckPackageUpdatesResult {
+  updates: Record<string, boolean>;
+  checkedCount: number;
+  failedCount: number;
+  error?: string;
+}
+
+export async function checkAvailablePackageUpdatesWithStatus(
   packageIds: readonly string[]
-): Promise<Record<string, boolean>> {
-  if (
-    packageIds.length === 0 ||
-    (typeof navigator !== "undefined" && navigator.onLine === false)
-  ) {
-    return {};
+): Promise<CheckPackageUpdatesResult> {
+  if (packageIds.length === 0) {
+    return { updates: {}, checkedCount: 0, failedCount: 0 };
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return {
+      updates: {},
+      checkedCount: 0,
+      failedCount: packageIds.length,
+      error: "برای بررسی به‌روزرسانی بسته‌ها باید به اینترنت متصل باشید.",
+    };
   }
 
   const stored = await idbGetAllPackages();
   const byId = new Map(stored.map((p) => [p.packageId, p]));
   const updates: Record<string, boolean> = {};
+  let checkedCount = 0;
+  let failedCount = 0;
 
   await Promise.all(
     packageIds.map(async (packageId) => {
       const localPkg = byId.get(packageId);
       if (!isOfflinePackageReady(localPkg)) return;
       try {
-        const res = await fetch(
+        const res = await fetchWithTimeout(
           `/api/offline/packages/${encodeURIComponent(packageId)}?metaOnly=1`,
-          { cache: "no-store" }
+          { cache: "no-store", timeoutMs: 12_000 }
         );
-        if (!res.ok) return;
-        const remote = (await res.json()) as Partial<OfflinePackageMeta>;
-        if (typeof remote.version === "string" && remote.version !== localPkg.version) {
+        if (!res.ok) {
+          failedCount += 1;
+          return;
+        }
+        const remote = (await res.json().catch(() => null)) as Partial<OfflinePackageMeta> | null;
+        if (!remote || typeof remote.version !== "string") {
+          failedCount += 1;
+          return;
+        }
+        checkedCount += 1;
+        if (remote.version !== localPkg.version) {
           updates[packageId] = true;
         }
       } catch {
-        // Ignore transient network errors during update checks
+        failedCount += 1;
       }
     })
   );
 
-  return updates;
+  const error =
+    failedCount > 0 && checkedCount === 0
+      ? "بررسی به‌روزرسانی بسته‌ها ناموفق بود. لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید."
+      : failedCount > 0
+        ? `بررسی به‌روزرسانی برای ${failedCount} بسته ناموفق بود.`
+        : undefined;
+
+  return { updates, checkedCount, failedCount, ...(error ? { error } : {}) };
+}
+
+export async function checkAvailablePackageUpdates(
+  packageIds: readonly string[]
+): Promise<Record<string, boolean>> {
+  const res = await checkAvailablePackageUpdatesWithStatus(packageIds);
+  return res.updates;
 }

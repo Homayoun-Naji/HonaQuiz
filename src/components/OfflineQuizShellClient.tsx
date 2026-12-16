@@ -32,53 +32,64 @@ export function OfflineQuizShellClient() {
     let active = true;
 
     async function load() {
-      const currentPathname =
-        typeof window !== "undefined"
-          ? window.location.pathname
-          : pathnameFromHook || "";
-      const parsed = parseQuizRoutePathname(currentPathname);
+      try {
+        const currentPathname =
+          typeof window !== "undefined"
+            ? window.location.pathname
+            : pathnameFromHook || "";
+        const parsed = parseQuizRoutePathname(currentPathname);
 
-      if (!parsed) {
+        if (!parsed) {
+          if (active) {
+            setLoadState({
+              status: "unavailable",
+              packageId: null,
+              reason:
+                "مسیر آزمون مشخص نیست. می‌توانید یکی از بسته‌های دانلودشده خود را از مدیریت آفلاین باز کنید.",
+            });
+          }
+          return;
+        }
+
+        const stored = await getStoredOfflinePackage(parsed.packageId);
+        if (!isOfflinePackageReady(stored)) {
+          if (active) {
+            setLoadState({
+              status: "unavailable",
+              packageId: parsed.packageId,
+              reason:
+                "این بسته هنوز برای مطالعه آفلاین دانلود نشده یا دانلود آن کامل نبوده است.",
+            });
+          }
+          return;
+        }
+
+        const integrity = await verifyOfflinePackageIntegrity(parsed.packageId);
+        if (!integrity.ok) {
+          if (active) {
+            setLoadState({
+              status: "unavailable",
+              packageId: parsed.packageId,
+              reason:
+                integrity.reason ||
+                "برخی فایل‌های مورد نیاز این بسته در حافظه آفلاین مرورگر یافت نشد.",
+            });
+          }
+          return;
+        }
+
+        if (active) {
+          setLoadState({ status: "ready", pkg: stored, isReview: parsed.isReview });
+        }
+      } catch {
         if (active) {
           setLoadState({
             status: "unavailable",
             packageId: null,
             reason:
-              "مسیر آزمون مشخص نیست. می‌توانید یکی از بسته‌های دانلودشده خود را از مدیریت آفلاین باز کنید.",
+              "دسترسی به حافظه آفلاین مرورگر با خطا مواجه شد. لطفاً صفحه را تازه‌سازی کنید یا وضعیت مرور خصوصی را بررسی نمایید.",
           });
         }
-        return;
-      }
-
-      const stored = await getStoredOfflinePackage(parsed.packageId);
-      if (!isOfflinePackageReady(stored)) {
-        if (active) {
-          setLoadState({
-            status: "unavailable",
-            packageId: parsed.packageId,
-            reason:
-              "این بسته هنوز برای مطالعه آفلاین دانلود نشده یا دانلود آن کامل نبوده است.",
-          });
-        }
-        return;
-      }
-
-      const integrity = await verifyOfflinePackageIntegrity(parsed.packageId);
-      if (!integrity.ok) {
-        if (active) {
-          setLoadState({
-            status: "unavailable",
-            packageId: parsed.packageId,
-            reason:
-              integrity.reason ||
-              "برخی فایل‌های مورد نیاز این بسته در حافظه آفلاین مرورگر یافت نشد.",
-          });
-        }
-        return;
-      }
-
-      if (active) {
-        setLoadState({ status: "ready", pkg: stored, isReview: parsed.isReview });
       }
     }
 

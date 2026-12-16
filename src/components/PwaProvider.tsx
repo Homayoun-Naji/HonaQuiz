@@ -15,6 +15,8 @@ import {
   OFFLINE_OUTBOX_UPDATED_EVENT,
   flushOfflineOutbox,
   listOfflineOutboxItems,
+  removeOfflineOutboxItem,
+  retryOfflineOutboxItem,
 } from "@/lib/offline-outbox";
 import {
   OFFLINE_PACKAGES_UPDATED_EVENT,
@@ -51,9 +53,11 @@ interface PwaContextValue {
   promptInstall: () => Promise<"accepted" | "dismissed" | "unavailable">;
   startPackageDownload: (packageId: string) => Promise<DownloadPackageOutcome>;
   cancelPackageDownload: (packageId: string) => void;
-  removeDownloadedPackage: (packageId: string) => Promise<void>;
+  removeDownloadedPackage: (packageId: string) => Promise<{ ok: boolean; error?: string }>;
   refreshOfflinePackages: () => Promise<void>;
   flushOutboxNow: () => Promise<void>;
+  retryOutboxItem: (id: string) => Promise<void>;
+  dismissOutboxItem: (id: string) => Promise<void>;
 }
 
 const DEFAULT_CAPABILITIES: OfflineBrowserCapabilities = {
@@ -86,9 +90,14 @@ export function usePwa(): PwaContextValue {
         error: "مدیریت آفلاین در دسترس نیست.",
       }),
       cancelPackageDownload: () => {},
-      removeDownloadedPackage: async () => {},
+      removeDownloadedPackage: async () => ({
+        ok: false,
+        error: "مدیریت آفلاین در دسترس نیست.",
+      }),
       refreshOfflinePackages: async () => {},
       flushOutboxNow: async () => {},
+      retryOutboxItem: async () => {},
+      dismissOutboxItem: async () => {},
     };
   }
   return ctx;
@@ -119,6 +128,9 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     new Map()
   );
   const retryTimerRef = useRef<number | null>(null);
+  const scheduleOutboxRetryRef = useRef<(nextRetryAt: number | null) => void>(
+    () => {}
+  );
 
   const refreshOfflinePackages = useCallback(async () => {
     const all = await listStoredOfflinePackages();
@@ -150,13 +162,17 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
         void flushOfflineOutbox().then((res) => {
           void refreshOutbox();
           if (res.remainingCount > 0 && res.nextRetryAt) {
-            scheduleOutboxRetry(res.nextRetryAt);
+            scheduleOutboxRetryRef.current(res.nextRetryAt);
           }
         });
       }, delayMs);
     },
     [refreshOutbox]
   );
+
+  useEffect(() => {
+    scheduleOutboxRetryRef.current = scheduleOutboxRetry;
+  }, [scheduleOutboxRetry]);
 
   const flushOutboxNow = useCallback(async () => {
     const res = await flushOfflineOutbox({ force: true });
@@ -166,19 +182,40 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     }
   }, [refreshOutbox, scheduleOutboxRetry]);
 
+  const retryOutboxItem = useCallback(
+    async (id: string) => {
+      const res = await retryOfflineOutboxItem(id);
+      await refreshOutbox();
+      if (res.remainingCount > 0 && res.nextRetryAt) {
+        scheduleOutboxRetry(res.nextRetryAt);
+      }
+    },
+    [refreshOutbox, scheduleOutboxRetry]
+  );
+
+  const dismissOutboxItem = useCallback(
+    async (id: string) => {
+      await removeOfflineOutboxItem(id);
+      await refreshOutbox();
+    },
+    [refreshOutbox]
+  );
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    setCapabilities(detectOfflineBrowserCapabilities());
-    setIsOnline(typeof navigator !== "undefined" ? navigator.onLine : true);
+    const initTimer = window.setTimeout(() => {
+      setCapabilities(detectOfflineBrowserCapabilities());
+      setIsOnline(typeof navigator !== "undefined" ? navigator.onLine : true);
 
-    const standaloneMatch =
-      window.matchMedia?.("(display-mode: standalone)").matches ||
-      Boolean((navigator as { standalone?: boolean }).standalone);
-    setIsInstalled(standaloneMatch);
+      const standaloneMatch =
+        window.matchMedia?.("(display-mode: standalone)").matches ||
+        Boolean((navigator as { standalone?: boolean }).standalone);
+      setIsInstalled(standaloneMatch);
+    }, 0);
 
-    void refreshOfflinePackages();
-    void refreshOutbox();
+    void Promise.resolve().then(() => refreshOfflinePackages());
+    void Promise.resolve().then(() => refreshOutbox());
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
@@ -257,6 +294,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     }
 
     return () => {
+      window.clearTimeout(initTimer);
       if (retryTimerRef.current !== null) {
         window.clearTimeout(retryTimerRef.current);
       }
@@ -357,15 +395,25 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const removeDownloadedPackage = useCallback(
-    async (packageId: string) => {
+    async (packageId: string): Promise<{ ok: boolean; error?: string }> => {
       cancelPackageDownload(packageId);
-      await removeOfflinePackage(packageId);
-      setDownloadErrors((prev) => {
-        const next = { ...prev };
-        delete next[packageId];
-        return next;
-      });
-      await refreshOfflinePackages();
+      try {
+        await removeOfflinePackage(packageId);
+        setDownloadErrors((prev) => {
+          const next = { ...prev };
+          delete next[packageId];
+          return next;
+        });
+        await refreshOfflinePackages();
+        return { ok: true };
+      } catch (err) {
+        const message =
+          err instanceof Error && /[\u0600-\u06FF]/.test(err.message)
+            ? err.message
+            : "حذف بسته از حافظه آفلاین مرورگر ناموفق بود.";
+        setDownloadErrors((prev) => ({ ...prev, [packageId]: message }));
+        return { ok: false, error: message };
+      }
     },
     [cancelPackageDownload, refreshOfflinePackages]
   );
@@ -388,11 +436,14 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
       removeDownloadedPackage,
       refreshOfflinePackages,
       flushOutboxNow,
+      retryOutboxItem,
+      dismissOutboxItem,
     }),
     [
       activeDownloads,
       cancelPackageDownload,
       capabilities,
+      dismissOutboxItem,
       downloadErrors,
       downloadedPackages,
       flushOutboxNow,
@@ -403,6 +454,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
       promptInstall,
       refreshOfflinePackages,
       removeDownloadedPackage,
+      retryOutboxItem,
       startPackageDownload,
       swError,
       swReady,

@@ -86,11 +86,14 @@ export interface OfflineReportOutboxPayload {
 export interface OfflineOutboxItem {
   id: string;
   kind: "report";
+  ownerId?: string;
   payload: OfflineReportOutboxPayload;
   createdAt: string;
   retryCount: number;
   nextRetryAt: number;
   lastError: string | null;
+  permanentlyFailed?: boolean;
+  failureStatus?: number;
 }
 
 export interface OfflineIntegrityReport {

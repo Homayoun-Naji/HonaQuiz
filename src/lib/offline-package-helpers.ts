@@ -155,7 +155,9 @@ export function validateOfflinePackagePayload(
       categoryTitle:
         typeof candidate.categoryTitle === "string" ? candidate.categoryTitle : "",
       backHref:
-        typeof candidate.backHref === "string" && candidate.backHref.startsWith("/")
+        typeof candidate.backHref === "string" &&
+        candidate.backHref.startsWith("/") &&
+        !candidate.backHref.startsWith("//")
           ? candidate.backHref
           : "/subjects",
       kind: candidate.kind === "konkur" ? "konkur" : "practice",
