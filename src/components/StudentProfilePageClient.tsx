@@ -56,6 +56,9 @@ export function StudentProfilePageClient() {
     syncState,
     lastSyncedAt,
     syncError,
+    syncNeedsReauth,
+    authActionError,
+    clearAuthActionError,
     syncNow,
     signInWithGoogle,
     signOutStudent,
@@ -119,13 +122,13 @@ export function StudentProfilePageClient() {
             </p>
           </div>
 
-          {authErrorMessage && (
+          {(authErrorMessage || authActionError) && (
             <div
               role="alert"
               className="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-[#DC2626]"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{authErrorMessage}</span>
+              <span>{authActionError || authErrorMessage}</span>
             </div>
           )}
 
@@ -187,13 +190,24 @@ export function StudentProfilePageClient() {
         </div>
       </div>
 
-      {authErrorMessage && (
+      {(authErrorMessage || authActionError) && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-[#DC2626]"
+          className="flex items-start justify-between gap-2 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-[#DC2626]"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{authErrorMessage}</span>
+          <div className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{authActionError || authErrorMessage}</span>
+          </div>
+          {authActionError && (
+            <button
+              type="button"
+              onClick={clearAuthActionError}
+              className="shrink-0 text-[11px] font-semibold underline hover:no-underline"
+            >
+              بستن
+            </button>
+          )}
         </div>
       )}
 
@@ -268,9 +282,32 @@ export function StudentProfilePageClient() {
         </div>
 
         {syncError && (
-          <p className="text-xs text-[#DC2626] bg-red-50 border border-red-200 rounded-xl p-3">
-            {syncError}
-          </p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#DC2626] bg-red-50 border border-red-200 rounded-xl p-3"
+          >
+            <span>{syncError}</span>
+            {syncNeedsReauth ? (
+              <button
+                type="button"
+                onClick={() => void signInWithGoogle("/profile")}
+                className="shrink-0 rounded-lg bg-[#2563EB] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1E40AF]"
+              >
+                ورود مجدد با گوگل
+              </button>
+            ) : (
+              user.profileCompleted && (
+                <button
+                  type="button"
+                  disabled={syncState === "syncing"}
+                  onClick={() => void syncNow()}
+                  className="shrink-0 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#DC2626] hover:bg-red-100 disabled:opacity-50"
+                >
+                  تلاش مجدد
+                </button>
+              )
+            )}
+          </div>
         )}
 
         <div className="grid grid-cols-3 gap-3 text-center">

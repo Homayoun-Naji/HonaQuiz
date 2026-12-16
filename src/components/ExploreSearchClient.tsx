@@ -6,8 +6,6 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
   Filter,
   Flag,
   Image as ImageIcon,
@@ -20,6 +18,7 @@ import {
 import { QuestionCardContent } from "@/components/QuestionCardContent";
 import { QuestionReportModal } from "@/components/QuestionReportModal";
 import { Dropdown, type DropdownOption } from "@/components/ui/Dropdown";
+import { Pagination } from "@/components/ui/Pagination";
 import {
   formatOfficialExamBadge,
   GRADE_LABELS,
@@ -34,6 +33,11 @@ import {
   type QuestionSearchFilters,
 } from "@/lib/question-search";
 import type { PublicSearchResponsePayload } from "@/lib/question-search-service";
+import {
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+} from "@/lib/client-api";
 import type { Grade, Question, QuestionType, SubjectSlug } from "@/types/quiz";
 
 interface ExploreSearchClientProps {
@@ -74,21 +78,6 @@ function buildSearchQueryString(filters: QuestionSearchFilters): string {
 function formatGradesLabel(grades: readonly Grade[]): string {
   if (grades.length === 0) return "";
   return `پایه ${grades.map((g) => GRADE_LABELS[g]).join("، ")}`;
-}
-
-function buildPageNumbers(currentPage: number, totalPages: number): Array<number | "ellipsis"> {
-  if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-  const pages: Array<number | "ellipsis"> = [1];
-  const start = Math.max(2, currentPage - 1);
-  const end = Math.min(totalPages - 1, currentPage + 1);
-
-  if (start > 2) pages.push("ellipsis");
-  for (let p = start; p <= end; p++) pages.push(p);
-  if (end < totalPages - 1) pages.push("ellipsis");
-  pages.push(totalPages);
-  return pages;
 }
 
 export function ExploreSearchClient({
@@ -143,17 +132,31 @@ export function ExploreSearchClient({
         params.set("limit", String(nextFilters.limit));
         if (nextFilters.page > 1) params.set("page", String(nextFilters.page));
 
-        const res = await fetch(`/api/questions/search?${params.toString()}`, {
-          signal: controller.signal,
-        });
-        const payload = (await res.json().catch(() => ({}))) as Partial<
-          PublicSearchResponsePayload & { ok?: boolean; error?: string }
-        >;
+        const res = await fetchWithTimeout(
+          `/api/questions/search?${params.toString()}`,
+          {
+            signal: controller.signal,
+            timeoutMs: 15_000,
+          }
+        );
 
         if (reqId !== requestSeqRef.current) return;
 
-        if (!res.ok || !payload.ok) {
-          setError(payload.error || "خطا در جستجوی بانک سوالات.");
+        if (!res.ok) {
+          const parsed = await parseApiErrorResponse(
+            res,
+            "خطا در جستجوی بانک سوالات."
+          );
+          setError(parsed.message);
+          return;
+        }
+
+        const payload = (await res.json().catch(() => null)) as Partial<
+          PublicSearchResponsePayload & { ok?: boolean }
+        > | null;
+
+        if (!payload || !payload.ok) {
+          setError("پاسخ سرور در جستجوی سوالات معتبر نبود. لطفاً دوباره تلاش کنید.");
           return;
         }
 
@@ -184,7 +187,12 @@ export function ExploreSearchClient({
           return;
         }
         if (reqId === requestSeqRef.current) {
-          setError("خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
+          setError(
+            describeClientFetchException(
+              err,
+              "خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید."
+            ).message
+          );
         }
       } finally {
         if (reqId === requestSeqRef.current) {
@@ -224,14 +232,17 @@ export function ExploreSearchClient({
     };
   }, []);
 
-  function applyFilterUpdate(
-    updater: (prev: QuestionSearchFilters) => QuestionSearchFilters,
-    options?: { scrollToResults?: boolean }
-  ) {
-    const nextFilters = updater({ ...filters, q: queryInput.trim() });
-    setFilters(nextFilters);
-    void fetchSearchResults(nextFilters, options);
-  }
+  const applyFilterUpdate = useCallback(
+    (
+      updater: (prev: QuestionSearchFilters) => QuestionSearchFilters,
+      options?: { scrollToResults?: boolean }
+    ) => {
+      const nextFilters = updater({ ...filters, q: queryInput.trim() });
+      setFilters(nextFilters);
+      void fetchSearchResults(nextFilters, options);
+    },
+    [fetchSearchResults, filters, queryInput]
+  );
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -262,7 +273,7 @@ export function ExploreSearchClient({
     });
 
     try {
-      const res = await fetch("/api/questions/attempt", {
+      const res = await fetchWithTimeout("/api/questions/attempt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -270,15 +281,26 @@ export function ExploreSearchClient({
           packageId: item.primaryPackageId,
           selectedIndex: optionIdx,
         }),
+        timeoutMs: 12_000,
       });
-      const payload = (await res.json().catch(() => ({}))) as Partial<
-        QuestionAttemptReveal & { ok?: boolean; error?: string }
-      >;
 
-      if (!res.ok || !payload.ok || payload.correctIndex === undefined) {
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(res, "خطا در بررسی پاسخ سؤال.");
         setAttemptErrorByQuestionId((prev) => ({
           ...prev,
-          [item.id]: payload.error || "خطا در بررسی پاسخ سؤال.",
+          [item.id]: parsed.message,
+        }));
+        return;
+      }
+
+      const payload = (await res.json().catch(() => null)) as Partial<
+        QuestionAttemptReveal & { ok?: boolean }
+      > | null;
+
+      if (!payload || !payload.ok || payload.correctIndex === undefined) {
+        setAttemptErrorByQuestionId((prev) => ({
+          ...prev,
+          [item.id]: "پاسخ سرور برای بررسی گزینه معتبر نبود. لطفاً دوباره تلاش کنید.",
         }));
         return;
       }
@@ -295,10 +317,13 @@ export function ExploreSearchClient({
           explanationImages: payload.explanationImages ?? [],
         },
       }));
-    } catch {
+    } catch (err) {
       setAttemptErrorByQuestionId((prev) => ({
         ...prev,
-        [item.id]: "خطا در ارتباط با سرور برای بررسی پاسخ.",
+        [item.id]: describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور برای بررسی پاسخ."
+        ).message,
       }));
     } finally {
       setCheckingQuestionId((prev) => (prev === item.id ? null : prev));
@@ -390,85 +415,47 @@ export function ExploreSearchClient({
   }, [filters.type, data.facets.examSessions]);
 
   const activeFilterChips = useMemo(() => {
-    const chips: Array<{ key: string; label: string; onClear: () => void }> = [];
+    const chips: Array<{ key: string; label: string }> = [];
     if (filters.q.trim()) {
       chips.push({
         key: "q",
         label: `جستجو: «${filters.q.trim()}»`,
-        onClear: () => {
-          setQueryInput("");
-          applyFilterUpdate((prev) => ({ ...prev, q: "", page: 1 }));
-        },
       });
     }
     if (filters.subject) {
       chips.push({
         key: "subject",
         label: `درس: ${SUBJECT_NAME_MAP.get(filters.subject) ?? filters.subject}`,
-        onClear: () =>
-          applyFilterUpdate((prev) => ({
-            ...prev,
-            subject: "",
-            chapter: "",
-            topic: "",
-            page: 1,
-          })),
       });
     }
     if (filters.grade !== null) {
       chips.push({
         key: "grade",
         label: `پایه ${GRADE_LABELS[filters.grade]}`,
-        onClear: () =>
-          applyFilterUpdate((prev) => ({
-            ...prev,
-            grade: null,
-            chapter: "",
-            topic: "",
-            page: 1,
-          })),
       });
     }
     if (filters.type) {
       chips.push({
         key: "type",
         label: filters.type === "official" ? "سراسری (کنکور)" : "تألیفی",
-        onClear: () =>
-          applyFilterUpdate((prev) => ({ ...prev, type: "", page: 1 })),
       });
     }
     if (filters.chapter) {
       chips.push({
         key: "chapter",
         label: `فصل: ${filters.chapter}`,
-        onClear: () =>
-          applyFilterUpdate((prev) => ({
-            ...prev,
-            chapter: "",
-            topic: "",
-            page: 1,
-          })),
       });
     }
     if (filters.topic) {
       chips.push({
         key: "topic",
         label: `مبحث: ${filters.topic}`,
-        onClear: () =>
-          applyFilterUpdate((prev) => ({ ...prev, topic: "", page: 1 })),
       });
     }
     if (filters.examYear !== null) {
       chips.push({
         key: "examYear",
         label: `سال ${toPersianNumber(filters.examYear)}`,
-        onClear: () =>
-          applyFilterUpdate((prev) => ({
-            ...prev,
-            examYear: null,
-            examSession: "",
-            page: 1,
-          })),
       });
     }
     if (filters.examSession) {
@@ -479,28 +466,76 @@ export function ExploreSearchClient({
       chips.push({
         key: "examSession",
         label: `نوبت: ${label}`,
-        onClear: () =>
-          applyFilterUpdate((prev) => ({ ...prev, examSession: "", page: 1 })),
       });
     }
     if (filters.hasImage === true) {
       chips.push({
         key: "hasImage",
         label: "دارای تصویر",
-        onClear: () =>
-          applyFilterUpdate((prev) => ({ ...prev, hasImage: null, page: 1 })),
       });
     }
     return chips;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters]);
+
+  function handleClearFilterChip(key: string) {
+    switch (key) {
+      case "q":
+        setQueryInput("");
+        applyFilterUpdate((prev) => ({ ...prev, q: "", page: 1 }));
+        break;
+      case "subject":
+        applyFilterUpdate((prev) => ({
+          ...prev,
+          subject: "",
+          chapter: "",
+          topic: "",
+          page: 1,
+        }));
+        break;
+      case "grade":
+        applyFilterUpdate((prev) => ({
+          ...prev,
+          grade: null,
+          chapter: "",
+          topic: "",
+          page: 1,
+        }));
+        break;
+      case "type":
+        applyFilterUpdate((prev) => ({ ...prev, type: "", page: 1 }));
+        break;
+      case "chapter":
+        applyFilterUpdate((prev) => ({
+          ...prev,
+          chapter: "",
+          topic: "",
+          page: 1,
+        }));
+        break;
+      case "topic":
+        applyFilterUpdate((prev) => ({ ...prev, topic: "", page: 1 }));
+        break;
+      case "examYear":
+        applyFilterUpdate((prev) => ({
+          ...prev,
+          examYear: null,
+          examSession: "",
+          page: 1,
+        }));
+        break;
+      case "examSession":
+        applyFilterUpdate((prev) => ({ ...prev, examSession: "", page: 1 }));
+        break;
+      case "hasImage":
+        applyFilterUpdate((prev) => ({ ...prev, hasImage: null, page: 1 }));
+        break;
+      default:
+        break;
+    }
+  }
 
   const startItem = data.total === 0 ? 0 : (data.page - 1) * data.limit + 1;
   const endItem = Math.min(data.total, data.page * data.limit);
-  const pageNumbers = useMemo(
-    () => buildPageNumbers(data.page, data.totalPages),
-    [data.page, data.totalPages]
-  );
 
   return (
     <div className="space-y-6">
@@ -534,7 +569,7 @@ export function ExploreSearchClient({
               placeholder="جستجو در صورت سؤال، گزینه‌ها، فصل، مبحث یا سال کنکور (مثلاً: قیاس اقترانی، فعل امر، ۱۴۰۰)..."
               aria-label="جستجوی متنی در بانک سوالات"
               maxLength={200}
-              className="w-full rounded-xl border border-slate-300 bg-white pr-10 pl-10 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="search-input-custom-clear w-full rounded-xl border border-slate-300 bg-white pr-10 pl-10 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
             />
             {queryInput && (
               <button
@@ -825,7 +860,7 @@ export function ExploreSearchClient({
               <button
                 key={chip.key}
                 type="button"
-                onClick={chip.onClear}
+                onClick={() => handleClearFilterChip(chip.key)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-blue-100 border border-blue-200 px-3 py-1 text-xs font-medium text-[#1E40AF] transition-colors"
               >
                 <span>{chip.label}</span>
@@ -1104,78 +1139,20 @@ export function ExploreSearchClient({
       )}
 
       {/* Pagination */}
-      {!error && data.totalPages > 1 && (
-        <nav
-          aria-label="صفحه‌بندی نتایج جستجو"
-          className="card-surface p-4 flex flex-wrap items-center justify-between gap-3"
-        >
-          <button
-            type="button"
-            disabled={data.page <= 1 || loading}
-            onClick={() =>
-              applyFilterUpdate(
-                (prev) => ({ ...prev, page: Math.max(1, data.page - 1) }),
-                { scrollToResults: true }
-              )
-            }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            <span>صفحه قبلی</span>
-          </button>
-
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            {pageNumbers.map((pageItem, idx) =>
-              pageItem === "ellipsis" ? (
-                <span
-                  key={`ellipsis-${idx}`}
-                  className="px-2 text-xs text-slate-400 select-none"
-                >
-                  …
-                </span>
-              ) : (
-                <button
-                  key={pageItem}
-                  type="button"
-                  disabled={loading}
-                  aria-current={pageItem === data.page ? "page" : undefined}
-                  onClick={() => {
-                    if (pageItem === data.page) return;
-                    applyFilterUpdate(
-                      (prev) => ({ ...prev, page: pageItem }),
-                      { scrollToResults: true }
-                    );
-                  }}
-                  className={`min-w-[36px] h-9 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
-                    pageItem === data.page
-                      ? "bg-[#2563EB] text-white shadow-sm"
-                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {toPersianNumber(pageItem)}
-                </button>
-              )
-            )}
-          </div>
-
-          <button
-            type="button"
-            disabled={data.page >= data.totalPages || loading}
-            onClick={() =>
-              applyFilterUpdate(
-                (prev) => ({
-                  ...prev,
-                  page: Math.min(data.totalPages, data.page + 1),
-                }),
-                { scrollToResults: true }
-              )
-            }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-colors"
-          >
-            <span>صفحه بعدی</span>
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </nav>
+      {!error && (
+        <Pagination
+          variant="card"
+          currentPage={data.page}
+          totalPages={data.totalPages}
+          disabled={loading}
+          ariaLabel="صفحه‌بندی نتایج جستجو"
+          onPageChange={(nextPage) =>
+            applyFilterUpdate(
+              (prev) => ({ ...prev, page: nextPage }),
+              { scrollToResults: true }
+            )
+          }
+        />
       )}
 
       {reportingTarget && (

@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -39,6 +40,8 @@ interface MenuPosition {
   openUp: boolean;
 }
 
+const subscribeNoop = () => () => {};
+
 export function Dropdown<T extends string = string>({
   options,
   value,
@@ -59,7 +62,11 @@ export function Dropdown<T extends string = string>({
   const menuRef = useRef<HTMLUListElement>(null);
 
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
   const [activeIndex, setActiveIndex] = useState<number>(-1);
   const [menuPos, setMenuPos] = useState<MenuPosition>({
     top: 0,
@@ -67,10 +74,6 @@ export function Dropdown<T extends string = string>({
     width: 200,
     openUp: false,
   });
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const selectedOption = useMemo(
     () => options.find((opt) => opt.value === value) ?? null,

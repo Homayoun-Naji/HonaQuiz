@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   ExternalLink,
@@ -15,6 +15,14 @@ import {
   type ReportStatus,
 } from "@/lib/reports";
 import { ReportDetailModal } from "@/components/admin/ReportDetailModal";
+import { AdminDiagnosticAlert } from "@/components/admin/AdminDiagnosticAlert";
+import { Pagination } from "@/components/ui/Pagination";
+import {
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+  type AdminDiagnosticInfo,
+} from "@/lib/client-api";
 
 export interface AdminReportRow {
   id: number;
@@ -36,6 +44,7 @@ export interface AdminReportRow {
 interface AdminReportsTabProps {
   onGoToQuestion: (questionId: string, packageId: string) => void;
   onStatsChanged: () => void;
+  onAuthError?: (message: string) => void;
 }
 
 function formatDateFa(iso: string | null): string {
@@ -67,39 +76,94 @@ const STATUS_BADGE: Record<ReportStatus, string> = {
 export function AdminReportsTab({
   onGoToQuestion,
   onStatsChanged,
+  onAuthError,
 }: AdminReportsTabProps) {
   const [reports, setReports] = useState<AdminReportRow[]>([]);
   const [statusFilter, setStatusFilter] = useState<"all" | ReportStatus>("all");
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorDiagnostic, setErrorDiagnostic] = useState<AdminDiagnosticInfo | null>(null);
 
   const [selectedReport, setSelectedReport] = useState<AdminReportRow | null>(null);
   const [updatingId, setUpdatingId] = useState<number | null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
+  const [updateDiagnostic, setUpdateDiagnostic] = useState<AdminDiagnosticInfo | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   const fetchReports = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setLoading(true);
-    setError(null);
+
     try {
-      const res = await fetch(`/api/admin/reports?status=${statusFilter}`);
-      const data = (await res.json()) as {
-        ok?: boolean;
-        reports?: AdminReportRow[];
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setError(data.error || "خطا در دریافت گزارش‌ها.");
+      const params = new URLSearchParams({
+        status: statusFilter,
+        page: String(page),
+        limit: "20",
+      });
+      const res = await fetchWithTimeout(`/api/admin/reports?${params.toString()}`, {
+        signal: controller.signal,
+        cache: "no-store",
+        timeoutMs: 12_000,
+      });
+      if (controller.signal.aborted) return;
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(res, "خطا در دریافت گزارش‌ها.");
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
+        setError(parsed.message);
+        setErrorDiagnostic(parsed.diagnostic ?? null);
         return;
       }
+
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        reports?: AdminReportRow[];
+        total?: number;
+        page?: number;
+        totalPages?: number;
+      } | null;
+      if (controller.signal.aborted) return;
+
+      if (!data?.ok) {
+        setError("پاسخ سرور برای فهرست گزارش‌ها معتبر نبود. لطفاً دوباره تلاش کنید.");
+        setErrorDiagnostic(null);
+        return;
+      }
+      setError(null);
+      setErrorDiagnostic(null);
       setReports(data.reports ?? []);
-    } catch {
-      setError("خطا در ارتباط با سرور.");
+      setTotal(data.total ?? 0);
+      setTotalPages(data.totalPages ?? 1);
+      if (data.page && data.page !== page) {
+        setPage(data.page);
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setError(describeClientFetchException(err, "خطا در ارتباط با سرور.").message);
+      setErrorDiagnostic(null);
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
-  }, [statusFilter]);
+  }, [onAuthError, statusFilter, page]);
 
   useEffect(() => {
-    void fetchReports();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) void fetchReports();
+    });
+    return () => {
+      active = false;
+      abortRef.current?.abort();
+    };
   }, [fetchReports]);
 
   async function handleUpdateStatus(
@@ -109,20 +173,49 @@ export function AdminReportsTab({
   ) {
     setUpdatingId(reportId);
     setError(null);
+    setErrorDiagnostic(null);
+    setUpdateError(null);
+    setUpdateDiagnostic(null);
     try {
-      const res = await fetch(`/api/admin/reports/${reportId}`, {
+      const res = await fetchWithTimeout(`/api/admin/reports/${reportId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           status: nextStatus,
           ...(note !== undefined ? { adminNote: note } : {}),
         }),
+        timeoutMs: 12_000,
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        setError(data.error || "خطا در به‌روزرسانی وضعیت گزارش.");
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(
+          res,
+          "خطا در به‌روزرسانی وضعیت گزارش."
+        );
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
+        if (selectedReport?.id === reportId) {
+          setUpdateError(parsed.message);
+          setUpdateDiagnostic(parsed.diagnostic ?? null);
+        } else {
+          setError(parsed.message);
+          setErrorDiagnostic(parsed.diagnostic ?? null);
+        }
         return;
       }
+
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!data?.ok) {
+        const fallbackMsg = "پاسخ سرور برای تغییر وضعیت گزارش معتبر نبود.";
+        if (selectedReport?.id === reportId) {
+          setUpdateError(fallbackMsg);
+        } else {
+          setError(fallbackMsg);
+        }
+        return;
+      }
+
       await fetchReports();
       onStatsChanged();
       if (selectedReport?.id === reportId) {
@@ -136,8 +229,15 @@ export function AdminReportsTab({
             : null
         );
       }
-    } catch {
-      setError("خطا در ارتباط با سرور.");
+    } catch (err) {
+      const msg = describeClientFetchException(err, "خطا در ارتباط با سرور.").message;
+      if (selectedReport?.id === reportId) {
+        setUpdateError(msg);
+        setUpdateDiagnostic(null);
+      } else {
+        setError(msg);
+        setErrorDiagnostic(null);
+      }
     } finally {
       setUpdatingId(null);
     }
@@ -153,7 +253,7 @@ export function AdminReportsTab({
           <div>
             <h2 className="font-bold text-base text-[#0F172A]">مدیریت گزارش‌های خطا</h2>
             <p className="text-xs text-slate-500">
-              تیکت‌های ارسالی کاربران درباره سوالات آزمون
+              {toPersianNumber(total)} تیکت ارسالی کاربران درباره سوالات آزمون
             </p>
           </div>
         </div>
@@ -170,7 +270,11 @@ export function AdminReportsTab({
             <button
               key={item.key}
               type="button"
-              onClick={() => setStatusFilter(item.key)}
+              onClick={() => {
+                setLoading(true);
+                setStatusFilter(item.key);
+                setPage(1);
+              }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                 statusFilter === item.key
                   ? "bg-[#2563EB] text-white"
@@ -184,9 +288,16 @@ export function AdminReportsTab({
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-[#DC2626]">
-          {error}
-        </div>
+        <AdminDiagnosticAlert
+          message={error}
+          diagnostic={errorDiagnostic}
+          onRetry={() => void fetchReports()}
+          retrying={loading}
+          onDismiss={() => {
+            setError(null);
+            setErrorDiagnostic(null);
+          }}
+        />
       )}
 
       {loading ? (
@@ -289,10 +400,33 @@ export function AdminReportsTab({
         </div>
       )}
 
+      <Pagination
+        variant="card"
+        currentPage={page}
+        totalPages={totalPages}
+        disabled={loading}
+        ariaLabel="صفحه‌بندی گزارش‌ها"
+        onPageChange={(nextPage) => {
+          setLoading(true);
+          setPage(nextPage);
+        }}
+      />
+
       <ReportDetailModal
+        key={selectedReport?.id ?? "none"}
         report={selectedReport}
         updating={selectedReport ? updatingId === selectedReport.id : false}
-        onClose={() => setSelectedReport(null)}
+        updateError={updateError}
+        updateDiagnostic={updateDiagnostic}
+        onDismissError={() => {
+          setUpdateError(null);
+          setUpdateDiagnostic(null);
+        }}
+        onClose={() => {
+          setSelectedReport(null);
+          setUpdateError(null);
+          setUpdateDiagnostic(null);
+        }}
         onUpdateStatus={handleUpdateStatus}
         onGoToQuestion={onGoToQuestion}
       />

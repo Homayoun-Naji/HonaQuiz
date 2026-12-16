@@ -16,11 +16,12 @@ export function GreetingBanner() {
 
   useEffect(() => {
     if (!authStorageReady || isForeignAuthenticatedStorage(user?.id ?? null)) {
-      setStoredFirstName(null);
       return;
     }
 
-    setStoredFirstName(getStoredFirstName());
+    const timer = window.setTimeout(() => {
+      setStoredFirstName(getStoredFirstName());
+    }, 0);
     function handleUpdate(e: Event) {
       const custom = e as CustomEvent<string>;
       const nextName =
@@ -28,12 +29,16 @@ export function GreetingBanner() {
       setStoredFirstName(nextName || getStoredFirstName());
     }
     window.addEventListener(NAME_UPDATED_EVENT, handleUpdate);
-    return () => window.removeEventListener(NAME_UPDATED_EVENT, handleUpdate);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(NAME_UPDATED_EVENT, handleUpdate);
+    };
   }, [authStorageReady, user?.id]);
 
-  const firstName = authStorageReady
-    ? (user?.profile?.firstName || storedFirstName)
-    : null;
+  const firstName =
+    authStorageReady && !isForeignAuthenticatedStorage(user?.id ?? null)
+      ? (user?.profile?.firstName || storedFirstName)
+      : null;
   const genderCopy = getStudentGenderCopy(user?.profile?.gender);
 
   return (

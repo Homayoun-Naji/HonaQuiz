@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AlertCircle, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
 import type { Grade } from "@/types/quiz";
 import type { StudentGender, StudentProfile } from "@/types/student";
@@ -13,6 +13,11 @@ import {
   validateStudentProfileInput,
 } from "@/lib/student-profile";
 import { toPersianNumber } from "@/data/curriculum";
+import {
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+} from "@/lib/client-api";
 
 interface StudentProfileFormProps {
   email: string;
@@ -72,7 +77,13 @@ export function StudentProfileForm({
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
+  const profileSig = initialProfile
+    ? `${initialProfile.firstName}|${initialProfile.lastName}|${initialProfile.gender}|${initialProfile.grade ?? ""}|${initialProfile.birthYear ?? ""}`
+    : "";
+  const [trackedSig, setTrackedSig] = useState<string>(profileSig);
+
+  if (profileSig !== trackedSig) {
+    setTrackedSig(profileSig);
     if (initialProfile) {
       setFirstName(initialProfile.firstName);
       setLastName(initialProfile.lastName);
@@ -80,7 +91,7 @@ export function StudentProfileForm({
       setGrade(initialProfile.grade ? String(initialProfile.grade) : "");
       setBirthYear(initialProfile.birthYear ? String(initialProfile.birthYear) : "");
     }
-  }, [initialProfile]);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -104,30 +115,47 @@ export function StudentProfileForm({
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/student/profile", {
+      const res = await fetchWithTimeout("/api/student/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(clientCheck.data),
+        timeoutMs: 15_000,
       });
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(
+          res,
+          "ذخیره اطلاعات پروفایل با خطا مواجه شد."
+        );
+        if (parsed.fieldErrors) {
+          setFieldErrors(parsed.fieldErrors);
+        }
+        setFormError(
+          res.status === 401
+            ? "نشست شما منقضی شده است. لطفاً دوباره با حساب گوگل وارد شوید."
+            : parsed.message
+        );
+        return;
+      }
 
       const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
         profile?: StudentProfile;
-        error?: string;
-        fieldErrors?: Record<string, string>;
       } | null;
 
-      if (!res.ok || !data?.ok || !data.profile) {
-        if (data?.fieldErrors) {
-          setFieldErrors(data.fieldErrors);
-        }
-        setFormError(data?.error || "ذخیره اطلاعات پروفایل با خطا مواجه شد.");
+      if (!data?.ok || !data.profile) {
+        setFormError("پاسخ سرور در ذخیره پروفایل کامل نبود. لطفاً دوباره تلاش کنید.");
         return;
       }
 
       await onSaved(data.profile);
-    } catch {
-      setFormError("خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
+    } catch (err) {
+      setFormError(
+        describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور برای ذخیره پروفایل. لطفاً دوباره تلاش کنید."
+        ).message
+      );
     } finally {
       setSubmitting(false);
     }

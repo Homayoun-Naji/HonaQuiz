@@ -22,7 +22,19 @@ const NAV_ITEMS = [
 
 export function Header() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileMenuState, setMobileMenuState] = useState<{
+    open: boolean;
+    pathname: string | null;
+  }>({ open: false, pathname });
+  const mobileMenuOpen =
+    mobileMenuState.open && mobileMenuState.pathname === pathname;
+  const setMobileMenuOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    setMobileMenuState((prev) => {
+      const currentOpen = prev.open && prev.pathname === pathname;
+      const resolved = typeof next === "function" ? next(currentOpen) : next;
+      return { open: resolved, pathname };
+    });
+  };
   const { user, status, syncState, signInWithGoogle } = useStudentAccount();
   const { downloadedPackages, outboxItems } = usePwa();
   const offlineCount = Object.keys(downloadedPackages).length;
@@ -32,17 +44,15 @@ export function Header() {
   const avatarClass = getGenderAvatarBadgeClass(user?.profile?.gender);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!mobileMenuOpen) return;
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") {
+        setMobileMenuState({ open: false, pathname });
+      }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, pathname]);
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">

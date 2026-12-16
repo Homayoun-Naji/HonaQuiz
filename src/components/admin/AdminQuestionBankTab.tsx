@@ -5,14 +5,13 @@ import {
   AlertCircle,
   BookOpen,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Download,
   Edit3,
   Plus,
   Search,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 import {
   formatOfficialExamBadge,
@@ -23,14 +22,24 @@ import {
 } from "@/data/curriculum";
 import { Dropdown, type DropdownOption } from "@/components/ui/Dropdown";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { Pagination } from "@/components/ui/Pagination";
+import { AdminDiagnosticAlert } from "@/components/admin/AdminDiagnosticAlert";
 import {
   buildTextbookSourceFromForm,
   QuestionFormModal,
   type QuestionFormState,
 } from "@/components/admin/QuestionFormModal";
 import { RichMathText } from "@/components/math/RichMathText";
+import {
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+  type AdminDiagnosticInfo,
+} from "@/lib/client-api";
 import { shouldUseMathLayout } from "@/lib/math";
 import type { Question } from "@/types/quiz";
+
+const MAX_ARCHIVE_IMPORT_BYTES = 25 * 1024 * 1024;
 
 interface ManagedQuestion extends Question {
   packageId: string;
@@ -41,6 +50,7 @@ interface AdminQuestionBankTabProps {
   focusedQuestion: { questionId: string; packageId?: string } | null;
   onClearFocus: () => void;
   onStatsChanged: () => void;
+  onAuthError?: (message: string) => void;
 }
 
 const GRADE_FILTER_OPTIONS: DropdownOption<string>[] = [
@@ -117,6 +127,7 @@ export function AdminQuestionBankTab({
   focusedQuestion,
   onClearFocus,
   onStatsChanged,
+  onAuthError,
 }: AdminQuestionBankTabProps) {
   const [questions, setQuestions] = useState<ManagedQuestion[]>([]);
   const [packages, setPackages] = useState<string[]>([]);
@@ -124,6 +135,7 @@ export function AdminQuestionBankTab({
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
+  const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
   const [gradeFilter, setGradeFilter] = useState("");
@@ -131,7 +143,9 @@ export function AdminQuestionBankTab({
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorDiagnostic, setErrorDiagnostic] = useState<AdminDiagnosticInfo | null>(null);
   const [focusError, setFocusError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   const subjectFilterOptions: DropdownOption<string>[] = useMemo(
     () => [
@@ -146,6 +160,7 @@ export function AdminQuestionBankTab({
     createEmptyForm("logic-10-pkg-01")
   );
   const [formError, setFormError] = useState<string | null>(null);
+  const [formDiagnostic, setFormDiagnostic] = useState<AdminDiagnosticInfo | null>(null);
   const [saving, setSaving] = useState(false);
 
   const [deleteTarget, setDeleteTarget] = useState<ManagedQuestion | null>(null);
@@ -154,16 +169,31 @@ export function AdminQuestionBankTab({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [exporting, setExporting] = useState(false);
   const [pendingImportFile, setPendingImportFile] = useState<File | null>(null);
+  const [lastFailedImportFile, setLastFailedImportFile] = useState<File | null>(null);
   const [importing, setImporting] = useState(false);
   const [archiveNotice, setArchiveNotice] = useState<{
     type: "success" | "error";
     title: string;
     details?: string[];
+    diagnostic?: AdminDiagnosticInfo | null;
   } | null>(null);
 
+  useEffect(() => {
+    const trimmed = searchInput.trim();
+    if (trimmed === search) return;
+    const timer = window.setTimeout(() => {
+      setSearch(trimmed);
+      setPage(1);
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [searchInput, search]);
+
   const fetchQuestions = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setLoading(true);
-    setError(null);
+
     try {
       const params = new URLSearchParams({
         page: String(page),
@@ -174,34 +204,73 @@ export function AdminQuestionBankTab({
       if (gradeFilter) params.set("grade", gradeFilter);
       if (typeFilter) params.set("type", typeFilter);
 
-      const res = await fetch(`/api/admin/questions?${params.toString()}`);
-      const data = (await res.json()) as {
+      const res = await fetchWithTimeout(`/api/admin/questions?${params.toString()}`, {
+        signal: controller.signal,
+        cache: "no-store",
+        timeoutMs: 15_000,
+      });
+
+      if (controller.signal.aborted) return;
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(
+          res,
+          "خطا در بارگذاری بانک سوالات."
+        );
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
+        setError(parsed.message);
+        setErrorDiagnostic(parsed.diagnostic ?? null);
+        return;
+      }
+
+      const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
         questions?: ManagedQuestion[];
         packages?: string[];
         total?: number;
+        page?: number;
         totalPages?: number;
-        error?: string;
-      };
+      } | null;
 
-      if (!res.ok || !data.ok) {
-        setError(data.error || "خطا در بارگذاری بانک سوالات.");
+      if (controller.signal.aborted) return;
+
+      if (!data?.ok) {
+        setError("پاسخ سرور برای فهرست سوالات معتبر نبود.");
+        setErrorDiagnostic(null);
         return;
       }
 
+      setError(null);
+      setErrorDiagnostic(null);
       setQuestions(data.questions ?? []);
       if (data.packages) setPackages(data.packages);
       setTotal(data.total ?? 0);
       setTotalPages(data.totalPages ?? 1);
-    } catch {
-      setError("خطا در ارتباط با سرور.");
+      if (data.page && data.page !== page) {
+        setPage(data.page);
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setError(describeClientFetchException(err, "خطا در ارتباط با سرور.").message);
+      setErrorDiagnostic(null);
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
-  }, [page, search, subjectFilter, gradeFilter, typeFilter]);
+  }, [gradeFilter, onAuthError, page, search, subjectFilter, typeFilter]);
 
   useEffect(() => {
-    void fetchQuestions();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) void fetchQuestions();
+    });
+    return () => {
+      active = false;
+      abortRef.current?.abort();
+    };
   }, [fetchQuestions]);
 
   // Handle direct navigation from Reports ("رفتن به سوال")
@@ -216,35 +285,55 @@ export function AdminQuestionBankTab({
         if (focusedQuestion?.packageId) {
           params.set("packageId", focusedQuestion.packageId);
         }
-        const res = await fetch(
+        const res = await fetchWithTimeout(
           `/api/admin/questions/${encodeURIComponent(
             focusedQuestion!.questionId
-          )}?${params.toString()}`
+          )}?${params.toString()}`,
+          { timeoutMs: 12_000 }
         );
-        const data = (await res.json()) as {
-          ok?: boolean;
-          question?: ManagedQuestion;
-          error?: string;
-        };
         if (cancelled) return;
 
-        if (!res.ok || !data.ok || !data.question) {
-          setFocusError(
-            data.error || "سؤال مورد نظر در بانک سوالات یافت نشد یا حذف شده است."
+        if (!res.ok) {
+          const parsed = await parseApiErrorResponse(
+            res,
+            "سؤال مورد نظر در بانک سوالات یافت نشد یا حذف شده است."
           );
+          if (parsed.isAuthError) {
+            onAuthError?.(parsed.message);
+          }
+          setFocusError(parsed.message);
           onClearFocus();
           return;
         }
 
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          question?: ManagedQuestion;
+        } | null;
+        if (cancelled) return;
+
+        if (!data?.ok || !data.question) {
+          setFocusError("سؤال مورد نظر در بانک سوالات یافت نشد یا حذف شده است.");
+          onClearFocus();
+          return;
+        }
+
+        setSearchInput(data.question.id);
         setSearch(data.question.id);
         setPage(1);
         setForm(questionToForm(data.question));
         setFormError(null);
+        setFormDiagnostic(null);
         setModalMode("edit");
         onClearFocus();
-      } catch {
+      } catch (err) {
         if (!cancelled) {
-          setFocusError("خطا در دریافت اطلاعات سؤال ارجاع‌شده.");
+          setFocusError(
+            describeClientFetchException(
+              err,
+              "خطا در دریافت اطلاعات سؤال ارجاع‌شده."
+            ).message
+          );
           onClearFocus();
         }
       }
@@ -254,11 +343,12 @@ export function AdminQuestionBankTab({
     return () => {
       cancelled = true;
     };
-  }, [focusedQuestion, onClearFocus]);
+  }, [focusedQuestion, onAuthError, onClearFocus]);
 
   async function handleSaveForm(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
+    setFormDiagnostic(null);
     setSaving(true);
 
     try {
@@ -291,23 +381,35 @@ export function AdminQuestionBankTab({
         : "/api/admin/questions";
       const method = isEdit ? "PATCH" : "POST";
 
-      const res = await fetch(url, {
+      const res = await fetchWithTimeout(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        timeoutMs: 20_000,
       });
 
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        setFormError(data.error || "خطا در ذخیره سؤال.");
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(res, "خطا در ذخیره سؤال.");
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
+        setFormError(parsed.message);
+        setFormDiagnostic(parsed.diagnostic ?? null);
+        return;
+      }
+
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!data?.ok) {
+        setFormError("پاسخ سرور برای ذخیره سؤال معتبر نبود.");
         return;
       }
 
       setModalMode(null);
       await fetchQuestions();
       onStatsChanged();
-    } catch {
-      setFormError("خطا در ارتباط با سرور.");
+    } catch (err) {
+      setFormError(describeClientFetchException(err, "خطا در ارتباط با سرور.").message);
+      setFormDiagnostic(null);
     } finally {
       setSaving(false);
     }
@@ -315,26 +417,51 @@ export function AdminQuestionBankTab({
 
   async function handleConfirmDelete() {
     if (!deleteTarget) return;
+    const deletedId = deleteTarget.id;
     setDeleting(true);
     setError(null);
+    setErrorDiagnostic(null);
     try {
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `/api/admin/questions/${encodeURIComponent(
           deleteTarget.id
         )}?packageId=${encodeURIComponent(deleteTarget.packageId)}`,
-        { method: "DELETE" }
+        { method: "DELETE", timeoutMs: 15_000 }
       );
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        setError(data.error || "خطا در حذف سؤال.");
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(res, "خطا در حذف سؤال.");
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
+        setError(parsed.message);
+        setErrorDiagnostic(parsed.diagnostic ?? null);
         setDeleteTarget(null);
         return;
       }
+
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!data?.ok) {
+        setError("پاسخ سرور هنگام حذف سؤال معتبر نبود.");
+        setDeleteTarget(null);
+        return;
+      }
+
       setDeleteTarget(null);
+      setArchiveNotice({
+        type: "success",
+        title: `سؤال «${deletedId}» با موفقیت حذف شد.`,
+      });
       await fetchQuestions();
       onStatsChanged();
-    } catch {
-      setError("خطا در ارتباط با سرور هنگام حذف سؤال.");
+    } catch (err) {
+      setError(
+        describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور هنگام حذف سؤال."
+        ).message
+      );
+      setErrorDiagnostic(null);
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
@@ -345,12 +472,21 @@ export function AdminQuestionBankTab({
     setExporting(true);
     setArchiveNotice(null);
     try {
-      const res = await fetch("/api/admin/question-bank/export");
+      const res = await fetchWithTimeout("/api/admin/question-bank/export", {
+        timeoutMs: 60_000,
+      });
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        const parsed = await parseApiErrorResponse(
+          res,
+          "خطا در تهیه خروجی فشرده بانک سوالات."
+        );
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
         setArchiveNotice({
           type: "error",
-          title: data.error || "خطا در تهیه خروجی فشرده بانک سوالات.",
+          title: parsed.message,
+          diagnostic: parsed.diagnostic ?? null,
         });
         return;
       }
@@ -383,10 +519,13 @@ export function AdminQuestionBankTab({
               ]
             : undefined,
       });
-    } catch {
+    } catch (err) {
       setArchiveNotice({
         type: "error",
-        title: "خطا در ارتباط با سرور هنگام دریافت خروجی فشرده.",
+        title: describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور هنگام دریافت خروجی فشرده."
+        ).message,
       });
     } finally {
       setExporting(false);
@@ -398,42 +537,90 @@ export function AdminQuestionBankTab({
     e.target.value = "";
     if (!file) return;
     setArchiveNotice(null);
+    setLastFailedImportFile(null);
+
+    if (file.size === 0) {
+      setArchiveNotice({
+        type: "error",
+        title: "فایل انتخاب‌شده خالی است و محتوایی برای درون‌ریزی ندارد.",
+      });
+      return;
+    }
+
+    if (file.size > MAX_ARCHIVE_IMPORT_BYTES) {
+      setArchiveNotice({
+        type: "error",
+        title: "حجم فایل آرشیو از سقف مجاز (۲۵ مگابایت) بیشتر است.",
+      });
+      return;
+    }
+
+    const lowerName = file.name.toLowerCase();
+    if (!lowerName.endsWith(".gz")) {
+      setArchiveNotice({
+        type: "error",
+        title: "فرمت فایل نامعتبر است. لطفاً فایل فشرده با پسوند .json.gz انتخاب کنید.",
+      });
+      return;
+    }
+
     setPendingImportFile(file);
   }
 
   async function handleConfirmImport() {
     if (!pendingImportFile) return;
+    const candidateFile = pendingImportFile;
     setImporting(true);
     setArchiveNotice(null);
     try {
       const formData = new FormData();
-      formData.append("file", pendingImportFile);
+      formData.append("file", candidateFile);
 
-      const res = await fetch("/api/admin/question-bank/import", {
+      const res = await fetchWithTimeout("/api/admin/question-bank/import", {
         method: "POST",
         body: formData,
+        timeoutMs: 60_000,
       });
-      const data = (await res.json().catch(() => ({}))) as {
+
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(
+          res,
+          "ورود آرشیو بانک سوالات ناموفق بود."
+        );
+        if (parsed.isAuthError) {
+          onAuthError?.(parsed.message);
+        }
+        setLastFailedImportFile(parsed.retryable ? candidateFile : null);
+        setArchiveNotice({
+          type: "error",
+          title: parsed.message,
+          details: parsed.errors ? parsed.errors.slice(0, 10) : undefined,
+          diagnostic: parsed.diagnostic ?? null,
+        });
+        setPendingImportFile(null);
+        return;
+      }
+
+      const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
-        error?: string;
-        errors?: string[];
         importedPackages?: number;
         importedQuestions?: number;
         overridesApplied?: { upserts: number; deletes: number };
         backup?: { id: string; checksumSha256: string };
-      };
+      } | null;
 
-      if (!res.ok || !data.ok) {
+      if (!data?.ok) {
+        setLastFailedImportFile(candidateFile);
         setArchiveNotice({
           type: "error",
-          title: data.error || "ورود آرشیو بانک سوالات ناموفق بود.",
-          details: Array.isArray(data.errors) ? data.errors.slice(0, 10) : undefined,
+          title: "پاسخ سرور برای نتیجه درون‌ریزی آرشیو کامل نبود.",
         });
         setPendingImportFile(null);
         return;
       }
 
       setPendingImportFile(null);
+      setLastFailedImportFile(null);
       setArchiveNotice({
         type: "success",
         title: "درون‌ریزی آرشیو بانک سوالات با موفقیت انجام شد.",
@@ -448,10 +635,14 @@ export function AdminQuestionBankTab({
       setPage(1);
       await fetchQuestions();
       onStatsChanged();
-    } catch {
+    } catch (err) {
+      setLastFailedImportFile(candidateFile);
       setArchiveNotice({
         type: "error",
-        title: "خطا در ارتباط با سرور هنگام ارسال فایل آرشیو.",
+        title: describeClientFetchException(
+          err,
+          "خطا در ارتباط با سرور هنگام ارسال فایل آرشیو."
+        ).message,
       });
       setPendingImportFile(null);
     } finally {
@@ -490,7 +681,7 @@ export function AdminQuestionBankTab({
               onClick={() => void handleExportArchive()}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-50 text-slate-700 font-semibold px-3.5 py-2 text-xs sm:text-sm transition-colors"
             >
-              <Download className="w-4 h-4" aria-hidden="true" />
+              <Upload className="w-4 h-4" aria-hidden="true" />
               {exporting ? "در حال آماده‌سازی..." : "خروجی فشرده (.json.gz)"}
             </button>
 
@@ -500,7 +691,7 @@ export function AdminQuestionBankTab({
               onClick={() => fileInputRef.current?.click()}
               className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-[#EFF6FF] hover:bg-blue-100 disabled:opacity-50 text-[#1E40AF] font-semibold px-3.5 py-2 text-xs sm:text-sm transition-colors"
             >
-              <Upload className="w-4 h-4" aria-hidden="true" />
+              <Download className="w-4 h-4" aria-hidden="true" />
               ورود آرشیو (.json.gz)
             </button>
 
@@ -509,6 +700,7 @@ export function AdminQuestionBankTab({
               onClick={() => {
                 setForm(createEmptyForm(packages[0] || "logic-10-pkg-01"));
                 setFormError(null);
+                setFormDiagnostic(null);
                 setModalMode("create");
               }}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white font-semibold px-4 py-2 text-xs sm:text-sm transition-colors"
@@ -537,19 +729,31 @@ export function AdminQuestionBankTab({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           <div className="relative">
             <Search
-              className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"
+              className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
               type="search"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               placeholder="جستجو در متن، شناسه، مبحث..."
-              className="w-full rounded-xl border border-slate-300 pr-9 pl-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              aria-label="جستجو در بانک سوالات"
+              className="search-input-custom-clear w-full rounded-xl border border-slate-300 pr-9 pl-9 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
+            {searchInput && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput("");
+                  setSearch("");
+                  setPage(1);
+                }}
+                aria-label="پاک کردن جستجو"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
           <Dropdown
@@ -584,40 +788,54 @@ export function AdminQuestionBankTab({
         </div>
       </div>
 
-      {archiveNotice && (
-        <div
-          className={`flex items-start justify-between gap-3 p-4 rounded-xl border text-xs sm:text-sm ${
-            archiveNotice.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-900"
-              : "bg-red-50 border-red-200 text-[#DC2626]"
-          }`}
-        >
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 font-semibold">
-              {archiveNotice.type === "success" ? (
+      {archiveNotice &&
+        (archiveNotice.type === "success" ? (
+          <div className="flex items-start justify-between gap-3 p-4 rounded-xl border text-xs sm:text-sm bg-emerald-50 border-emerald-200 text-emerald-900">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 font-semibold">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
-              ) : (
-                <AlertCircle className="w-4 h-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                <span>{archiveNotice.title}</span>
+              </div>
+              {archiveNotice.details && archiveNotice.details.length > 0 && (
+                <ul className="list-disc pr-5 space-y-0.5 text-xs opacity-90">
+                  {archiveNotice.details.map((line, idx) => (
+                    <li key={idx}>{line}</li>
+                  ))}
+                </ul>
               )}
-              <span>{archiveNotice.title}</span>
             </div>
+            <button
+              type="button"
+              onClick={() => setArchiveNotice(null)}
+              className="text-xs font-semibold underline shrink-0"
+            >
+              بستن
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <AdminDiagnosticAlert
+              message={archiveNotice.title}
+              diagnostic={archiveNotice.diagnostic}
+              onRetry={
+                lastFailedImportFile
+                  ? () => setPendingImportFile(lastFailedImportFile)
+                  : undefined
+              }
+              onDismiss={() => {
+                setArchiveNotice(null);
+                setLastFailedImportFile(null);
+              }}
+            />
             {archiveNotice.details && archiveNotice.details.length > 0 && (
-              <ul className="list-disc pr-5 space-y-0.5 text-xs opacity-90">
+              <ul className="rounded-xl border border-red-200 bg-red-50/70 list-disc pr-8 pl-4 py-2.5 space-y-1 text-xs text-red-900">
                 {archiveNotice.details.map((line, idx) => (
                   <li key={idx}>{line}</li>
                 ))}
               </ul>
             )}
           </div>
-          <button
-            type="button"
-            onClick={() => setArchiveNotice(null)}
-            className="text-xs font-semibold underline shrink-0"
-          >
-            بستن
-          </button>
-        </div>
-      )}
+        ))}
 
       {focusError && (
         <div className="flex items-center justify-between gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
@@ -636,9 +854,16 @@ export function AdminQuestionBankTab({
       )}
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-[#DC2626]">
-          {error}
-        </div>
+        <AdminDiagnosticAlert
+          message={error}
+          diagnostic={errorDiagnostic}
+          onRetry={() => void fetchQuestions()}
+          retrying={loading}
+          onDismiss={() => {
+            setError(null);
+            setErrorDiagnostic(null);
+          }}
+        />
       )}
 
       {loading ? (
@@ -720,33 +945,17 @@ export function AdminQuestionBankTab({
         </div>
       )}
 
-      {totalPages > 1 && (
-        <div className="card-surface p-4 flex items-center justify-between text-xs text-slate-600">
-          <span>
-            صفحه {toPersianNumber(page)} از {toPersianNumber(totalPages)}
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50 disabled:opacity-40"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              قبلی
-            </button>
-            <button
-              type="button"
-              disabled={page >= totalPages}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50 disabled:opacity-40"
-            >
-              بعدی
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        variant="card"
+        currentPage={page}
+        totalPages={totalPages}
+        disabled={loading}
+        ariaLabel="صفحه‌بندی بانک سوالات"
+        onPageChange={(nextPage) => {
+          setLoading(true);
+          setPage(nextPage);
+        }}
+      />
 
       <QuestionFormModal
         mode={modalMode}
@@ -754,9 +963,15 @@ export function AdminQuestionBankTab({
         packages={packages}
         saving={saving}
         error={formError}
+        errorDiagnostic={formDiagnostic}
+        onAuthError={onAuthError}
         onChange={setForm}
         onSubmit={handleSaveForm}
-        onClose={() => setModalMode(null)}
+        onClose={() => {
+          setModalMode(null);
+          setFormError(null);
+          setFormDiagnostic(null);
+        }}
       />
 
       <ConfirmModal

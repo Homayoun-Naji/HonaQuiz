@@ -7,10 +7,11 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ImageOff, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
 import { lockBodyScroll, unlockBodyScroll } from "@/components/ui/Modal";
 import {
   clampPan,
@@ -38,25 +39,38 @@ interface QuestionImageViewerProps {
 
 const KEYBOARD_PAN_STEP_PX = 48;
 
+const subscribeNoop = () => () => {};
+
 export function QuestionImageViewer({
   image,
   onClose,
 }: QuestionImageViewerProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
   const [transform, setTransform] = useState<ViewerTransform>(INITIAL_TRANSFORM);
   const [viewportSize, setViewportSize] = useState<Size>({ width: 0, height: 0 });
   const [naturalDims, setNaturalDims] = useState<Size | null>(null);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const imageBoxRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const gestureRef = useRef(createGestureState());
   const transformRef = useRef<ViewerTransform>(transform);
-  transformRef.current = transform;
-
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    transformRef.current = transform;
+  }, [transform]);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const pendingTapDecisionRef = useRef<{ shouldClose: boolean } | null>(null);
   const startedInControlsRef = useRef(false);
@@ -69,19 +83,20 @@ export function QuestionImageViewer({
     }
   }, []);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Reset per-image state whenever a new image opens
   useEffect(() => {
-    setNaturalDims(null);
-    setTransform(INITIAL_TRANSFORM);
-    setIsInteracting(false);
+    const resetTimer = window.setTimeout(() => {
+      setNaturalDims(null);
+      setTransform(INITIAL_TRANSFORM);
+      setIsInteracting(false);
+      setLoadFailed(false);
+      setRetryNonce(0);
+    }, 0);
     gestureRef.current = createGestureState();
     pendingTapDecisionRef.current = null;
     startedInControlsRef.current = false;
     clearTapFallbackTimer();
+    return () => window.clearTimeout(resetTimer);
   }, [image?.src, clearTapFallbackTimer]);
 
   const effectiveWidth = naturalDims
@@ -101,9 +116,12 @@ export function QuestionImageViewer({
   );
 
   const fittedSizeRef = useRef(fittedSize);
-  fittedSizeRef.current = fittedSize;
   const viewportSizeRef = useRef(viewportSize);
-  viewportSizeRef.current = viewportSize;
+
+  useEffect(() => {
+    fittedSizeRef.current = fittedSize;
+    viewportSizeRef.current = viewportSize;
+  }, [fittedSize, viewportSize]);
 
   const isOpen = Boolean(image) && mounted;
 
@@ -573,34 +591,62 @@ export function QuestionImageViewer({
           fittedSize.width === 0 ? "max-w-[calc(100vw-2rem)] max-h-[calc(100vh-7rem)]" : ""
         }`}
       >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={effectiveWidth}
-          height={effectiveHeight}
-          unoptimized
-          priority
-          draggable={false}
-          onLoad={(e) => {
-            const target = e.currentTarget;
-            if (target.naturalWidth > 0 && target.naturalHeight > 0) {
-              setNaturalDims((prev) => {
-                if (
-                  prev &&
-                  prev.width === target.naturalWidth &&
-                  prev.height === target.naturalHeight
-                ) {
-                  return prev;
-                }
-                return {
-                  width: target.naturalWidth,
-                  height: target.naturalHeight,
-                };
-              });
+        {loadFailed ? (
+          <div className="p-8 text-center space-y-3">
+            <ImageOff className="w-8 h-8 text-slate-400 mx-auto" aria-hidden="true" />
+            <p className="text-sm font-semibold text-slate-700">
+              بارگذاری تصویر در نمای بزرگ ناموفق بود.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setLoadFailed(false);
+                setRetryNonce((prev) => prev + 1);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              تلاش مجدد
+            </button>
+          </div>
+        ) : (
+          <Image
+            key={`${image.src}-${retryNonce}`}
+            src={
+              retryNonce > 0
+                ? `${image.src}${image.src.includes("?") ? "&" : "?"}retry=${retryNonce}`
+                : image.src
             }
-          }}
-          className="block w-full h-full object-contain rounded-lg select-none pointer-events-none"
-        />
+            alt={image.alt}
+            width={effectiveWidth}
+            height={effectiveHeight}
+            unoptimized
+            priority
+            draggable={false}
+            onLoad={(e) => {
+              const target = e.currentTarget;
+              if (target.naturalWidth > 0 && target.naturalHeight > 0) {
+                setNaturalDims((prev) => {
+                  if (
+                    prev &&
+                    prev.width === target.naturalWidth &&
+                    prev.height === target.naturalHeight
+                  ) {
+                    return prev;
+                  }
+                  return {
+                    width: target.naturalWidth,
+                    height: target.naturalHeight,
+                  };
+                });
+              }
+            }}
+            onError={() => {
+              setLoadFailed(true);
+            }}
+            className="block w-full h-full object-contain rounded-lg select-none pointer-events-none"
+          />
+        )}
       </div>
 
       {/* Bottom Zoom Controls */}
