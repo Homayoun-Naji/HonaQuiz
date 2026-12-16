@@ -2,8 +2,20 @@ import crypto from "node:crypto";
 import type { Client } from "@libsql/client";
 import type { Question } from "@/types/quiz";
 import type { StudentSessionUser } from "@/types/student";
+import {
+  buildPublicErrorPayload,
+  classifyUnexpectedError,
+  createRequestId,
+} from "./app-errors.ts";
+import {
+  buildPublicReportIpBucket,
+  extractClientIpFromHeaders,
+  reserveRateLimitAttempt,
+} from "./auth-rate-limit.ts";
 import { ensureSchema } from "./db.ts";
+import { logError, logWarn, type LogSubsystem } from "./logger.ts";
 import { isValidReportCategory } from "./reports.ts";
+import { verifySameOriginMutationRequest } from "./request-security.ts";
 import {
   getStudentAccountAndProfile,
   upsertStudentProfile,
@@ -27,11 +39,47 @@ export interface ReportApiDeps {
   getDb?: () => Promise<Client>;
 }
 
-function jsonNoStore(body: unknown, status = 200): Response {
-  return Response.json(body, {
-    status,
-    headers: { "Cache-Control": "no-store" },
+function jsonNoStore(body: unknown, status = 200, extraHeaders?: HeadersInit): Response {
+  const headers = new Headers(extraHeaders);
+  headers.set("Cache-Control", "no-store");
+  return Response.json(body, { status, headers });
+}
+
+function handleStudentRouteError(
+  err: unknown,
+  params: {
+    operation: string;
+    subsystem?: LogSubsystem;
+    fallbackMessage: string;
+    resourceId?: string;
+  }
+): Response {
+  const requestId = createRequestId();
+  const classified = classifyUnexpectedError(err, {
+    fallbackMessage: params.fallbackMessage,
+    resourceId: params.resourceId,
   });
+
+  logError(params.subsystem ?? "student-api", params.operation, {
+    requestId,
+    errorCode: classified.code,
+    category: classified.category,
+    retryable: classified.retryable,
+    resourceId: params.resourceId,
+    error: err,
+  });
+
+  return jsonNoStore(
+    buildPublicErrorPayload({
+      error: classified.userMessage,
+      status: classified.status,
+      code: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      requestId,
+    }),
+    classified.status
+  );
 }
 
 async function authenticateStudent(
@@ -45,7 +93,11 @@ async function authenticateStudent(
     return {
       ok: false,
       response: jsonNoStore(
-        { ok: false, error: "برای انجام این عملیات ابتدا باید با حساب گوگل وارد شوید." },
+        buildPublicErrorPayload({
+          error: "نشست کاربری شما معتبر نیست یا منقضی شده است. لطفاً دوباره با حساب گوگل وارد شوید.",
+          status: 401,
+          code: "AUTH_REQUIRED",
+        }),
         401
       ),
     };
@@ -63,7 +115,14 @@ export async function handleStudentProfileGet(
     const getDb = deps.getDb ?? ensureSchema;
     const loaded = await getStudentAccountAndProfile(authResult.user.id, getDb);
     if (!loaded) {
-      return jsonNoStore({ ok: false, error: "حساب کاربری یافت نشد." }, 404);
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "حساب کاربری یافت نشد.",
+          status: 404,
+          code: "NOT_FOUND",
+        }),
+        404
+      );
     }
 
     return jsonNoStore({
@@ -77,8 +136,11 @@ export async function handleStudentProfileGet(
       },
       profile: loaded.profile,
     });
-  } catch {
-    return jsonNoStore({ ok: false, error: "خطا در دریافت اطلاعات پروفایل." }, 500);
+  } catch (err) {
+    return handleStudentRouteError(err, {
+      operation: "student.profile.get",
+      fallbackMessage: "خطا در دریافت اطلاعات پروفایل.",
+    });
   }
 }
 
@@ -87,6 +149,18 @@ export async function handleStudentProfilePut(
   deps: StudentApiDeps
 ): Promise<Response> {
   try {
+    const originCheck = verifySameOriginMutationRequest(request);
+    if (!originCheck.ok) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: originCheck.error,
+          status: originCheck.status,
+          code: "ORIGIN_FORBIDDEN",
+        }),
+        originCheck.status
+      );
+    }
+
     const authResult = await authenticateStudent(deps);
     if (!authResult.ok) return authResult.response;
 
@@ -95,7 +169,14 @@ export async function handleStudentProfilePut(
       unknown
     > | null;
     if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
-      return jsonNoStore({ ok: false, error: "درخواست نامعتبر است." }, 400);
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "ساختار درخواست نامعتبر است.",
+          status: 400,
+          code: "INVALID_JSON_BODY",
+        }),
+        400
+      );
     }
 
     // Never trust client-supplied email or userId; strip them before validation.
@@ -117,18 +198,21 @@ export async function handleStudentProfilePut(
     );
     if (!result.ok) {
       return jsonNoStore(
-        {
-          ok: false,
+        buildPublicErrorPayload({
           error: result.error,
-          ...(result.fieldErrors ? { fieldErrors: result.fieldErrors } : {}),
-        },
+          status: result.status,
+          fieldErrors: result.fieldErrors,
+        }),
         result.status
       );
     }
 
     return jsonNoStore({ ok: true, profile: result.profile });
-  } catch {
-    return jsonNoStore({ ok: false, error: "خطا در ذخیره اطلاعات پروفایل." }, 500);
+  } catch (err) {
+    return handleStudentRouteError(err, {
+      operation: "student.profile.put",
+      fallbackMessage: "خطا در ذخیره اطلاعات پروفایل.",
+    });
   }
 }
 
@@ -144,11 +228,11 @@ export async function handleStudentSyncGet(deps: StudentApiDeps): Promise<Respon
       resultsMap,
       syncedAt: new Date().toISOString(),
     });
-  } catch {
-    return jsonNoStore(
-      { ok: false, error: "خطا در دریافت وضعیت پیشرفت از سرور." },
-      500
-    );
+  } catch (err) {
+    return handleStudentRouteError(err, {
+      operation: "student.sync.get",
+      fallbackMessage: "خطا در دریافت وضعیت پیشرفت از سرور.",
+    });
   }
 }
 
@@ -157,10 +241,33 @@ export async function handleStudentSyncPost(
   deps: StudentApiDeps
 ): Promise<Response> {
   try {
+    const originCheck = verifySameOriginMutationRequest(request);
+    if (!originCheck.ok) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: originCheck.error,
+          status: originCheck.status,
+          code: "ORIGIN_FORBIDDEN",
+        }),
+        originCheck.status
+      );
+    }
+
     const authResult = await authenticateStudent(deps);
     if (!authResult.ok) return authResult.response;
 
     const body = (await request.json().catch(() => null)) as unknown;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "بدنه درخواست همگام‌سازی معتبر نیست.",
+          status: 400,
+          code: "INVALID_JSON_BODY",
+        }),
+        400
+      );
+    }
+
     const getDb = deps.getDb ?? ensureSchema;
     const outcome = await syncStudentProgress(
       authResult.user.id,
@@ -170,7 +277,14 @@ export async function handleStudentSyncPost(
     );
 
     if (!outcome.ok) {
-      return jsonNoStore({ ok: false, error: outcome.error }, outcome.status);
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: outcome.error,
+          status: outcome.status,
+          code: outcome.status === 403 ? "PROFILE_INCOMPLETE" : undefined,
+        }),
+        outcome.status
+      );
     }
 
     return jsonNoStore({
@@ -179,11 +293,11 @@ export async function handleStudentSyncPost(
       summary: outcome.summary,
       syncedAt: outcome.syncedAt,
     });
-  } catch {
-    return jsonNoStore(
-      { ok: false, error: "خطا در همگام‌سازی اطلاعات با سرور." },
-      500
-    );
+  } catch (err) {
+    return handleStudentRouteError(err, {
+      operation: "student.sync.post",
+      fallbackMessage: "خطا در همگام‌سازی اطلاعات با سرور.",
+    });
   }
 }
 
@@ -192,6 +306,18 @@ export async function handleStudentProgressResetPost(
   deps: StudentApiDeps
 ): Promise<Response> {
   try {
+    const originCheck = verifySameOriginMutationRequest(request);
+    if (!originCheck.ok) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: originCheck.error,
+          status: originCheck.status,
+          code: "ORIGIN_FORBIDDEN",
+        }),
+        originCheck.status
+      );
+    }
+
     const authResult = await authenticateStudent(deps);
     if (!authResult.ok) return authResult.response;
 
@@ -214,15 +340,22 @@ export async function handleStudentProgressResetPost(
     );
 
     if (!outcome.ok) {
-      return jsonNoStore({ ok: false, error: outcome.error }, outcome.status);
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: outcome.error,
+          status: outcome.status,
+          code: outcome.status === 403 ? "PROFILE_INCOMPLETE" : undefined,
+        }),
+        outcome.status
+      );
     }
 
     return jsonNoStore({ ok: true, resetAt: outcome.resetAt });
-  } catch {
-    return jsonNoStore(
-      { ok: false, error: "خطا در بازنشانی وضعیت بسته آموزشی." },
-      500
-    );
+  } catch (err) {
+    return handleStudentRouteError(err, {
+      operation: "student.progress.reset",
+      fallbackMessage: "خطا در بازنشانی وضعیت بسته آموزشی.",
+    });
   }
 }
 
@@ -242,7 +375,48 @@ export async function handleCreateReportPost(
   deps: ReportApiDeps
 ): Promise<Response> {
   try {
-    const body = (await request.json().catch(() => ({}))) as ReportRequestBody;
+    const originCheck = verifySameOriginMutationRequest(request);
+    if (!originCheck.ok) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: originCheck.error,
+          status: originCheck.status,
+          code: "ORIGIN_FORBIDDEN",
+        }),
+        originCheck.status
+      );
+    }
+
+    const db = await (deps.getDb ?? ensureSchema)();
+    const clientIp = extractClientIpFromHeaders(request.headers);
+    const rateCheck = await reserveRateLimitAttempt(
+      [buildPublicReportIpBucket(clientIp)],
+      async () => db
+    );
+    if (!rateCheck.allowed) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "تعداد گزارش‌های ارسالی بیش از حد مجاز است. لطفاً دقایقی دیگر دوباره تلاش کنید.",
+          status: 429,
+          code: "RATE_LIMITED",
+          retryable: true,
+        }),
+        429,
+        { "Retry-After": String(rateCheck.retryAfterSeconds) }
+      );
+    }
+
+    const body = (await request.json().catch(() => null)) as ReportRequestBody | null;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "ساختار درخواست گزارش معتبر نیست.",
+          status: 400,
+          code: "INVALID_JSON_BODY",
+        }),
+        400
+      );
+    }
 
     const questionId =
       typeof body.questionId === "string" ? body.questionId.trim().slice(0, 120) : "";
@@ -265,35 +439,50 @@ export async function handleCreateReportPost(
         : null;
 
     if (!questionId || !packageId) {
-      return Response.json(
-        { ok: false, error: "اطلاعات سؤال معتبر نیست." },
-        { status: 400 }
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "اطلاعات سؤال معتبر نیست.",
+          status: 400,
+          code: "VALIDATION_ERROR",
+        }),
+        400
       );
     }
 
     if (!isValidReportCategory(category)) {
-      return Response.json(
-        { ok: false, error: "دسته گزارش انتخاب‌شده معتبر نیست." },
-        { status: 400 }
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "دسته گزارش انتخاب‌شده معتبر نیست.",
+          status: 400,
+          code: "VALIDATION_ERROR",
+        }),
+        400
       );
     }
 
     if (category === "other" && description.length === 0) {
-      return Response.json(
-        { ok: false, error: "برای گزینه «غیره»، نوشتن توضیحات الزامی است." },
-        { status: 400 }
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "برای گزینه «غیره»، نوشتن توضیحات الزامی است.",
+          status: 400,
+          code: "VALIDATION_ERROR",
+        }),
+        400
       );
     }
 
     const question = await deps.getQuestionById(questionId, packageId);
     if (!question) {
-      return Response.json(
-        { ok: false, error: "سؤال مورد نظر یافت نشد." },
-        { status: 404 }
+      return jsonNoStore(
+        buildPublicErrorPayload({
+          error: "سؤال مورد نظر یافت نشد.",
+          status: 404,
+          code: "NOT_FOUND",
+        }),
+        404
       );
     }
 
-    const db = await (deps.getDb ?? ensureSchema)();
     const now = new Date().toISOString();
 
     if (clientReportId) {
@@ -302,13 +491,13 @@ export async function handleCreateReportPost(
         args: [clientReportId],
       });
       if (existingByClientId.rows.length > 0) {
-        return Response.json(
+        return jsonNoStore(
           {
             ok: true,
             id: Number(existingByClientId.rows[0].id ?? 0),
             deduplicated: true,
           },
-          { status: 200 }
+          200
         );
       }
     }
@@ -322,8 +511,13 @@ export async function handleCreateReportPost(
         authenticatedUserId = sessionUser.id;
         sessionFirstName = sessionUser.profile?.firstName ?? null;
       }
-    } catch {
-      // Allow anonymous reporting even if student OAuth env vars are not configured
+    } catch (sessionErr) {
+      logWarn("reports", "report_optional_session_lookup", {
+        errorCode: "AUTH_REQUIRED",
+        category: "authentication",
+        retryable: false,
+        error: sessionErr,
+      });
     }
     const effectiveReporterName = reporterName || sessionFirstName || "";
 
@@ -347,9 +541,13 @@ export async function handleCreateReportPost(
             args: [questionId, category, tokenHash],
           });
       if (duplicateCheck.rows.length > 0) {
-        return Response.json(
-          { ok: false, error: "شما قبلاً این مورد را برای این سؤال گزارش کرده‌اید." },
-          { status: 409 }
+        return jsonNoStore(
+          buildPublicErrorPayload({
+            error: "شما قبلاً این مورد را برای این سؤال گزارش کرده‌اید.",
+            status: 409,
+            code: "DUPLICATE_RECORD",
+          }),
+          409
         );
       }
     }
@@ -383,13 +581,13 @@ export async function handleCreateReportPost(
           args: [clientReportId],
         });
         if (raced.rows.length > 0) {
-          return Response.json(
+          return jsonNoStore(
             {
               ok: true,
               id: Number(raced.rows[0].id ?? 0),
               deduplicated: true,
             },
-            { status: 200 }
+            200
           );
         }
       }
@@ -406,17 +604,22 @@ export async function handleCreateReportPost(
           sql: "UPDATE visitor_names SET last_activity_at = ? WHERE token_hash = ?",
           args: [now, tokenHash],
         }),
-      ]);
+      ]).catch((activityErr) => {
+        logWarn("reports", "update_visitor_activity_after_report", {
+          errorCode: "DB_WRITE_FAILED",
+          category: "database",
+          retryable: true,
+          error: activityErr,
+        });
+      });
     }
 
-    return Response.json(
-      { ok: true, id: insertedId },
-      { status: 201 }
-    );
-  } catch {
-    return Response.json(
-      { ok: false, error: "خطا در ثبت گزارش. لطفاً دوباره تلاش کنید." },
-      { status: 500 }
-    );
+    return jsonNoStore({ ok: true, id: insertedId }, 201);
+  } catch (err) {
+    return handleStudentRouteError(err, {
+      operation: "reports.create",
+      subsystem: "reports",
+      fallbackMessage: "خطا در ثبت گزارش. لطفاً دوباره تلاش کنید.",
+    });
   }
 }

@@ -1,46 +1,130 @@
 import { NextResponse } from "next/server";
+import { handleAdminRouteError, jsonNoStore } from "@/lib/admin-api-handlers";
+import { buildAdminErrorPayload } from "@/lib/app-errors";
 import { requireAdminSession } from "@/lib/auth";
 import { MAX_UPLOAD_IMAGE_BYTES } from "@/lib/image-assets";
 import { saveQuestionImageAsset } from "@/lib/image-assets-server";
+import { verifySameOriginMutationRequest } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
+const IMAGE_MULTIPART_OVERHEAD_BYTES = 1024 * 1024;
+
 export async function POST(request: Request) {
-  const auth = await requireAdminSession();
+  const operation = "admin.question_images.upload";
+  const originCheck = verifySameOriginMutationRequest(request);
+  if (!originCheck.ok) {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: originCheck.error,
+        status: originCheck.status,
+        operation,
+        code: "ORIGIN_FORBIDDEN",
+      }),
+      originCheck.status
+    );
+  }
+
+  let auth;
+  try {
+    auth = await requireAdminSession();
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation: `${operation}.auth`,
+      subsystem: "auth",
+      fallbackMessage: "خطا در بررسی دسترسی مدیر.",
+    });
+  }
   if (!auth.ok) {
-    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: auth.error,
+        status: auth.status,
+        operation,
+        code: auth.status === 401 ? "AUTH_REQUIRED" : "FORBIDDEN",
+      }),
+      auth.status
+    );
+  }
+
+  const rawContentLength = request.headers.get("content-length");
+  const contentLength = rawContentLength ? Number(rawContentLength) : 0;
+  if (
+    Number.isFinite(contentLength) &&
+    contentLength > MAX_UPLOAD_IMAGE_BYTES + IMAGE_MULTIPART_OVERHEAD_BYTES
+  ) {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: "حجم تصویر نباید بیش از ۴ مگابایت باشد.",
+        status: 413,
+        operation,
+        code: "PAYLOAD_TOO_LARGE",
+      }),
+      413
+    );
+  }
+
+  let formData: FormData;
+  try {
+    formData = await request.formData();
+  } catch {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: "فرمت درخواست بارگذاری تصویر معتبر نیست.",
+        status: 400,
+        operation,
+        code: "VALIDATION_ERROR",
+      }),
+      400
+    );
   }
 
   try {
-    const formData = await request.formData();
     const file = formData.get("file");
     if (!file || typeof file === "string") {
-      return NextResponse.json(
-        { ok: false, error: "فایل تصویر ارسال نشده است." },
-        { status: 400 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "فایل تصویر ارسال نشده است.",
+          status: 400,
+          operation,
+        }),
+        400
       );
     }
 
     if (file.size === 0) {
-      return NextResponse.json(
-        { ok: false, error: "فایل تصویر خالی است." },
-        { status: 400 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "فایل تصویر خالی است.",
+          status: 400,
+          operation,
+        }),
+        400
       );
     }
 
     if (file.size > MAX_UPLOAD_IMAGE_BYTES) {
-      return NextResponse.json(
-        { ok: false, error: "حجم تصویر نباید بیش از ۴ مگابایت باشد." },
-        { status: 413 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "حجم تصویر نباید بیش از ۴ مگابایت باشد.",
+          status: 413,
+          operation,
+          code: "PAYLOAD_TOO_LARGE",
+        }),
+        413
       );
     }
 
     const bytes = new Uint8Array(await file.arrayBuffer());
     const saved = await saveQuestionImageAsset(bytes);
     if (!saved.ok) {
-      return NextResponse.json(
-        { ok: false, error: saved.error },
-        { status: 400 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: saved.error,
+          status: 400,
+          operation,
+        }),
+        400
       );
     }
 
@@ -57,10 +141,11 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "خطا در بارگذاری فایل تصویر." },
-      { status: 500 }
-    );
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation,
+      subsystem: "images",
+      fallbackMessage: "خطا در بارگذاری فایل تصویر.",
+    });
   }
 }

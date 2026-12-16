@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import {
+  buildPublicErrorPayload,
+  classifyUnexpectedError,
+  createRequestId,
+} from "@/lib/app-errors";
+import { logError } from "@/lib/logger";
 import { validateSearchQueryParams } from "@/lib/question-search";
 import { searchPublicQuestionBank } from "@/lib/question-search-service";
 
@@ -11,8 +17,11 @@ export async function GET(request: Request) {
 
     if (!validation.ok) {
       return NextResponse.json(
-        { ok: false, error: validation.error },
-        { status: 400 }
+        buildPublicErrorPayload({
+          error: validation.error,
+          status: 400,
+        }),
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -35,10 +44,28 @@ export async function GET(request: Request) {
         },
       }
     );
-  } catch {
+  } catch (err) {
+    const requestId = createRequestId();
+    const classified = classifyUnexpectedError(err, {
+      fallbackMessage: "خطا در جستجوی بانک سوالات. لطفاً دوباره تلاش کنید.",
+    });
+    logError("search", "search_question_bank", {
+      requestId,
+      errorCode: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      error: err,
+    });
     return NextResponse.json(
-      { ok: false, error: "خطا در جستجوی بانک سوالات." },
-      { status: 500 }
+      buildPublicErrorPayload({
+        error: classified.userMessage,
+        status: classified.status,
+        code: classified.code,
+        category: classified.category,
+        retryable: classified.retryable,
+        requestId,
+      }),
+      { status: classified.status, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

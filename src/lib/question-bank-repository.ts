@@ -91,32 +91,36 @@ export class LibsqlQuestionBankRepository implements QuestionBankRepository {
 
   async upsertQuestionRecord(packageId: string, question: Question): Promise<void> {
     const db = await this.getDb();
-    await db.execute({
-      sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
-            VALUES (?, ?, 'upsert', ?, ?)
-            ON CONFLICT(package_id, id) DO UPDATE SET
-              action = 'upsert',
-              data_json = excluded.data_json,
-              updated_at = excluded.updated_at`,
-      args: [
-        question.id,
-        packageId,
-        JSON.stringify(question),
-        new Date().toISOString(),
-      ],
+    await withDbWriteLock(db, async () => {
+      await db.execute({
+        sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
+              VALUES (?, ?, 'upsert', ?, ?)
+              ON CONFLICT(package_id, id) DO UPDATE SET
+                action = 'upsert',
+                data_json = excluded.data_json,
+                updated_at = excluded.updated_at`,
+        args: [
+          question.id,
+          packageId,
+          JSON.stringify(question),
+          new Date().toISOString(),
+        ],
+      });
     });
   }
 
   async deleteQuestionRecord(id: string, packageId: string): Promise<void> {
     const db = await this.getDb();
-    await db.execute({
-      sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
-            VALUES (?, ?, 'delete', NULL, ?)
-            ON CONFLICT(package_id, id) DO UPDATE SET
-              action = 'delete',
-              data_json = NULL,
-              updated_at = excluded.updated_at`,
-      args: [id, packageId, new Date().toISOString()],
+    await withDbWriteLock(db, async () => {
+      await db.execute({
+        sql: `INSERT INTO question_records (id, package_id, action, data_json, updated_at)
+              VALUES (?, ?, 'delete', NULL, ?)
+              ON CONFLICT(package_id, id) DO UPDATE SET
+                action = 'delete',
+                data_json = NULL,
+                updated_at = excluded.updated_at`,
+        args: [id, packageId, new Date().toISOString()],
+      });
     });
   }
 
@@ -170,20 +174,22 @@ export class LibsqlQuestionBankRepository implements QuestionBankRepository {
 
   async saveBackup(backup: QuestionBankBackupData): Promise<void> {
     const db = await this.getDb();
-    await db.execute({
-      sql: `INSERT INTO question_bank_backups
-            (id, created_at, reason, package_count, question_count, checksum_sha256, compressed_bytes, archive_gz)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        backup.id,
-        backup.createdAt,
-        backup.reason,
-        backup.packageCount,
-        backup.questionCount,
-        backup.checksumSha256,
-        backup.compressedBytes,
-        Buffer.from(backup.archiveGz),
-      ],
+    await withDbWriteLock(db, async () => {
+      await db.execute({
+        sql: `INSERT INTO question_bank_backups
+              (id, created_at, reason, package_count, question_count, checksum_sha256, compressed_bytes, archive_gz)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          backup.id,
+          backup.createdAt,
+          backup.reason,
+          backup.packageCount,
+          backup.questionCount,
+          backup.checksumSha256,
+          backup.compressedBytes,
+          Buffer.from(backup.archiveGz),
+        ],
+      });
     });
   }
 

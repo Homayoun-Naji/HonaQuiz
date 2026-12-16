@@ -266,7 +266,7 @@ function resolvePublicImagePath(publicDir: string, imageSrc: string): string | n
   }
 
   try {
-    const realTarget = fs.realpathSync(current);
+    const realTarget = fs.realpathSync(/*turbopackIgnore: true*/ current);
     if (!realTarget.startsWith(realImagesRoot + path.sep)) {
       return null;
     }

@@ -1,13 +1,33 @@
 import { NextResponse } from "next/server";
+import { handleAdminRouteError, jsonNoStore } from "@/lib/admin-api-handlers";
+import { buildAdminErrorPayload } from "@/lib/app-errors";
 import { requireAdminSession } from "@/lib/auth";
 import { exportQuestionBankArchive } from "@/lib/question-bank";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const auth = await requireAdminSession();
+  const operation = "admin.question_bank.export";
+  let auth;
+  try {
+    auth = await requireAdminSession();
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation: `${operation}.auth`,
+      subsystem: "auth",
+      fallbackMessage: "خطا در بررسی دسترسی مدیر.",
+    });
+  }
   if (!auth.ok) {
-    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: auth.error,
+        status: auth.status,
+        operation,
+        code: auth.status === 401 ? "AUTH_REQUIRED" : "FORBIDDEN",
+      }),
+      auth.status
+    );
   }
 
   try {
@@ -24,10 +44,11 @@ export async function GET() {
         "Cache-Control": "no-store",
       },
     });
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "خطا در تهیه خروجی فشرده بانک سوالات." },
-      { status: 500 }
-    );
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation,
+      subsystem: "question-bank",
+      fallbackMessage: "خطا در تهیه خروجی فشرده بانک سوالات.",
+    });
   }
 }

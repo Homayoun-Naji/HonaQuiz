@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import {
+  buildPublicErrorPayload,
+  classifyUnexpectedError,
+  createRequestId,
+} from "@/lib/app-errors";
+import { logError } from "@/lib/logger";
 import { checkPublicQuestionAttempt } from "@/lib/question-search-service";
 
 export const dynamic = "force-dynamic";
@@ -10,10 +16,14 @@ export async function POST(request: Request) {
       unknown
     > | null;
 
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json(
-        { ok: false, error: "درخواست نامعتبر است." },
-        { status: 400 }
+        buildPublicErrorPayload({
+          error: "درخواست نامعتبر است.",
+          status: 400,
+          code: "INVALID_JSON_BODY",
+        }),
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -21,8 +31,11 @@ export async function POST(request: Request) {
       typeof body.questionId === "string" ? body.questionId.trim() : "";
     if (!questionId || questionId.length > 128) {
       return NextResponse.json(
-        { ok: false, error: "شناسه سؤال معتبر نیست." },
-        { status: 400 }
+        buildPublicErrorPayload({
+          error: "شناسه سؤال معتبر نیست.",
+          status: 400,
+        }),
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -33,8 +46,11 @@ export async function POST(request: Request) {
       selectedIndexNum > 3
     ) {
       return NextResponse.json(
-        { ok: false, error: "گزینه انتخاب‌شده باید بین ۱ تا ۴ باشد." },
-        { status: 400 }
+        buildPublicErrorPayload({
+          error: "گزینه انتخاب‌شده باید بین ۱ تا ۴ باشد.",
+          status: 400,
+        }),
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -42,15 +58,21 @@ export async function POST(request: Request) {
     if (body.packageId !== undefined && body.packageId !== null) {
       if (typeof body.packageId !== "string") {
         return NextResponse.json(
-          { ok: false, error: "شناسه بسته معتبر نیست." },
-          { status: 400 }
+          buildPublicErrorPayload({
+            error: "شناسه بسته معتبر نیست.",
+            status: 400,
+          }),
+          { status: 400, headers: { "Cache-Control": "no-store" } }
         );
       }
       const trimmedPkg = body.packageId.trim();
       if (trimmedPkg.length > 128) {
         return NextResponse.json(
-          { ok: false, error: "شناسه بسته معتبر نیست." },
-          { status: 400 }
+          buildPublicErrorPayload({
+            error: "شناسه بسته معتبر نیست.",
+            status: 400,
+          }),
+          { status: 400, headers: { "Cache-Control": "no-store" } }
         );
       }
       if (trimmedPkg) {
@@ -66,8 +88,12 @@ export async function POST(request: Request) {
 
     if (!reveal) {
       return NextResponse.json(
-        { ok: false, error: "سؤال مورد نظر یافت نشد." },
-        { status: 404 }
+        buildPublicErrorPayload({
+          error: "سؤال مورد نظر یافت نشد.",
+          status: 404,
+          code: "NOT_FOUND",
+        }),
+        { status: 404, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -83,10 +109,28 @@ export async function POST(request: Request) {
         },
       }
     );
-  } catch {
+  } catch (err) {
+    const requestId = createRequestId();
+    const classified = classifyUnexpectedError(err, {
+      fallbackMessage: "خطا در بررسی پاسخ سؤال. لطفاً دوباره تلاش کنید.",
+    });
+    logError("search", "check_question_attempt", {
+      requestId,
+      errorCode: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      error: err,
+    });
     return NextResponse.json(
-      { ok: false, error: "خطا در بررسی پاسخ سؤال." },
-      { status: 500 }
+      buildPublicErrorPayload({
+        error: classified.userMessage,
+        status: classified.status,
+        code: classified.code,
+        category: classified.category,
+        retryable: classified.retryable,
+        requestId,
+      }),
+      { status: classified.status, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

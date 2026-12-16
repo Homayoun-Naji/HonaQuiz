@@ -1,36 +1,97 @@
 import { NextResponse } from "next/server";
+import { handleAdminRouteError, jsonNoStore } from "@/lib/admin-api-handlers";
+import { buildAdminErrorPayload } from "@/lib/app-errors";
 import { requireAdminSession } from "@/lib/auth";
 import { ensureSchema } from "@/lib/db";
 import { isValidReportStatus } from "@/lib/reports";
+import { verifySameOriginMutationRequest } from "@/lib/request-security";
+
+export const dynamic = "force-dynamic";
 
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireAdminSession();
-  if (!auth.ok) {
-    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+  const operation = "admin.reports.update";
+  const originCheck = verifySameOriginMutationRequest(request);
+  if (!originCheck.ok) {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: originCheck.error,
+        status: originCheck.status,
+        operation,
+        code: "ORIGIN_FORBIDDEN",
+      }),
+      originCheck.status
+    );
   }
 
+  let auth;
+  try {
+    auth = await requireAdminSession();
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation: `${operation}.auth`,
+      subsystem: "auth",
+      fallbackMessage: "خطا در بررسی دسترسی مدیر.",
+    });
+  }
+  if (!auth.ok) {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: auth.error,
+        status: auth.status,
+        operation,
+        code: auth.status === 401 ? "AUTH_REQUIRED" : "FORBIDDEN",
+      }),
+      auth.status
+    );
+  }
+
+  let reportIdStr: string | undefined;
   try {
     const { id } = await context.params;
+    reportIdStr = id;
     const reportId = Number(id);
     if (!Number.isInteger(reportId) || reportId <= 0) {
-      return NextResponse.json(
-        { ok: false, error: "شناسه گزارش معتبر نیست." },
-        { status: 400 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "شناسه گزارش معتبر نیست.",
+          status: 400,
+          operation,
+          resourceId: id,
+        }),
+        400
       );
     }
 
-    const body = (await request.json().catch(() => ({}))) as {
+    const body = (await request.json().catch(() => null)) as {
       status?: string;
       adminNote?: string;
-    };
+    } | null;
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "ساختار درخواست نامعتبر است.",
+          status: 400,
+          operation,
+          code: "INVALID_JSON_BODY",
+          resourceId: id,
+        }),
+        400
+      );
+    }
 
     if (!isValidReportStatus(body.status)) {
-      return NextResponse.json(
-        { ok: false, error: "وضعیت انتخاب‌شده معتبر نیست." },
-        { status: 400 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "وضعیت انتخاب‌شده معتبر نیست.",
+          status: 400,
+          operation,
+          resourceId: id,
+        }),
+        400
       );
     }
 
@@ -44,9 +105,14 @@ export async function PATCH(
       args: [reportId],
     });
     if (existing.rows.length === 0) {
-      return NextResponse.json(
-        { ok: false, error: "گزارش مورد نظر یافت نشد." },
-        { status: 404 }
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: "گزارش مورد نظر یافت نشد.",
+          status: 404,
+          operation,
+          resourceId: id,
+        }),
+        404
       );
     }
 
@@ -62,10 +128,13 @@ export async function PATCH(
       status: body.status,
       reviewedAt,
     });
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "خطا در به‌روزرسانی گزارش." },
-      { status: 500 }
-    );
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation,
+      subsystem: "reports",
+      fallbackMessage: "خطا در به‌روزرسانی گزارش.",
+      resourceId: reportIdStr,
+      operationStatus: "rolled_back",
+    });
   }
 }

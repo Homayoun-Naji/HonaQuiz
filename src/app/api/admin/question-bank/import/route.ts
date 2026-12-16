@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { handleAdminRouteError, jsonNoStore } from "@/lib/admin-api-handlers";
+import { buildAdminErrorPayload } from "@/lib/app-errors";
 import { requireAdminSession } from "@/lib/auth";
 import { importQuestionBankArchive } from "@/lib/question-bank";
 import { MAX_COMPRESSED_ARCHIVE_BYTES } from "@/lib/question-bank-archive";
+import { verifySameOriginMutationRequest } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
@@ -83,33 +86,103 @@ async function extractUploadBytes(request: Request): Promise<Uint8Array | null> 
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdminSession();
+  const operation = "admin.question_bank.import";
+  const originCheck = verifySameOriginMutationRequest(request);
+  if (!originCheck.ok) {
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: originCheck.error,
+        status: originCheck.status,
+        operation,
+        code: "ORIGIN_FORBIDDEN",
+        errors: [originCheck.error],
+      }),
+      originCheck.status
+    );
+  }
+
+  let auth;
+  try {
+    auth = await requireAdminSession();
+  } catch (err) {
+    return handleAdminRouteError(err, {
+      operation: `${operation}.auth`,
+      subsystem: "auth",
+      fallbackMessage: "خطا در بررسی دسترسی مدیر.",
+    });
+  }
   if (!auth.ok) {
-    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+    return jsonNoStore(
+      buildAdminErrorPayload({
+        error: auth.error,
+        status: auth.status,
+        operation,
+        code: auth.status === 401 ? "AUTH_REQUIRED" : "FORBIDDEN",
+      }),
+      auth.status
+    );
   }
 
   try {
-    const bytes = await extractUploadBytes(request);
+    let bytes: Uint8Array | null;
+    try {
+      bytes = await extractUploadBytes(request);
+    } catch (uploadErr) {
+      if (uploadErr instanceof Error && uploadErr.message === "FILE_TOO_LARGE") {
+        const msg = "حجم فایل ارسالی بیش از حد مجاز (۲۵ مگابایت) است.";
+        return jsonNoStore(
+          buildAdminErrorPayload({
+            error: msg,
+            status: 413,
+            operation,
+            code: "PAYLOAD_TOO_LARGE",
+            errors: [msg],
+          }),
+          413
+        );
+      }
+      const msg = "فرمت ارسال فایل آرشیو نامعتبر است.";
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: msg,
+          status: 400,
+          operation,
+          code: "VALIDATION_ERROR",
+          errors: [msg],
+        }),
+        400
+      );
+    }
+
     if (!bytes || bytes.byteLength === 0) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "فایل آرشیو ارسال نشده یا خالی است.",
-          errors: ["فایل آرشیو ارسال نشده یا خالی است."],
-        },
-        { status: 400 }
+      const msg = "فایل آرشیو ارسال نشده یا خالی است.";
+      return jsonNoStore(
+        buildAdminErrorPayload({
+          error: msg,
+          status: 400,
+          operation,
+          errors: [msg],
+        }),
+        400
       );
     }
 
     const result = await importQuestionBankArchive(bytes);
     if (!result.ok) {
-      return NextResponse.json(
-        {
-          ok: false,
+      return jsonNoStore(
+        buildAdminErrorPayload({
           error: result.error,
+          status: result.status,
+          operation,
+          operationStatus: result.operationStatus ?? "failed",
+          resourceId: result.backupId,
           errors: result.errors,
-        },
-        { status: result.status }
+          recommendedAction:
+            result.status === 400
+              ? "ساختار و خطاهای فایل آرشیو را برطرف کرده و دوباره درون‌ریزی را اجرا کنید (هیچ تغییری در بانک اعمال نشد)."
+              : "تغییرات بانک سوالات به‌صورت خودکار بازگشت داده شد؛ شناسه پیگیری و وضعیت سرویس پایگاه داده را بررسی کنید.",
+        }),
+        result.status
       );
     }
 
@@ -121,23 +194,11 @@ export async function POST(request: Request) {
       backup: result.backup,
     });
   } catch (err) {
-    if (err instanceof Error && err.message === "FILE_TOO_LARGE") {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "حجم فایل ارسالی بیش از حد مجاز (۲۵ مگابایت) است.",
-          errors: ["حجم فایل ارسالی بیش از حد مجاز (۲۵ مگابایت) است."],
-        },
-        { status: 413 }
-      );
-    }
-    return NextResponse.json(
-      {
-        ok: false,
-        error: "خطا در پردازش فایل آرشیو بانک سوالات.",
-        errors: ["خطا در پردازش فایل آرشیو بانک سوالات."],
-      },
-      { status: 500 }
-    );
+    return handleAdminRouteError(err, {
+      operation,
+      subsystem: "question-bank",
+      fallbackMessage: "خطا در پردازش فایل آرشیو بانک سوالات.",
+      operationStatus: "rolled_back",
+    });
   }
 }
