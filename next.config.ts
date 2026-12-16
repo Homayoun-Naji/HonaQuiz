@@ -16,6 +16,10 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   async headers() {
     return [
       {
