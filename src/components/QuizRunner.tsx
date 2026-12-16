@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Award,
@@ -72,9 +73,27 @@ export function QuizRunner({
   backHref,
   questions,
 }: QuizRunnerProps) {
-  const { user, effectiveStorageOwnerId, authStorageReady } = useStudentAccount();
+  const {
+    user,
+    effectiveStorageOwnerId,
+    authStorageReady,
+    syncState,
+    syncError,
+    syncNow,
+  } = useStudentAccount();
   const [firstName, setFirstName] = useState<string | null>(null);
-  const [reportingQuestionId, setReportingQuestionId] = useState<string | null>(null);
+  const [reportingState, setReportingState] = useState<{
+    packageId: string;
+    questionId: string;
+  } | null>(null);
+  const reportingQuestionId =
+    reportingState?.packageId === packageId ? reportingState.questionId : null;
+  const setReportingQuestionId = useCallback(
+    (questionId: string | null) => {
+      setReportingState(questionId ? { packageId, questionId } : null);
+    },
+    [packageId]
+  );
 
   const {
     hydrated,
@@ -83,6 +102,10 @@ export function QuizRunner({
     confirmSubmitOpen,
     setConfirmSubmitOpen,
     isSubmitting,
+    storageWarning,
+    dismissStorageWarning,
+    examSyncWarning,
+    dismissExamSyncWarning,
     openExamConfig,
     closeExamConfig,
     setExamConfigDuration,
@@ -101,16 +124,9 @@ export function QuizRunner({
   } = useExamSession({ packageId, questions });
 
   useEffect(() => {
-    setReportingQuestionId(null);
-  }, [packageId]);
-
-  useEffect(() => {
     if (!authStorageReady || isForeignAuthenticatedStorage(effectiveStorageOwnerId)) {
-      setFirstName(null);
       return;
     }
-
-    setFirstName(user?.profile?.firstName ?? getStoredFirstName());
 
     function handleNameUpdate(e: Event) {
       const custom = e as CustomEvent<string>;
@@ -121,9 +137,21 @@ export function QuizRunner({
       );
     }
 
+    const syncTimer = window.setTimeout(() => {
+      setFirstName(user?.profile?.firstName ?? getStoredFirstName());
+    }, 0);
+
     window.addEventListener(NAME_UPDATED_EVENT, handleNameUpdate);
-    return () => window.removeEventListener(NAME_UPDATED_EVENT, handleNameUpdate);
+    return () => {
+      window.clearTimeout(syncTimer);
+      window.removeEventListener(NAME_UPDATED_EVENT, handleNameUpdate);
+    };
   }, [authStorageReady, effectiveStorageOwnerId, user?.profile?.firstName]);
+
+  const effectiveFirstName =
+    authStorageReady && !isForeignAuthenticatedStorage(effectiveStorageOwnerId)
+      ? (user?.profile?.firstName ?? firstName)
+      : null;
 
   const isExamRunning = examState.status === "in_progress";
   const isExamReview = examState.status === "submitted" && examState.view === "review";
@@ -145,7 +173,9 @@ export function QuizRunner({
             : 0;
 
   const activeIndexRef = useRef(activeIndex);
-  activeIndexRef.current = activeIndex;
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const navigateToQuestion = useCallback(
     (nextIndex: number) => {
@@ -219,6 +249,48 @@ export function QuizRunner({
     );
   }
 
+  const warningBanner =
+    storageWarning || examSyncWarning ? (
+      <div className="space-y-2">
+        {storageWarning && (
+          <div
+            role="alert"
+            className="flex items-start justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{storageWarning}</span>
+            </div>
+            <button
+              type="button"
+              onClick={dismissStorageWarning}
+              className="shrink-0 font-semibold underline hover:no-underline"
+            >
+              متوجه شدم
+            </button>
+          </div>
+        )}
+        {examSyncWarning && (
+          <div
+            role="alert"
+            className="flex items-start justify-between gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-[#DC2626]"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{examSyncWarning}</span>
+            </div>
+            <button
+              type="button"
+              onClick={dismissExamSyncWarning}
+              className="shrink-0 font-semibold underline hover:no-underline"
+            >
+              بستن
+            </button>
+          </div>
+        )}
+      </div>
+    ) : null;
+
   // 1. Not Started / Configuring Exam Mode
   if (
     practiceState.status === "inactive" &&
@@ -226,24 +298,27 @@ export function QuizRunner({
   ) {
     const defaultDuration = getExamDurationBounds(questions.length).defaultSeconds;
     return (
-      <QuizModeSelector
-        packageId={packageId}
-        packageTitle={packageTitle}
-        categoryTitle={categoryTitle}
-        backHref={backHref}
-        questionCount={questions.length}
-        isConfiguringExam={examState.status === "configuring"}
-        durationSeconds={
-          examState.status === "configuring"
-            ? examState.selectedDurationSeconds
-            : defaultDuration
-        }
-        onOpenExamConfig={openExamConfig}
-        onCloseExamConfig={closeExamConfig}
-        onDurationChange={setExamConfigDuration}
-        onStartPractice={startPractice}
-        onStartExam={startExam}
-      />
+      <div className="space-y-4">
+        {warningBanner && <div className="max-w-2xl mx-auto">{warningBanner}</div>}
+        <QuizModeSelector
+          packageId={packageId}
+          packageTitle={packageTitle}
+          categoryTitle={categoryTitle}
+          backHref={backHref}
+          questionCount={questions.length}
+          isConfiguringExam={examState.status === "configuring"}
+          durationSeconds={
+            examState.status === "configuring"
+              ? examState.selectedDurationSeconds
+              : defaultDuration
+          }
+          onOpenExamConfig={openExamConfig}
+          onCloseExamConfig={closeExamConfig}
+          onDurationChange={setExamConfigDuration}
+          onStartPractice={startPractice}
+          onStartExam={startExam}
+        />
+      </div>
     );
   }
 
@@ -251,6 +326,7 @@ export function QuizRunner({
   if (examState.status === "completed") {
     return (
       <div className="max-w-2xl mx-auto space-y-6">
+        {warningBanner}
         <div className="card-surface p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div className="space-y-1">
@@ -351,6 +427,24 @@ export function QuizRunner({
 
     return (
       <div className="max-w-2xl mx-auto space-y-6">
+        {warningBanner}
+        {user?.profileCompleted && syncState === "error" && syncError && (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900"
+          >
+            <span>
+              نتیجه در این دستگاه ذخیره شد، اما همگام‌سازی ابری با خطا مواجه شد: {syncError}
+            </span>
+            <button
+              type="button"
+              onClick={() => void syncNow()}
+              className="shrink-0 rounded-lg border border-amber-300 bg-white px-2.5 py-1 font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              تلاش مجدد
+            </button>
+          </div>
+        )}
         <div className="card-surface p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div className="space-y-1">
@@ -414,7 +508,7 @@ export function QuizRunner({
           </div>
 
           <p className="text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 rounded-xl p-4 border border-slate-200/70">
-            {getEncouragingMessage(headlinePercentage, firstName)}
+            {getEncouragingMessage(headlinePercentage, effectiveFirstName)}
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -521,7 +615,7 @@ export function QuizRunner({
 
           {isExamSession && (
             <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3 text-xs text-slate-600 leading-relaxed">
-              مرور پاسخ‌ها و پاسخنامه تشریحی فقط در همین نشست فعال مرورگر در دسترس است و با بستن مرورگر به‌صورت خودکار پاک می‌شود.
+              مرور پاسخ‌ها فقط در همین نشست فعال مرورگر در دسترس است و با بستن مرورگر به‌صورت خودکار پاک می‌شود.
             </div>
           )}
 
@@ -538,7 +632,7 @@ export function QuizRunner({
                 className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#2563EB] bg-[#EFF6FF] hover:bg-blue-100 text-[#1E40AF] font-semibold py-3 px-5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               >
                 <Eye className="w-4 h-4" aria-hidden="true" />
-                مرور پاسخ‌ها و پاسخنامه تشریحی
+                مرور پاسخ‌ها
               </Link>
             )}
             <button
@@ -628,6 +722,7 @@ export function QuizRunner({
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
+      {warningBanner}
       {/* Top Status Bar */}
       <div className="card-surface p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>

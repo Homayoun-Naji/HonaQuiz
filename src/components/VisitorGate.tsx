@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogIn } from "lucide-react";
+import { LogIn, AlertCircle } from "lucide-react";
 import { Modal, ModalBody } from "@/components/ui/Modal";
 import { useStudentAccount } from "@/components/StudentAuthProvider";
+import { fetchWithTimeout } from "@/lib/client-api";
 import {
   NAME_UPDATED_EVENT,
   getOrCreateVisitorToken,
@@ -20,19 +21,20 @@ export function VisitorGate() {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const isProfileRoute = pathname?.startsWith("/profile") ?? false;
-  const { status, user, authStorageReady, signInWithGoogle } = useStudentAccount();
+  const {
+    status,
+    user,
+    authStorageReady,
+    authActionError,
+    clearAuthActionError,
+    signInWithGoogle,
+  } = useStudentAccount();
   const [showPrompt, setShowPrompt] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (isAdminRoute) {
-      setShowPrompt(false);
-      return;
-    }
-
-    if (status === "loading" || !authStorageReady) {
-      setShowPrompt(false);
+    if (isAdminRoute || status === "loading" || !authStorageReady) {
       return;
     }
 
@@ -42,11 +44,13 @@ export function VisitorGate() {
         ? (user?.profile?.firstName ?? null)
         : getStoredFirstName();
 
-    if (status === "authenticated" || isProfileRoute || existingName) {
-      setShowPrompt(false);
-    } else {
-      setShowPrompt(true);
-    }
+    const promptTimer = window.setTimeout(() => {
+      if (status === "authenticated" || isProfileRoute || existingName) {
+        setShowPrompt(false);
+      } else {
+        setShowPrompt(true);
+      }
+    }, 0);
 
     try {
       const alreadyTracked = window.sessionStorage.getItem(SESSION_TRACKED_KEY);
@@ -89,6 +93,9 @@ export function VisitorGate() {
     } catch {
       // Ignore sessionStorage restrictions
     }
+    return () => {
+      window.clearTimeout(promptTimer);
+    };
   }, [
     authStorageReady,
     isAdminRoute,
@@ -108,7 +115,7 @@ export function VisitorGate() {
     const token = getOrCreateVisitorToken();
 
     try {
-      await fetch("/api/visit", {
+      await fetchWithTimeout("/api/visit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -116,9 +123,10 @@ export function VisitorGate() {
           firstName: clean,
           countVisit: false,
         }),
+        timeoutMs: 8_000,
       });
     } catch {
-      // Non-blocking
+      // Non-blocking visitor name telemetry
     } finally {
       setSubmitting(false);
       setShowPrompt(false);
@@ -188,12 +196,24 @@ export function VisitorGate() {
           </p>
           <button
             type="button"
-            onClick={() => void signInWithGoogle()}
+            onClick={() => {
+              clearAuthActionError();
+              void signInWithGoogle();
+            }}
             className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] font-medium py-2 px-4 text-xs transition-colors"
           >
             <LogIn className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
             <span>ورود با حساب گوگل</span>
           </button>
+          {authActionError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 p-2.5 text-[11px] text-[#DC2626]"
+            >
+              <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{authActionError}</span>
+            </div>
+          )}
         </div>
       </ModalBody>
     </Modal>

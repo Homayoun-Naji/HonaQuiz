@@ -3,12 +3,14 @@
 import { useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Clock, Flag } from "lucide-react";
 import { Modal, ModalBody, ModalHeader } from "@/components/ui/Modal";
+import { useStudentAccount } from "@/components/StudentAuthProvider";
 import { REPORT_CATEGORIES, type ReportCategory } from "@/lib/reports";
 import {
   createClientRequestId,
   enqueueOfflineReport,
 } from "@/lib/offline-outbox";
 import { getOrCreateVisitorToken, getStoredFirstName } from "@/lib/storage";
+import { fetchWithTimeout, parseApiErrorResponse } from "@/lib/client-api";
 
 interface QuestionReportModalProps {
   questionId: string;
@@ -21,6 +23,7 @@ export function QuestionReportModal({
   packageId,
   onClose,
 }: QuestionReportModalProps) {
+  const { effectiveStorageOwnerId } = useStudentAccount();
   const [category, setCategory] = useState<ReportCategory | null>(null);
   const [description, setDescription] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -56,43 +59,67 @@ export function QuestionReportModal({
       visitorToken: getOrCreateVisitorToken() || undefined,
     };
 
-    try {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        await enqueueOfflineReport(payload);
+    const outboxOwnerId = effectiveStorageOwnerId ?? "guest";
+
+    async function queueOfflineSafely(fallbackMessage?: string): Promise<boolean> {
+      try {
+        await enqueueOfflineReport(payload, outboxOwnerId);
         setQueuedOffline(true);
         setSubmitted(true);
+        return true;
+      } catch (queueError) {
+        const msg =
+          queueError instanceof Error && queueError.message
+            ? queueError.message
+            : fallbackMessage ||
+              "امکان ارسال آنلاین گزارش یا ذخیره در صف آفلاین این مرورگر وجود ندارد.";
+        setSubmitError(msg);
+        return false;
+      }
+    }
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        await queueOfflineSafely();
         return;
       }
 
-      const res = await fetch("/api/reports", {
+      const res = await fetchWithTimeout("/api/reports", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        timeoutMs: 15_000,
       });
 
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-      };
-
       if (res.status >= 500) {
-        await enqueueOfflineReport(payload);
-        setQueuedOffline(true);
-        setSubmitted(true);
+        await queueOfflineSafely(
+          "سرور موقتاً در دسترس نیست و ذخیره گزارش در صف آفلاین مرورگر نیز ناموفق بود."
+        );
         return;
       }
 
-      if (!res.ok || !data.ok) {
-        setSubmitError(data.error || "ثبت گزارش با خطا مواجه شد.");
+      if (!res.ok) {
+        const parsed = await parseApiErrorResponse(
+          res,
+          "ثبت گزارش با خطا مواجه شد."
+        );
+        setSubmitError(parsed.message);
+        return;
+      }
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+      };
+
+      if (!data.ok) {
+        setSubmitError("پاسخ سرور برای ثبت گزارش معتبر نبود. لطفاً دوباره تلاش کنید.");
         return;
       }
 
       setQueuedOffline(false);
       setSubmitted(true);
     } catch {
-      await enqueueOfflineReport(payload);
-      setQueuedOffline(true);
-      setSubmitted(true);
+      await queueOfflineSafely();
     } finally {
       setSubmitting(false);
     }

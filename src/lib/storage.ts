@@ -18,6 +18,13 @@ export const EXAM_SUBMIT_LOCK_PREFIX = "honaquiz_exam_submit_lock_";
 
 export const PROGRESS_UPDATED_EVENT = "honaquiz-progress-updated";
 export const NAME_UPDATED_EVENT = "honaquiz-name-updated";
+export const STORAGE_WARNING_EVENT = "honaquiz-storage-warning";
+
+export interface StorageWarningDetail {
+  operation: string;
+  reason: "quota_exceeded" | "restricted" | "unavailable";
+  message: string;
+}
 
 const MAX_FINALIZED_ATTEMPTS_HISTORY = 100;
 const SUBMIT_LOCK_TTL_MS = 5000;
@@ -32,6 +39,66 @@ function dispatchBrowserEvent(name: string, detail?: unknown): void {
     }
   } catch {
     // Ignore environments without CustomEvent
+  }
+}
+
+function classifyStorageFailure(err: unknown): {
+  reason: StorageWarningDetail["reason"];
+  message: string;
+} {
+  const domErr = err as { name?: string; message?: string } | null;
+  const name = domErr?.name ?? "";
+  if (
+    name === "QuotaExceededError" ||
+    name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+    /quota/i.test(domErr?.message ?? "")
+  ) {
+    return {
+      reason: "quota_exceeded",
+      message:
+        "فضای ذخیره‌سازی مرورگر پر شده است و ممکن است آخرین تغییرات به‌صورت محلی ذخیره نشوند. لطفاً بخشی از داده‌های غیرضروری مرورگر را پاک کنید.",
+    };
+  }
+  if (name === "SecurityError" || name === "InvalidStateError") {
+    return {
+      reason: "restricted",
+      message:
+        "حافظه مرورگر در حالت خصوصی (Private/Incognito) یا با تنظیمات فعلی مسدود است؛ پیشرفت شما ممکن است پس از بستن صفحه ذخیره نماند.",
+    };
+  }
+  return {
+    reason: "unavailable",
+    message:
+      "امکان ذخیره‌سازی محلی در مرورگر وجود ندارد؛ پیشرفت شما ممکن است پس از بستن صفحه حفظ نشود.",
+  };
+}
+
+function trySetStorageItem(
+  storage: Storage | undefined,
+  key: string,
+  value: string,
+  operation: string
+): boolean {
+  if (!storage) {
+    dispatchBrowserEvent(STORAGE_WARNING_EVENT, {
+      operation,
+      reason: "unavailable",
+      message:
+        "حافظه مرورگر در دسترس نیست؛ پیشرفت شما ممکن است پس از بستن صفحه حفظ نشود.",
+    } satisfies StorageWarningDetail);
+    return false;
+  }
+  try {
+    storage.setItem(key, value);
+    return true;
+  } catch (err) {
+    const classified = classifyStorageFailure(err);
+    dispatchBrowserEvent(STORAGE_WARNING_EVENT, {
+      operation,
+      reason: classified.reason,
+      message: classified.message,
+    } satisfies StorageWarningDetail);
+    return false;
   }
 }
 
@@ -170,8 +237,8 @@ export function getCompletedResult(packageId: string): CompletedPackageResult | 
   return map[packageId] ?? null;
 }
 
-export function saveCompletedResult(result: CompletedPackageResult): void {
-  if (typeof window === "undefined") return;
+export function saveCompletedResult(result: CompletedPackageResult): boolean {
+  if (typeof window === "undefined") return false;
   try {
     const map = getCompletedResultsMap();
     // Exam Mode detailed answers must never be stored in persistent localStorage.
@@ -204,10 +271,18 @@ export function saveCompletedResult(result: CompletedPackageResult): void {
       ...(typeof result.timedOut === "boolean" ? { timedOut: result.timedOut } : {}),
       ...(answers ? { answers } : {}),
     };
-    window.localStorage.setItem(RESULTS_KEY, JSON.stringify(map));
-    dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { packageId: result.packageId });
+    const saved = trySetStorageItem(
+      window.localStorage,
+      RESULTS_KEY,
+      JSON.stringify(map),
+      "save_completed_result"
+    );
+    if (saved) {
+      dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { packageId: result.packageId });
+    }
+    return saved;
   } catch {
-    // Graceful fallback
+    return false;
   }
 }
 
@@ -347,8 +422,8 @@ export function readPendingSyncState(userId: string): PendingSyncState {
   }
 }
 
-function writePendingSyncState(state: PendingSyncState): void {
-  if (typeof window === "undefined") return;
+function writePendingSyncState(state: PendingSyncState): boolean {
+  if (typeof window === "undefined") return false;
   try {
     const hasPending =
       Object.keys(state.results).length > 0 ||
@@ -356,11 +431,16 @@ function writePendingSyncState(state: PendingSyncState): void {
       Boolean(state.hasPendingGuestMigration);
     if (!hasPending) {
       window.localStorage.removeItem(PENDING_SYNC_KEY);
-      return;
+      return true;
     }
-    window.localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(state));
+    return trySetStorageItem(
+      window.localStorage,
+      PENDING_SYNC_KEY,
+      JSON.stringify(state),
+      "write_pending_sync"
+    );
   } catch {
-    // Graceful fallback
+    return false;
   }
 }
 
@@ -584,16 +664,42 @@ export function clearUserScopedStorageOnSignOut(
       dispatchBrowserEvent(PROGRESS_UPDATED_EVENT, { signedOut: true });
     }
 
+    const ownerToMatch = expectedUserId || (currentOwner !== "guest" ? currentOwner : null);
     const pendingRaw = window.localStorage.getItem(PENDING_SYNC_KEY);
     if (pendingRaw) {
       try {
         const parsed = JSON.parse(pendingRaw) as { userId?: string } | null;
-        const ownerToMatch = expectedUserId || (currentOwner !== "guest" ? currentOwner : null);
         if (parsed && ownerToMatch && parsed.userId === ownerToMatch) {
           window.localStorage.removeItem(PENDING_SYNC_KEY);
         }
       } catch {
         window.localStorage.removeItem(PENDING_SYNC_KEY);
+      }
+    }
+
+    const fallbackOutboxRaw = window.localStorage.getItem(
+      "honaquiz_report_outbox_fallback_v1"
+    );
+    if (fallbackOutboxRaw && ownerToMatch) {
+      try {
+        const parsedOutbox = JSON.parse(fallbackOutboxRaw) as unknown;
+        if (Array.isArray(parsedOutbox)) {
+          const remaining = parsedOutbox.filter((item) => {
+            if (!item || typeof item !== "object") return false;
+            const owner = (item as { ownerId?: unknown }).ownerId;
+            return owner !== ownerToMatch;
+          });
+          if (remaining.length === 0) {
+            window.localStorage.removeItem("honaquiz_report_outbox_fallback_v1");
+          } else {
+            window.localStorage.setItem(
+              "honaquiz_report_outbox_fallback_v1",
+              JSON.stringify(remaining)
+            );
+          }
+        }
+      } catch {
+        window.localStorage.removeItem("honaquiz_report_outbox_fallback_v1");
       }
     }
   } catch {
@@ -618,16 +724,14 @@ export function readStoredActiveExamSession(packageId: string): unknown {
   }
 }
 
-export function saveActiveExamSession(session: ActiveExamSession): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(
-      getActiveExamStorageKey(session.packageId),
-      JSON.stringify(session)
-    );
-  } catch {
-    // Graceful fallback
-  }
+export function saveActiveExamSession(session: ActiveExamSession): boolean {
+  if (typeof window === "undefined") return false;
+  return trySetStorageItem(
+    window.localStorage,
+    getActiveExamStorageKey(session.packageId),
+    JSON.stringify(session),
+    "save_active_exam_session"
+  );
 }
 
 export function clearActiveExamSession(packageId: string): void {
@@ -639,8 +743,8 @@ export function clearActiveExamSession(packageId: string): void {
   }
 }
 
-export function saveExamSessionReview(review: SessionExamReview): void {
-  if (typeof window === "undefined" || !window.sessionStorage) return;
+export function saveExamSessionReview(review: SessionExamReview): boolean {
+  if (typeof window === "undefined" || !window.sessionStorage) return false;
   try {
     const cleanAnswers = sanitizeCompletedAnswers(review.answers) ?? {};
     const payload: SessionExamReview = {
@@ -649,12 +753,14 @@ export function saveExamSessionReview(review: SessionExamReview): void {
       answers: cleanAnswers,
       submittedAt: review.submittedAt,
     };
-    window.sessionStorage.setItem(
+    return trySetStorageItem(
+      window.sessionStorage,
       getExamReviewStorageKey(review.packageId),
-      JSON.stringify(payload)
+      JSON.stringify(payload),
+      "save_exam_session_review"
     );
   } catch {
-    // Graceful fallback
+    return false;
   }
 }
 
