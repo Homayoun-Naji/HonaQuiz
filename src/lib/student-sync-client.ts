@@ -1,6 +1,11 @@
 import type { CompletedPackageResult } from "@/types/quiz";
 import type { StudentSyncResponse } from "@/types/student";
 import {
+  describeClientFetchException,
+  fetchWithTimeout,
+  parseApiErrorResponse,
+} from "./client-api.ts";
+import {
   applyPendingSyncOverlay,
   clearPendingSyncItems,
   enqueuePendingPackageReset,
@@ -23,6 +28,9 @@ export type SyncAttemptOutcome =
   | {
       ok: false;
       error: string;
+      status?: number;
+      code?: string;
+      retryable: boolean;
     };
 
 async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
@@ -32,13 +40,27 @@ async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
   const syncedResetPackages: string[] = [];
 
   for (const [pkgId, resetAt] of Object.entries(pending.resets)) {
-    const resetRes = await fetch("/api/student/progress/reset", {
+    const resetRes = await fetchWithTimeout("/api/student/progress/reset", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ packageId: pkgId, resetAt }),
+      timeoutMs: 15_000,
     });
     if (!resetRes.ok) {
-      return { ok: false, error: "همگام‌سازی بازنشانی بسته با خطا مواجه شد." };
+      const parsedResetErr = await parseApiErrorResponse(
+        resetRes,
+        "همگام‌سازی بازنشانی بسته با خطا مواجه شد."
+      );
+      return {
+        ok: false,
+        error:
+          resetRes.status === 401
+            ? "نشست ورود شما منقضی شده است. تغییرات محلی شما حفظ شده‌اند؛ برای همگام‌سازی دوباره با گوگل وارد شوید."
+            : parsedResetErr.message,
+        status: resetRes.status,
+        code: parsedResetErr.code,
+        retryable: parsedResetErr.retryable,
+      };
     }
     syncedResetPackages.push(pkgId);
   }
@@ -57,7 +79,7 @@ async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
 
   const visitorToken = isGuestMigration ? getOrCreateVisitorToken() : "";
 
-  const res = await fetch("/api/student/sync", {
+  const res = await fetchWithTimeout("/api/student/sync", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -65,20 +87,40 @@ async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
       ...(visitorToken ? { visitorToken } : {}),
       migrateGuest: isGuestMigration,
     }),
+    timeoutMs: 20_000,
   });
+
+  if (!res.ok) {
+    const parsedErr = await parseApiErrorResponse(
+      res,
+      "همگام‌سازی با سرور با خطا مواجه شد."
+    );
+    return {
+      ok: false,
+      error:
+        res.status === 401
+          ? "نشست ورود شما منقضی شده است. پیشرفت محلی شما در این مرورگر محفوظ است؛ برای همگام‌سازی دوباره با گوگل وارد شوید."
+          : parsedErr.message,
+      status: res.status,
+      code: parsedErr.code,
+      retryable: parsedErr.retryable,
+    };
+  }
 
   const data = (await res.json().catch(() => null)) as
     | StudentSyncResponse
     | { ok?: false; error?: string }
     | null;
 
-  if (!res.ok || !data || !data.ok) {
+  if (!data || !data.ok) {
     return {
       ok: false,
       error:
         data && "error" in data && data.error
           ? data.error
-          : "همگام‌سازی با سرور با خطا مواجه شد.",
+          : "پاسخ دریافتی از سرور همگام‌سازی نامعتبر است.",
+      status: res.status,
+      retryable: true,
     };
   }
 
@@ -100,7 +142,7 @@ async function executeSyncForUser(userId: string): Promise<SyncAttemptOutcome> {
 
 export async function syncAccountProgress(userId: string): Promise<SyncAttemptOutcome> {
   if (!userId || typeof window === "undefined") {
-    return { ok: false, error: "شناسه کاربری معتبر نیست." };
+    return { ok: false, error: "شناسه کاربری معتبر نیست.", retryable: false };
   }
 
   const existingPromise = inFlightSyncByUser.get(userId);
@@ -109,10 +151,17 @@ export async function syncAccountProgress(userId: string): Promise<SyncAttemptOu
   }
 
   const promise = executeSyncForUser(userId)
-    .catch(() => ({
-      ok: false as const,
-      error: "خطا در برقراری ارتباط با سرور برای همگام‌سازی.",
-    }))
+    .catch((err) => {
+      const described = describeClientFetchException(
+        err,
+        "خطا در برقراری ارتباط با سرور برای همگام‌سازی. اطلاعات شما به‌صورت محلی ذخیره شده است."
+      );
+      return {
+        ok: false as const,
+        error: described.message,
+        retryable: described.retryable,
+      };
+    })
     .finally(() => {
       inFlightSyncByUser.delete(userId);
     });

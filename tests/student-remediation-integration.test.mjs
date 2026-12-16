@@ -44,14 +44,12 @@ import {
   FINALIZED_ATTEMPTS_KEY,
   NAME_KEY,
   PENDING_SYNC_KEY,
-  RESULTS_KEY,
   RESULTS_OWNER_KEY,
   applyPendingSyncOverlay,
   clearUserScopedStorageOnSignOut,
   enqueuePendingPackageReset,
   enqueuePendingSyncResult,
   getCompletedResult,
-  getCompletedResultsMap,
   getResultsOwner,
   isForeignAuthenticatedStorage,
   prepareStorageForAuthenticatedUser,
@@ -952,27 +950,30 @@ test("Shared-browser user switches, multi-tab sign-out, delayed guest migration,
 // D. Admin / Student Authorization Isolation & UI Regression Checks
 // ============================================================================
 
-test("Admin and student authentication systems remain strictly isolated", async () => {
-  // Admin auth reads hq_admin_session HMAC tokens and never consults student_sessions or authjs.session-token
+test("Admin and student authorization systems enforce strict privilege separation", async () => {
+  // Admin auth uses Google OAuth + DB admin_accounts table and rejects non-admin / unauthenticated users
   const adminAuthSrc = fs.readFileSync(
     path.join(ROOT, "src", "lib", "auth.ts"),
     "utf-8"
   );
-  assert.ok(adminAuthSrc.includes('SESSION_COOKIE_NAME = "hq_admin_session"'));
-  assert.ok(adminAuthSrc.includes("cookieStore.get(SESSION_COOKIE_NAME)"));
-  assert.ok(!adminAuthSrc.includes("authjs.session-token"));
-  assert.ok(!adminAuthSrc.includes("student_sessions"));
-  assert.ok(adminAuthSrc.includes("status: 401"));
+  const adminRepoSrc = fs.readFileSync(
+    path.join(ROOT, "src", "lib", "admin-auth-repository.ts"),
+    "utf-8"
+  );
+  assert.ok(adminAuthSrc.includes("resolveAdminAccessFromUser"));
+  assert.ok(adminRepoSrc.includes("admin_accounts"));
+  assert.ok(adminRepoSrc.includes("email_verified"));
+  assert.ok(adminRepoSrc.includes("status: 401"));
+  assert.ok(adminRepoSrc.includes("status: 403"));
+  assert.ok(!adminAuthSrc.includes("ADMIN_BOOTSTRAP_EMAIL"));
 
-  // Student route handlers reject requests that only carry an admin cookie (return 401)
-  const adminCookieReq = new Request("http://localhost/api/student/profile", {
-    headers: { Cookie: "hq_admin_session=fake-payload.fake-sig" },
-  });
+  // Student route handlers require authenticated student session
+  const unauthReq = new Request("http://localhost/api/student/profile");
   const profileUnauth = await handleStudentProfileGet({
     getSessionUser: async () => null,
   });
   assert.equal(profileUnauth.status, 401);
-  const profilePutUnauth = await handleStudentProfilePut(adminCookieReq, {
+  const profilePutUnauth = await handleStudentProfilePut(unauthReq, {
     getSessionUser: async () => null,
   });
   assert.equal(profilePutUnauth.status, 401);
@@ -980,20 +981,27 @@ test("Admin and student authentication systems remain strictly isolated", async 
     getSessionUser: async () => null,
   });
   assert.equal(syncUnauth.status, 401);
-  const resetUnauth = await handleStudentProgressResetPost(adminCookieReq, {
+  const resetUnauth = await handleStudentProgressResetPost(unauthReq, {
     getSessionUser: async () => null,
   });
   assert.equal(resetUnauth.status, 401);
 
   for (const relPath of [
     ["src", "app", "api", "admin", "stats", "route.ts"],
-    ["src", "app", "api", "admin", "users", "route.ts"],
     ["src", "app", "api", "admin", "reports", "route.ts"],
   ]) {
     const src = fs.readFileSync(path.join(ROOT, ...relPath), "utf-8");
     assert.ok(src.includes("requireAdminSession()"));
     assert.ok(src.includes("status: auth.status"));
     assert.ok(!src.includes("student-auth"));
+  }
+
+  for (const relPath of [
+    ["src", "app", "api", "admin", "admins", "route.ts"],
+    ["src", "app", "api", "admin", "admins", "[id]", "route.ts"],
+  ]) {
+    const src = fs.readFileSync(path.join(ROOT, ...relPath), "utf-8");
+    assert.ok(src.includes("requireSuperAdminSession"));
   }
 
   for (const relPath of [
@@ -1004,7 +1012,7 @@ test("Admin and student authentication systems remain strictly isolated", async 
     const src = fs.readFileSync(path.join(ROOT, ...relPath), "utf-8");
     assert.ok(src.includes("@/lib/student-auth"));
     assert.ok(!src.includes("requireAdminSession"));
-    assert.ok(!src.includes("hq_admin_session"));
+    assert.ok(!src.includes("requireSuperAdminSession"));
   }
 
   // GreetingBanner spacing check (no space before exclamation mark)

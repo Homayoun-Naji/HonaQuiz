@@ -16,7 +16,126 @@ interface ExtendedAdapterUser extends AdapterUser {
 }
 
 const EXPIRED_SESSION_CLEANUP_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+export const ADMIN_PASSWORD_SESSION_MAX_AGE_SECONDS = 60 * 60 * 12; // 12 hours
 const lastCleanupByDb = new WeakMap<Client, number>();
+
+export async function createDatabaseSessionWithMethod(
+  params: {
+    sessionToken: string;
+    userId: string;
+    expires: Date;
+    authMethod: "google" | "credentials";
+  },
+  getDb: () => Promise<Client> = ensureSchema
+): Promise<AdapterSession> {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const expiresIso = params.expires.toISOString();
+
+  await withDbWriteLock(db, async () => {
+    const tx = await db.transaction("write");
+    try {
+      if (params.authMethod === "credentials") {
+        const eligibleRes = await tx.execute({
+          sql: `SELECT adm.role,
+                       adm.password_hash,
+                       adm.password_configured_at,
+                       adm.first_google_login_at,
+                       a.email_verified,
+                       (
+                         SELECT COUNT(*)
+                         FROM student_oauth_accounts o
+                         WHERE o.user_id = a.id AND o.provider = 'google'
+                       ) AS google_oauth_count
+                FROM student_accounts a
+                INNER JOIN admin_accounts adm
+                  ON adm.email_normalized = a.email_normalized
+                WHERE a.id = ?
+                LIMIT 1`,
+          args: [params.userId],
+        });
+        const row = eligibleRes.rows[0];
+        const isEligible = Boolean(
+          row &&
+            row.role === "SUPER_ADMIN" &&
+            typeof row.password_hash === "string" &&
+            row.password_hash.length > 0 &&
+            typeof row.password_configured_at === "string" &&
+            row.password_configured_at.length > 0 &&
+            typeof row.email_verified === "string" &&
+            row.email_verified.trim().length > 0 &&
+            ((typeof row.first_google_login_at === "string" &&
+              row.first_google_login_at.trim().length > 0) ||
+              Number(row.google_oauth_count ?? 0) > 0)
+        );
+        if (!isEligible) {
+          await tx.rollback().catch(() => {});
+          throw new Error(
+            "Credentials session creation is restricted to eligible SUPER_ADMIN accounts."
+          );
+        }
+      }
+
+      await tx.execute({
+        sql: `INSERT INTO student_sessions (session_token, user_id, expires, auth_method, created_at)
+              VALUES (?, ?, ?, ?, ?)`,
+        args: [params.sessionToken, params.userId, expiresIso, params.authMethod, now],
+      });
+      await tx.commit();
+    } catch (err) {
+      await tx.rollback().catch(() => {});
+      throw err;
+    }
+  });
+
+  triggerThrottledSessionCleanup(db);
+
+  return {
+    sessionToken: params.sessionToken,
+    userId: params.userId,
+    expires: params.expires,
+  };
+}
+
+export async function getSessionAuthMethod(
+  sessionToken: string | null | undefined,
+  getDb: () => Promise<Client> = ensureSchema
+): Promise<"google" | "credentials" | null> {
+  if (!sessionToken) return null;
+  const db = await getDb();
+  const res = await db.execute({
+    sql: `SELECT s.auth_method, s.expires, s.created_at,
+                 adm.role AS admin_role, adm.password_hash AS admin_password_hash
+          FROM student_sessions s
+          INNER JOIN student_accounts a ON a.id = s.user_id
+          LEFT JOIN admin_accounts adm ON adm.email_normalized = a.email_normalized
+          WHERE s.session_token = ?
+          LIMIT 1`,
+    args: [sessionToken],
+  });
+  if (res.rows.length === 0) return null;
+  const row = res.rows[0];
+  const nowMs = Date.now();
+  const expiresMs = Date.parse(String(row.expires));
+  if (!Number.isFinite(expiresMs) || expiresMs <= nowMs) {
+    return null;
+  }
+  if (row.auth_method === "credentials") {
+    const createdAtMs =
+      typeof row.created_at === "string" ? Date.parse(row.created_at) : NaN;
+    if (
+      !Number.isFinite(createdAtMs) ||
+      createdAtMs + ADMIN_PASSWORD_SESSION_MAX_AGE_SECONDS * 1000 <= nowMs ||
+      row.admin_role !== "SUPER_ADMIN" ||
+      typeof row.admin_password_hash !== "string" ||
+      row.admin_password_hash.length === 0
+    ) {
+      return null;
+    }
+    return "credentials";
+  }
+  return "google";
+}
 
 export async function purgeExpiredStudentSessions(
   getDb: () => Promise<Client> = ensureSchema,
@@ -362,35 +481,29 @@ export function createLibsqlStudentAdapter(
     },
 
     async createSession(session) {
-      const db = await getDb();
-      const now = new Date().toISOString();
-      const expiresIso = session.expires.toISOString();
-
-      await withDbWriteLock(db, async () => {
-        await db.execute({
-          sql: `INSERT INTO student_sessions (session_token, user_id, expires, created_at)
-                VALUES (?, ?, ?, ?)`,
-          args: [session.sessionToken, session.userId, expiresIso, now],
-        });
-      });
-
-      triggerThrottledSessionCleanup(db);
-
-      return {
-        sessionToken: session.sessionToken,
-        userId: session.userId,
-        expires: session.expires,
-      };
+      return createDatabaseSessionWithMethod(
+        {
+          sessionToken: session.sessionToken,
+          userId: session.userId,
+          expires: session.expires,
+          authMethod: "google",
+        },
+        getDb
+      );
     },
 
     async getSessionAndUser(sessionToken) {
       if (!sessionToken) return null;
       const db = await getDb();
       const res = await db.execute({
-        sql: `SELECT s.session_token, s.user_id, s.expires,
-                     a.id, a.email, a.email_verified, a.google_name, a.avatar_url
+        sql: `SELECT s.session_token, s.user_id, s.expires, s.auth_method, s.created_at,
+                     a.id, a.email, a.email_verified, a.google_name, a.avatar_url,
+                     adm.role AS admin_role,
+                     adm.password_hash AS admin_password_hash,
+                     adm.password_configured_at AS admin_password_configured_at
               FROM student_sessions s
               INNER JOIN student_accounts a ON a.id = s.user_id
+              LEFT JOIN admin_accounts adm ON adm.email_normalized = a.email_normalized
               WHERE s.session_token = ?
               LIMIT 1`,
         args: [sessionToken],
@@ -402,8 +515,30 @@ export function createLibsqlStudentAdapter(
       }
       const row = res.rows[0] as Record<string, unknown>;
       const expiresDate = new Date(String(row.expires));
+      const nowMs = Date.now();
+      const isCredentials = row.auth_method === "credentials";
+      const createdAtMs =
+        typeof row.created_at === "string" ? Date.parse(row.created_at) : NaN;
+      const exceededCredentialsAbsoluteTtl =
+        isCredentials &&
+        (!Number.isFinite(createdAtMs) ||
+          createdAtMs + ADMIN_PASSWORD_SESSION_MAX_AGE_SECONDS * 1000 <= nowMs);
+      const revokedCredentialsPrivilege =
+        isCredentials &&
+        (row.admin_role !== "SUPER_ADMIN" ||
+          typeof row.admin_password_hash !== "string" ||
+          row.admin_password_hash.length === 0 ||
+          typeof row.admin_password_configured_at !== "string" ||
+          row.admin_password_configured_at.length === 0 ||
+          typeof row.email_verified !== "string" ||
+          row.email_verified.trim().length === 0);
 
-      if (!Number.isFinite(expiresDate.getTime()) || expiresDate.getTime() <= Date.now()) {
+      if (
+        !Number.isFinite(expiresDate.getTime()) ||
+        expiresDate.getTime() <= nowMs ||
+        exceededCredentialsAbsoluteTtl ||
+        revokedCredentialsPrivilege
+      ) {
         await withDbWriteLock(db, async () => {
           await db.execute({
             sql: "DELETE FROM student_sessions WHERE session_token = ?",
@@ -430,7 +565,7 @@ export function createLibsqlStudentAdapter(
       const db = await getDb();
       return withDbWriteLock(db, async () => {
         const existing = await db.execute({
-          sql: `SELECT session_token, user_id, expires
+          sql: `SELECT session_token, user_id, expires, auth_method, created_at
                 FROM student_sessions
                 WHERE session_token = ?
                 LIMIT 1`,
@@ -439,9 +574,53 @@ export function createLibsqlStudentAdapter(
         if (existing.rows.length === 0) return null;
 
         const row = existing.rows[0];
+        const existingExpires = new Date(String(row.expires));
+        const existingUserId = String(row.user_id);
+
+        if (row.auth_method === "credentials") {
+          const createdAtMs =
+            typeof row.created_at === "string" ? Date.parse(row.created_at) : NaN;
+          const absoluteMaxMs = Number.isFinite(createdAtMs)
+            ? createdAtMs + ADMIN_PASSWORD_SESSION_MAX_AGE_SECONDS * 1000
+            : existingExpires.getTime();
+          const requestedMs =
+            session.expires instanceof Date
+              ? session.expires.getTime()
+              : existingExpires.getTime();
+          const cappedExpires = new Date(Math.min(requestedMs, absoluteMaxMs));
+
+          // Auth.js session.js invokes updateSession on every credentials session read
+          // because 12h TTL < (30d maxAge - 24h updateAge). Skip redundant DB writes
+          // and preserve the hard 12h absolute ceiling from created_at.
+          if (
+            (session.userId === undefined || session.userId === existingUserId) &&
+            existingExpires.getTime() <= absoluteMaxMs
+          ) {
+            return {
+              sessionToken: session.sessionToken,
+              userId: existingUserId,
+              expires: existingExpires,
+            };
+          }
+
+          const nextUserId = session.userId ?? existingUserId;
+          await db.execute({
+            sql: `UPDATE student_sessions
+                  SET user_id = ?, expires = ?
+                  WHERE session_token = ?`,
+            args: [nextUserId, cappedExpires.toISOString(), session.sessionToken],
+          });
+
+          return {
+            sessionToken: session.sessionToken,
+            userId: nextUserId,
+            expires: cappedExpires,
+          };
+        }
+
         const nextExpires =
-          session.expires instanceof Date ? session.expires : new Date(String(row.expires));
-        const nextUserId = session.userId ?? String(row.user_id);
+          session.expires instanceof Date ? session.expires : existingExpires;
+        const nextUserId = session.userId ?? existingUserId;
 
         await db.execute({
           sql: `UPDATE student_sessions

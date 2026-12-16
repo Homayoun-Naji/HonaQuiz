@@ -1,137 +1,124 @@
-import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { ensureSchema } from "@/lib/db";
+import {
+  getSuperAdminSecurityStatus,
+  resolveAdminAccessFromUser,
+  type AdminAuthCheckResult,
+  type AdminAuthMethod,
+  type AdminPageAuthState,
+  type AdminSessionContext,
+  type SuperAdminSecurityStatus,
+} from "./admin-auth-repository.ts";
+import { classifyUnexpectedError, createRequestId } from "./app-errors.ts";
+import { logError, logWarn } from "./logger.ts";
+import { getSessionAuthMethod } from "./student-auth-adapter.ts";
+import { auth } from "./student-auth";
 
-const SESSION_COOKIE_NAME = "hq_admin_session";
-const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+export {
+  resolveAdminAccessFromUser,
+  type AdminAuthCheckResult,
+  type AdminAuthMethod,
+  type AdminPageAuthState,
+  type AdminSessionContext,
+  type SuperAdminSecurityStatus,
+};
 
-function getSessionSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    "dev-only-honaquiz-secret-please-set-ADMIN_SESSION_SECRET-in-production"
-  );
-}
-
-export function getBootstrapAdminPhone(): string {
-  return process.env.ADMIN_PHONE || "09010644801";
-}
-
-export function getBootstrapAdminPassword(): string {
-  return process.env.ADMIN_INITIAL_PASSWORD || "1234";
-}
-
-export function hashPassword(password: string): string {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${derived}`;
-}
-
-export function verifyPassword(password: string, storedHash: string): boolean {
-  const [salt, expectedHex] = storedHash.split(":");
-  if (!salt || !expectedHex) return false;
-  const derived = crypto.scryptSync(password, salt, 64);
-  const expected = Buffer.from(expectedHex, "hex");
-  if (derived.length !== expected.length) return false;
-  return crypto.timingSafeEqual(derived, expected);
-}
-
-export async function ensureBootstrapAdmin() {
-  const db = await ensureSchema();
-  const phone = getBootstrapAdminPhone();
-  const res = await db.execute({
-    sql: "SELECT phone, password_hash, must_change_password FROM admin_config WHERE phone = ?",
-    args: [phone],
-  });
-  if (res.rows.length === 0) {
-    const initialHash = hashPassword(getBootstrapAdminPassword());
-    await db.execute({
-      sql: "INSERT INTO admin_config (phone, password_hash, must_change_password, updated_at) VALUES (?, ?, 1, ?)",
-      args: [phone, initialHash, new Date().toISOString()],
-    });
-    return { phone, passwordHash: initialHash, mustChangePassword: true };
-  }
-  const row = res.rows[0];
-  return {
-    phone: String(row.phone),
-    passwordHash: String(row.password_hash),
-    mustChangePassword: Number(row.must_change_password) === 1,
-  };
-}
-
-export interface AdminSessionPayload {
-  phone: string;
-  mustChangePassword: boolean;
-  exp: number;
-}
-
-export function signSessionToken(payload: AdminSessionPayload): string {
-  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const sig = crypto
-    .createHmac("sha256", getSessionSecret())
-    .update(encoded)
-    .digest("base64url");
-  return `${encoded}.${sig}`;
-}
-
-export function verifySessionToken(token: string): AdminSessionPayload | null {
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const [encoded, sig] = parts;
-  const expectedSig = crypto
-    .createHmac("sha256", getSessionSecret())
-    .update(encoded)
-    .digest("base64url");
-  const sigBuf = Buffer.from(sig);
-  const expectedBuf = Buffer.from(expectedSig);
-  if (sigBuf.length !== expectedBuf.length) return null;
-  if (!crypto.timingSafeEqual(sigBuf, expectedBuf)) return null;
-
+export async function getCurrentAdminAuthMethod(): Promise<AdminAuthMethod> {
   try {
-    const payload = JSON.parse(
-      Buffer.from(encoded, "base64url").toString("utf-8")
-    ) as AdminSessionPayload;
-    if (Date.now() / 1000 > payload.exp) return null;
-    return payload;
-  } catch {
-    return null;
+    const cookieStore = await cookies();
+    const token =
+      cookieStore.get("__Secure-authjs.session-token")?.value ??
+      cookieStore.get("authjs.session-token")?.value ??
+      null;
+    const method = await getSessionAuthMethod(token);
+    return method === "credentials" ? "credentials" : "google";
+  } catch (err) {
+    const classified = classifyUnexpectedError(err);
+    logWarn("auth", "get_current_admin_auth_method", {
+      errorCode: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      error: err,
+    });
+    return "google";
   }
 }
 
-export async function getAdminSession(): Promise<AdminSessionPayload | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  if (!token) return null;
-  return verifySessionToken(token);
+export async function getAdminSession(): Promise<AdminSessionContext | null> {
+  const session = await auth();
+  const result = await resolveAdminAccessFromUser(session?.user);
+  return result.ok ? result.session : null;
 }
 
-export async function setAdminSessionCookie(payload: Omit<AdminSessionPayload, "exp">) {
-  const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
-  const token = signSessionToken({ ...payload, exp });
-  const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE_NAME, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
-}
+export async function getAdminPageAuthState(): Promise<AdminPageAuthState> {
+  const requestId = createRequestId();
+  try {
+    const session = await auth();
+    const user = session?.user;
+    if (!user || !user.id || !user.email) {
+      return { status: "unauthenticated" };
+    }
 
-export async function clearAdminSessionCookie() {
-  const cookieStore = await cookies();
-  cookieStore.delete(SESSION_COOKIE_NAME);
-}
+    const result = await resolveAdminAccessFromUser(user);
+    if (!result.ok) {
+      return { status: "forbidden", email: user.email };
+    }
 
-export async function requireAdminSession(): Promise<
-  | { ok: true; session: AdminSessionPayload }
-  | { ok: false; status: 401 | 403; error: string }
-> {
-  const session = await getAdminSession();
-  if (!session) {
-    return { ok: false, status: 401, error: "Unauthorized" };
+    if (result.session.role === "SUPER_ADMIN") {
+      const authMethod = await getCurrentAdminAuthMethod();
+      const security = await getSuperAdminSecurityStatus({
+        adminId: result.session.adminId,
+        userId: result.session.userId,
+        authMethod,
+      });
+      return {
+        status: "authorized",
+        admin: result.session,
+        superAdminSecurity: security ?? {
+          passwordConfigured: false,
+          googleLoginCompleted: false,
+          authMethod,
+        },
+      };
+    }
+
+    return { status: "authorized", admin: result.session };
+  } catch (err) {
+    const classified = classifyUnexpectedError(err, {
+      fallbackMessage:
+        "در بررسی وضعیت دسترسی مدیریت خطایی رخ داد. لطفاً چند لحظه دیگر دوباره تلاش کنید.",
+    });
+    logError("auth", "get_admin_page_auth_state", {
+      requestId,
+      errorCode: classified.code,
+      category: classified.category,
+      retryable: classified.retryable,
+      error: err,
+    });
+    return {
+      status: "error",
+      error: classified.userMessage,
+      requestId,
+      retryable: classified.retryable,
+    };
   }
-  if (session.mustChangePassword) {
-    return { ok: false, status: 403, error: "Password change required" };
+}
+
+export async function requireAdminSession(): Promise<AdminAuthCheckResult> {
+  const session = await auth();
+  return resolveAdminAccessFromUser(session?.user);
+}
+
+export async function requireSuperAdminSession(): Promise<AdminAuthCheckResult> {
+  const authResult = await requireAdminSession();
+  if (!authResult.ok) {
+    return authResult;
   }
-  return { ok: true, session };
+  if (authResult.session.role !== "SUPER_ADMIN") {
+    return {
+      ok: false,
+      status: 403,
+      error: "این عملیات فقط برای مدیر کل سیستم (SUPER_ADMIN) مجاز است.",
+    };
+  }
+  return authResult;
 }

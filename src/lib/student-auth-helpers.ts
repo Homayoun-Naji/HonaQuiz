@@ -17,6 +17,28 @@ export interface GoogleSignInAccountInput {
 
 let runtimeConfigWarned = false;
 
+const GMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@gmail\.com$/;
+
+export function validateAndNormalizeAdminGmail(
+  rawEmail: unknown
+): { ok: true; email: string } | { ok: false; error: string } {
+  if (typeof rawEmail !== "string") {
+    return { ok: false, error: "نشانی ایمیل باید یک رشته معتبر باشد." };
+  }
+  const normalized = normalizeEmail(rawEmail);
+  if (!normalized || normalized.length > 254 || /\s/.test(normalized)) {
+    return { ok: false, error: "نشانی ایمیل گوگل معتبر نیست." };
+  }
+  const [localPart] = normalized.split("@");
+  if (!localPart || localPart.includes("..") || !GMAIL_REGEX.test(normalized)) {
+    return {
+      ok: false,
+      error: "فقط نشانی‌های معتبر جیمیل (@gmail.com) مجاز هستند.",
+    };
+  }
+  return { ok: true, email: normalized };
+}
+
 export function checkStudentAuthEnv(
   env: Record<string, string | undefined> = process.env
 ): StudentAuthEnvDiagnostic {
@@ -42,7 +64,7 @@ export function warnIfStudentAuthRuntimeMisconfigured(): void {
   if (!diag.ok) {
     runtimeConfigWarned = true;
     console.error(
-      `[HonaQuiz Student Auth] Missing required production environment variable(s): ${diag.missing.join(", ")}`
+      `[HonaQuiz Auth] Missing required production environment variable(s): ${diag.missing.join(", ")}`
     );
   }
 }

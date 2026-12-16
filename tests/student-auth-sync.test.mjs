@@ -96,9 +96,9 @@ function withMockWindow(fn) {
   }
 }
 
-test("Google OAuth config enforces verified email, Google-only provider, and disables dangerous email linking", () => {
+test("Auth config enforces verified Google OAuth, restricts credentials strictly to SUPER_ADMIN, and disables dangerous email linking", () => {
   const authSrc = fs.readFileSync(
-    path.join(ROOT, "src", "lib", "student-auth.ts"),
+    path.join(ROOT, "src", "lib", "student-auth-config.ts"),
     "utf-8"
   );
   const adminAuthSrc = fs.readFileSync(
@@ -110,13 +110,22 @@ test("Google OAuth config enforces verified email, Google-only provider, and dis
   assert.ok(authSrc.includes("allowDangerousEmailAccountLinking: false"));
   assert.ok(authSrc.includes("profile.email_verified !== true"));
   assert.ok(authSrc.includes('strategy: "database"'));
-  assert.ok(!authSrc.includes("Credentials"));
+  assert.ok(authSrc.includes('id: "admin-credentials"'));
+  assert.ok(authSrc.includes("authenticateSuperAdminWithPassword"));
+  assert.ok(authSrc.includes("resolveAdminPasswordSessionEligibility"));
   assert.ok(!authSrc.includes("access_token"));
   assert.ok(!authSrc.includes("refresh_token"));
 
-  // Existing admin auth remains completely independent
-  assert.ok(adminAuthSrc.includes("hq_admin_session"));
-  assert.ok(adminAuthSrc.includes("ADMIN_SESSION_SECRET"));
+  const adminRepoSrc = fs.readFileSync(
+    path.join(ROOT, "src", "lib", "admin-auth-repository.ts"),
+    "utf-8"
+  );
+  // Admin authorization strictly separates authentication from DB admin_accounts RBAC
+  assert.ok(adminAuthSrc.includes("resolveAdminAccessFromUser"));
+  assert.ok(adminRepoSrc.includes("admin_accounts"));
+  assert.ok(adminRepoSrc.includes("email_verified"));
+  assert.ok(!adminAuthSrc.includes("ADMIN_BOOTSTRAP_EMAIL"));
+  assert.ok(!adminAuthSrc.includes("password_hash"));
 });
 
 test("Adapter enforces email normalization, duplicate email prevention, immutable provider ID, and session expiry", async () => {
