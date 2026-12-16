@@ -6,18 +6,19 @@ An open-source educational technology platform for practicing Iranian university
 
 - **Curriculum-Aligned Practice Packages:** 230 packages of 25 verified questions across 10 Humanities subjects and grades 10–12.
 - **10-Year Konkur Archive:** Official national exam packages (1395–1404) with instant scoring and detailed explanations.
-- **Zero-Registration Student Experience:** Lightweight first-name personalization and browser-local progress storage (`localStorage`).
-- **Question Reporting System:** In-quiz reporting dialog with structured categories and server-side validation, connected to an admin ticket-management workflow.
+- **Offline-First PWA & Cloud Sync:** Optional Google OAuth student accounts with cross-device progress sync, plus selectable offline package downloads.
+- **Question Search & Reporting:** Public faceted question search (`/explore`) and in-quiz error reporting connected to an admin ticket workflow.
 - **Admin Dashboard (`/admin`):**
-  - **Overview:** Real-time metrics for visitors, users, questions, and report statuses.
-  - **Reports:** Ticket inspection, status management (`new`, `reviewed`, `resolved`), and direct navigation to the reported question.
-  - **Question Bank:** Full CRUD (search, filter, create, edit, delete) backed by libSQL/Turso overrides.
-  - **Users:** Registered visitor list with first-visit and last-activity tracking, search, sorting, and pagination.
+  - **Authentication & RBAC:** Google OAuth via Auth.js v5 paired with database-driven `SUPER_ADMIN` / `ADMIN` authorization in `admin_accounts`, plus an optional email/password fallback exclusively for `SUPER_ADMIN` configured after the first verified Google OAuth login.
+  - **Overview & Reports:** Real-time metrics, paginated ticket inspection (`new`, `reviewed`, `resolved`), and direct navigation to reported questions.
+  - **Question Bank:** Full CRUD, live preview, DB-backed image uploads, and gzipped `.json.gz` archive import/export.
+  - **Users & Admin Management:** Authenticated account identity metadata view (`student_accounts`) and `SUPER_ADMIN`-only administrator management.
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 (App Router), React 19, TypeScript
-- **Styling:** Tailwind CSS, Vazirmatn (`@fontsource/vazirmatn`), Lucide Icons (`lucide-react`)
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS v4, Vazirmatn (`@fontsource/vazirmatn`), Lucide Icons (`lucide-react`)
+- **Authentication:** Auth.js v5 (`next-auth`) with Google OAuth and libSQL database sessions
 - **Database:** libSQL / Turso (`@libsql/client`) with automatic schema initialization
 
 ## Installation & Setup
@@ -32,7 +33,15 @@ An open-source educational technology platform for practicing Iranian university
    cp .env.example .env.local
    ```
 
-3. Run the development server:
+3. Configure Google OAuth (`AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`) and set `ADMIN_BOOTSTRAP_EMAIL` to your initial super-admin Gmail address (`@gmail.com`).
+
+4. Initialize the first `SUPER_ADMIN` account in the database:
+   ```bash
+   npm run admin:bootstrap
+   ```
+   > **Note:** `admin:bootstrap` only creates the first `SUPER_ADMIN` when `admin_accounts` is empty and refuses to run once any administrator exists. Subsequent administrators must be added by a `SUPER_ADMIN` from `/admin`.
+
+5. Run the development server:
    ```bash
    npm run dev
    ```
@@ -41,11 +50,13 @@ An open-source educational technology platform for practicing Iranian university
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `TURSO_DATABASE_URL` | Turso / libSQL connection URL (uses `file:./honaquiz-local.db` if unset) | — |
+| `TURSO_DATABASE_URL` | Turso / libSQL connection URL (`file:./honaquiz-local.db` if unset) | — |
 | `TURSO_AUTH_TOKEN` | Turso authentication token (required for remote Turso databases) | — |
-| `ADMIN_PHONE` | Bootstrap administrator phone number | `09010644801` |
-| `ADMIN_INITIAL_PASSWORD` | Initial admin password (forced change on first login) | `1234` |
-| `ADMIN_SESSION_SECRET` | Secret key for signing HTTP-only admin session cookies | — |
+| `AUTH_SECRET` | Secret key for Auth.js v5 (`openssl rand -hex 32`) | — |
+| `AUTH_GOOGLE_ID` | Google OAuth 2.0 Client ID | — |
+| `AUTH_GOOGLE_SECRET` | Google OAuth 2.0 Client Secret | — |
+| `AUTH_TRUST_HOST` | Trust reverse-proxy `Host` headers (`true` in production) | `true` |
+| `ADMIN_BOOTSTRAP_EMAIL` | Initial `@gmail.com` address for `npm run admin:bootstrap` | — |
 
 ## Scripts
 
@@ -55,6 +66,7 @@ An open-source educational technology platform for practicing Iranian university
 | `npm run build` | Build the production bundle |
 | `npm run start` | Start the production server |
 | `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
-| `npm run lint` | Run Next.js ESLint checks |
+| `npm run lint` | Run ESLint checks (`eslint .`) |
 | `npm run validate:questions` | Validate question bank JSON files and detect duplicates |
+| `npm run admin:bootstrap` | Create the initial `SUPER_ADMIN` record from `ADMIN_BOOTSTRAP_EMAIL` |
 | `npm test` | Run the Node.js test suite (`tests/*.test.mjs`) |

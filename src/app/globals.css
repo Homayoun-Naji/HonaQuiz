@@ -4,10 +4,29 @@
 @import "@fontsource/vazirmatn/700.css";
 @import "@fontsource/vazirmatn/800.css";
 @import "katex/dist/katex.min.css";
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-brand-primary: #2563EB;
+  --color-brand-deep: #1E40AF;
+  --color-brand-light: #EFF6FF;
+  --color-brand-accent: #38BDF8;
+  --color-brand-bg: #F8FAFC;
+  --color-brand-text: #0F172A;
+  --color-brand-success: #16A34A;
+  --color-brand-error: #DC2626;
+  --font-sans: Vazirmatn, var(--font-vazirmatn), Tahoma, sans-serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-slate-200, currentColor);
+  }
+}
 
 :root {
   --bg-page: #F8FAFC;
@@ -64,10 +83,24 @@ body {
   font-family: Vazirmatn, var(--font-vazirmatn, Vazirmatn), Tahoma, sans-serif;
 }
 
-@layer utilities {
-  .card-surface {
-    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm;
-  }
+@utility card-surface {
+  @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm;
+}
+
+/* Suppress native browser search-cancel controls when a custom accessible clear button is rendered */
+.search-input-custom-clear::-webkit-search-decoration,
+.search-input-custom-clear::-webkit-search-cancel-button,
+.search-input-custom-clear::-webkit-search-results-button,
+.search-input-custom-clear::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-input-custom-clear::-ms-clear,
+.search-input-custom-clear::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* KaTeX typography & RTL/LTR isolation refinements */
